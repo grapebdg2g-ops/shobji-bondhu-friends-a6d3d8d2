@@ -1,5 +1,7 @@
 # Project architecture rules
 
+- Use the shared Embla carousel for dashboard tool cards, with API-driven navigation and pagination; mouse dragging and touch swiping stay consistent without accidental post-drag navigation.
+
 - Collect news publisher Open Graph images only in the authorized news hook with bounded, validated fetches; reuse posts.image_url and one shared source-link preview across feed surfaces to avoid per-card scraping.
 - Fetch daily news site groups concurrently with per-fetch deadlines, filter by the current Dhaka calendar date, and disable optional Gemini Flash thinking only for news selection; avoids stale news and truncated selection JSON without changing other AI features.
 - Share news publication in a server-only module; managed schedules use a separate generated-auth callback while legacy callbacks retain their authentication to avoid breaking existing jobs during migration.

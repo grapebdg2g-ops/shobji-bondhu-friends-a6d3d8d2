@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   Bell,
@@ -57,6 +57,8 @@ import { useAuthorAvatars } from "@/hooks/use-author-avatars";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { NewsLinkPreview } from "@/components/krishi/news-link-preview";
 import { newsPostPreview } from "@/lib/news-preview";
+import { Button } from "@/components/ui/button";
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, type CarouselApi } from "@/components/ui/carousel";
 
 export const Route = createFileRoute("/dashboard")({
   component: Dashboard,
@@ -359,25 +361,29 @@ const AI_CARDS = [
 
 function AiSolutionsSection() {
   const navigate = useNavigate();
-  const scrollRef = useRef<HTMLDivElement>(null);
+  const [carouselApi, setCarouselApi] = useState<CarouselApi>();
   const [activeCard, setActiveCard] = useState(0);
+  const [snapCount, setSnapCount] = useState(0);
 
   useEffect(() => {
-    const el = scrollRef.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveCard(Number(entry.target.getAttribute("data-card-index")));
-          }
-        });
-      },
-      { root: el, threshold: 0.6 },
-    );
-    el.querySelectorAll("[data-card-index]").forEach((card: Element) => observer.observe(card));
-    return () => observer.disconnect();
-  }, []);
+    if (!carouselApi) return;
+    const sync = () => {
+      setActiveCard(carouselApi.selectedScrollSnap());
+      setSnapCount(carouselApi.scrollSnapList().length);
+    };
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updateMotion = () => carouselApi.reInit({ duration: motion.matches ? 0 : 25 });
+    updateMotion();
+    sync();
+    carouselApi.on("select", sync);
+    carouselApi.on("reInit", sync);
+    motion.addEventListener("change", updateMotion);
+    return () => {
+      carouselApi.off("select", sync);
+      carouselApi.off("reInit", sync);
+      motion.removeEventListener("change", updateMotion);
+    };
+  }, [carouselApi]);
 
   return (
     <section className="mt-6 px-4">
@@ -425,36 +431,54 @@ function AiSolutionsSection() {
             ))}
           </div>
 
-          <div
-            ref={scrollRef}
-            className="mt-4 flex gap-3 overflow-x-auto no-scrollbar -mx-1 px-1 pb-1"
-            style={{ scrollSnapType: "x mandatory", WebkitOverflowScrolling: "touch" }}
+          <Carousel
+            setApi={setCarouselApi}
+            opts={{ align: "start", containScroll: "trimSnaps" }}
+            aria-label="কৃষি সহায়তার কার্ড"
+            data-guest-allow
+            className="mt-4"
           >
+            <div className="mb-2 hidden justify-end gap-2 md:flex">
+              <CarouselPrevious data-guest-allow aria-label="আগের কার্ড" title="আগের কার্ড" className="static h-11 w-11 translate-y-0 border-border/30 bg-card/95 text-card-foreground shadow-[var(--shadow-card)]" />
+              <CarouselNext data-guest-allow aria-label="পরের কার্ড" title="পরের কার্ড" className="static h-11 w-11 translate-y-0 border-border/30 bg-card/95 text-card-foreground shadow-[var(--shadow-card)]" />
+            </div>
+            <CarouselContent className="-ml-3 cursor-grab touch-pan-y select-none active:cursor-grabbing">
             {AI_CARDS.map((c, i) => (
-              <button
+              <CarouselItem key={c.href} className="basis-[160px] pl-3 pb-1" data-card-index={i}>
+              <Button
                 key={c.href}
-                data-card-index={i}
+                variant="ghost"
                 onClick={() => navigate({ to: c.href })}
-                className="home-pressable snap-start shrink-0 w-[148px] min-w-[148px] rounded-2xl bg-white/95 p-3.5 text-left shadow-[var(--shadow-card)]"
-                style={{ scrollSnapAlign: "start" }}
+                className="home-pressable flex h-full min-h-[174px] w-full flex-col items-start justify-start gap-0 whitespace-normal rounded-2xl bg-card/95 p-3.5 text-left text-card-foreground hover:bg-card shadow-[var(--shadow-card)]"
               >
                 <div
                   className={`mb-2.5 flex h-10 w-10 items-center justify-center rounded-xl ${c.iconBg}`}
                 >
                   <c.Icon className={`h-5 w-5 ${c.iconColor}`} strokeWidth={2.2} />
                 </div>
-                <h3 className="text-sm font-extrabold leading-tight text-gray-900">{c.title}</h3>
-                <p className="mt-1 text-[11px] leading-snug text-gray-500">{c.desc}</p>
-              </button>
+                <h3 className="text-sm font-extrabold leading-tight">{c.title}</h3>
+                <p className="mt-1 text-[11px] leading-snug text-muted-foreground">{c.desc}</p>
+              </Button>
+              </CarouselItem>
             ))}
-          </div>
-          <div className="mt-3 flex items-center justify-between">
-            <div className="flex gap-1.5">
-              {AI_CARDS.map((_, i) => (
-                <span
+            </CarouselContent>
+          </Carousel>
+          <div className="mt-2 flex flex-wrap items-center justify-between gap-x-2">
+            <div className="flex flex-wrap" role="group" aria-label="কার্ড নির্বাচন">
+              {Array.from({ length: snapCount }, (_, i) => (
+                <Button
                   key={i}
-                  className={`h-1.5 rounded-full transition-all ${i === activeCard ? "w-5 bg-white" : "w-1.5 bg-white/45"}`}
+                  data-guest-allow
+                  variant="ghost"
+                  aria-label={`কার্ড ${i + 1} দেখুন`}
+                  aria-current={i === activeCard ? "true" : undefined}
+                  onClick={() => carouselApi?.scrollTo(i)}
+                  className="h-11 w-5 rounded-none p-0 text-primary-foreground hover:bg-primary-foreground/10"
+                >
+                <span
+                  className={`h-1.5 rounded-full bg-primary-foreground transition-all motion-reduce:transition-none ${i === activeCard ? "w-4" : "w-1.5 opacity-45"}`}
                 />
+                </Button>
               ))}
             </div>
             <button

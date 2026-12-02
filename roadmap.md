@@ -1,5 +1,8 @@
 # Tasks
 
+## Desktop dashboard card sliding
+- [x] Add arrow navigation, clickable pagination and mouse dragging while preserving mobile swiping; verified at 1337px and 390px: arrows, dots, drag without accidental navigation, and card opening; build OK.
+
 ## কৃষক বার্তা link previews
 - [x] Show source-linked featured image and headline in home and community posts.
 - [x] Collect publisher images for new posts and enrich the existing real post; verified publisher image and source opening at 384px and 1280px, with four passing tests.
