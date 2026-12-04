@@ -169,6 +169,13 @@
       "when": 1796191501220,
       "tag": "0023_scope_profiles_select",
       "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1796415773774,
+      "tag": "0024_krishok_barta_drafts",
+      "breakpoints": true
     }
   ]
 }

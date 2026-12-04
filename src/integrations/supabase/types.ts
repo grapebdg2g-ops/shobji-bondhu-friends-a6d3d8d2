@@ -687,6 +687,52 @@ export type Database = {
         }
         Relationships: []
       }
+      krishok_barta_drafts: {
+        Row: {
+          content: string
+          created_at: string
+          id: string
+          image_url: string | null
+          news_date: string
+          post_id: string | null
+          published_at: string | null
+          source_name: string | null
+          source_url: string
+          status: string
+          tag: string | null
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          content: string
+          created_at?: string
+          id?: string
+          image_url?: string | null
+          news_date: string
+          post_id?: string | null
+          published_at?: string | null
+          source_name?: string | null
+          source_url: string
+          status?: string
+          tag?: string | null
+          title: string
+        }
+        Update: {
+          content?: string
+          created_at?: string
+          id?: string
+          image_url?: string | null
+          news_date?: string
+          post_id?: string | null
+          published_at?: string | null
+          source_name?: string | null
+          source_url?: string
+          status?: string
+          tag?: string | null
+          title?: string
+        }
+        Relationships: []
+      }
       krishok_barta_items: {
         Row: {
           created_at: string
