@@ -1,6 +1,6 @@
 # Project architecture rules
 
-- Use the shared Embla carousel for dashboard tool cards, with API-driven navigation and pagination; mouse dragging and touch swiping stay consistent without accidental post-drag navigation.
+- Dashboard tool cards: phones keep the original native swipe row (md:hidden); only desktop (md+) mounts the shared Embla carousel with arrows and clickable dots, so mobile behaviour never changes with desktop work.
 
 - Collect news publisher Open Graph images only in the authorized news hook with bounded, validated fetches; reuse posts.image_url and one shared source-link preview across feed surfaces to avoid per-card scraping.
 - Fetch daily news site groups concurrently with per-fetch deadlines, filter by the current Dhaka calendar date, and disable optional Gemini Flash thinking only for news selection; avoids stale news and truncated selection JSON without changing other AI features.
