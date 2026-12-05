@@ -1,6 +1,9 @@
-import { describe, expect, it } from "bun:test";
+import { afterEach, describe, expect, it } from "bun:test";
 import { newsPostPreview, safeNewsUrl } from "./news-preview";
-import { extractNewsImage } from "./news-preview.server";
+import { extractNewsImage, verifyNewsImage } from "./news-preview.server";
+
+const realFetch = globalThis.fetch;
+afterEach(() => { globalThis.fetch = realFetch; });
 
 describe("news source previews", () => {
   it("keeps the source link and news headline from existing কৃষক বার্তা posts", () => {
@@ -14,5 +17,19 @@ describe("news source previews", () => {
   });
   it("does not invent an image when the publisher provides none", () => {
     expect(extractNewsImage("<title>News</title>", "https://example.com/news")).toBeNull();
+  });
+  it("rejects a broken image before choosing a news photograph", async () => {
+    globalThis.fetch = Object.assign(async () => new Response("not found", { status: 404 }), { preconnect: realFetch.preconnect });
+    expect(await verifyNewsImage("https://example.com/photo.jpg")).toBeNull();
+  });
+  it("accepts a reachable publisher photograph", async () => {
+    globalThis.fetch = Object.assign(async () => new Response(new Uint8Array([255, 216, 255]), { headers: { "content-type": "image/jpeg" } }), { preconnect: realFetch.preconnect });
+    expect(await verifyNewsImage("https://example.com/photo.jpg")).toBe("https://example.com/photo.jpg");
+  });
+  it("does not follow an image redirect to a private address", async () => {
+    let calls = 0;
+    globalThis.fetch = Object.assign(async () => { calls++; return new Response(null, { status: 302, headers: { location: "https://127.0.0.1/photo" } }); }, { preconnect: realFetch.preconnect });
+    expect(await verifyNewsImage("https://example.com/photo.jpg")).toBeNull();
+    expect(calls).toBe(1);
   });
 });

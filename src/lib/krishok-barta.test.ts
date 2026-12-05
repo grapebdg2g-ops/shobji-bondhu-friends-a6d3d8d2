@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { isDhakaNewsToday, parseNewsSelection, parseNewsRanking, choosePickWithImage, KRISHOK_BARTA_FALLBACK_IMAGE } from "./krishok-barta";
+import { isDhakaNewsToday, parseNewsSelection, parseNewsRanking, choosePickWithImage, KRISHOK_BARTA_FALLBACK_IMAGE, NEWS_PREPARATION_CRON, NEWS_PUBLICATION_CRON, dhakaDate } from "./krishok-barta";
 
 test("daily news uses today's Bangladesh date, not the previous 24 hours", () => {
   const now = new Date("2026-11-14T02:00:00Z");
@@ -30,4 +30,15 @@ test("a lower-ranked news item with a photo beats a top item without one", () =>
 test("no post goes out without an image: fallback banner when no source has a photo", () => {
   expect(choosePickWithImage([{ pick: 1, image: null }, { pick: 2, image: null }]))
     .toEqual({ pick: 1, image: KRISHOK_BARTA_FALLBACK_IMAGE });
+});
+
+test("preparation starts at 7 and publication at 8 Bangladesh time, one hour apart", () => {
+  expect(NEWS_PREPARATION_CRON).toBe("0 1 * * *");
+  expect(NEWS_PUBLICATION_CRON).toBe("0 2 * * *");
+  expect(dhakaDate(new Date("2026-12-04T18:00:00Z"))).toBe("2026-12-05");
+});
+
+test("bad ranking output does not select a made-up news item", () => {
+  expect(parseNewsRanking("truncated JSON", 3)).toBeNull();
+  expect(choosePickWithImage([])).toBeNull();
 });

@@ -1,5 +1,11 @@
 # Tasks
 
+## কৃষক বার্তা staged daily publication
+- [x] Store daily drafts with source links and validated images, with a known agricultural image fallback.
+- [x] Split bounded preparation and atomic publication; lease, deduplication and owner-visible pause state prevent replay.
+- [ ] Test real preparation, image rendering and duplicate-free publication.
+- [ ] Publish new preparation callback and activate 07:00/08:00 Dhaka schedules; retire the legacy schedule after successful publication. User approved publishing and activation.
+
 ## Desktop dashboard card sliding
 - [x] Add arrow navigation, clickable pagination and mouse dragging while preserving mobile swiping; verified at 1337px and 390px: arrows, dots, drag without accidental navigation, and card opening; build OK.
 

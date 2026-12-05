@@ -4,7 +4,7 @@
 
 - Collect news publisher Open Graph images only in the authorized news hook with bounded, validated fetches; reuse posts.image_url and one shared source-link preview across feed surfaces to avoid per-card scraping.
 - Fetch daily news site groups concurrently with per-fetch deadlines, filter by the current Dhaka calendar date, and disable optional Gemini Flash thinking only for news selection; avoids stale news and truncated selection JSON without changing other AI features.
-- Share news publication in a server-only module; managed schedules use a separate generated-auth callback while legacy callbacks retain their authentication to avoid breaking existing jobs during migration.
+- Stage daily news in durable date-unique drafts behind a database preparation lease; prepare via managed auth, publish atomically without AI at the later schedule, and preserve legacy callback auth until retirement. Pause ambiguous failures for admin review to prevent duplicate inference or posts.
 
 - Request push permission only from the dedicated notification action; silently re-register granted devices and retain explicit opt-outs so backend failures never trigger repeat permission prompts.
 - Mark a notification delivered after at least one subscribed device succeeds; retain wholly failed/unsubscribed rows, exclude separate senders before selection, and keyset-page the queue so old rows cannot block new alerts or replay successful partial deliveries.

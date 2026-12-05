@@ -79,6 +79,7 @@ import { Route as ApiPublicHooksPushNotificationsRouteImport } from './routes/ap
 import { Route as ApiPublicHooksSendScheduledBroadcastsRouteImport } from './routes/api/public/hooks/send-scheduled-broadcasts'
 import { Route as ApiPublicHooksWeatherAlertsRouteImport } from './routes/api/public/hooks/weather-alerts'
 import { Route as ApiPublicJobsKrishokBartaRouteImport } from './routes/api/public/jobs/krishok-barta'
+import { Route as ApiPublicJobsKrishokBartaPrepareRouteImport } from './routes/api/public/jobs/krishok-barta-prepare'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -441,6 +442,12 @@ const ApiPublicJobsKrishokBartaRoute =
     path: '/api/public/jobs/krishok-barta',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicJobsKrishokBartaPrepareRoute =
+  ApiPublicJobsKrishokBartaPrepareRouteImport.update({
+    id: '/api/public/jobs/krishok-barta-prepare',
+    path: '/api/public/jobs/krishok-barta-prepare',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -513,6 +520,7 @@ export interface FileRoutesByFullPath {
   '/api/public/hooks/send-scheduled-broadcasts': typeof ApiPublicHooksSendScheduledBroadcastsRoute
   '/api/public/hooks/weather-alerts': typeof ApiPublicHooksWeatherAlertsRoute
   '/api/public/jobs/krishok-barta': typeof ApiPublicJobsKrishokBartaRoute
+  '/api/public/jobs/krishok-barta-prepare': typeof ApiPublicJobsKrishokBartaPrepareRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -583,6 +591,7 @@ export interface FileRoutesByTo {
   '/api/public/hooks/send-scheduled-broadcasts': typeof ApiPublicHooksSendScheduledBroadcastsRoute
   '/api/public/hooks/weather-alerts': typeof ApiPublicHooksWeatherAlertsRoute
   '/api/public/jobs/krishok-barta': typeof ApiPublicJobsKrishokBartaRoute
+  '/api/public/jobs/krishok-barta-prepare': typeof ApiPublicJobsKrishokBartaPrepareRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -656,6 +665,7 @@ export interface FileRoutesById {
   '/api/public/hooks/send-scheduled-broadcasts': typeof ApiPublicHooksSendScheduledBroadcastsRoute
   '/api/public/hooks/weather-alerts': typeof ApiPublicHooksWeatherAlertsRoute
   '/api/public/jobs/krishok-barta': typeof ApiPublicJobsKrishokBartaRoute
+  '/api/public/jobs/krishok-barta-prepare': typeof ApiPublicJobsKrishokBartaPrepareRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -730,6 +740,7 @@ export interface FileRouteTypes {
     | '/api/public/hooks/send-scheduled-broadcasts'
     | '/api/public/hooks/weather-alerts'
     | '/api/public/jobs/krishok-barta'
+    | '/api/public/jobs/krishok-barta-prepare'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -800,6 +811,7 @@ export interface FileRouteTypes {
     | '/api/public/hooks/send-scheduled-broadcasts'
     | '/api/public/hooks/weather-alerts'
     | '/api/public/jobs/krishok-barta'
+    | '/api/public/jobs/krishok-barta-prepare'
   id:
     | '__root__'
     | '/'
@@ -872,6 +884,7 @@ export interface FileRouteTypes {
     | '/api/public/hooks/send-scheduled-broadcasts'
     | '/api/public/hooks/weather-alerts'
     | '/api/public/jobs/krishok-barta'
+    | '/api/public/jobs/krishok-barta-prepare'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -926,6 +939,7 @@ export interface RootRouteChildren {
   ApiPublicHooksSendScheduledBroadcastsRoute: typeof ApiPublicHooksSendScheduledBroadcastsRoute
   ApiPublicHooksWeatherAlertsRoute: typeof ApiPublicHooksWeatherAlertsRoute
   ApiPublicJobsKrishokBartaRoute: typeof ApiPublicJobsKrishokBartaRoute
+  ApiPublicJobsKrishokBartaPrepareRoute: typeof ApiPublicJobsKrishokBartaPrepareRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -1420,6 +1434,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicJobsKrishokBartaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/jobs/krishok-barta-prepare': {
+      id: '/api/public/jobs/krishok-barta-prepare'
+      path: '/api/public/jobs/krishok-barta-prepare'
+      fullPath: '/api/public/jobs/krishok-barta-prepare'
+      preLoaderRoute: typeof ApiPublicJobsKrishokBartaPrepareRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -1564,6 +1585,7 @@ const rootRouteChildren: RootRouteChildren = {
     ApiPublicHooksSendScheduledBroadcastsRoute,
   ApiPublicHooksWeatherAlertsRoute: ApiPublicHooksWeatherAlertsRoute,
   ApiPublicJobsKrishokBartaRoute: ApiPublicJobsKrishokBartaRoute,
+  ApiPublicJobsKrishokBartaPrepareRoute: ApiPublicJobsKrishokBartaPrepareRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

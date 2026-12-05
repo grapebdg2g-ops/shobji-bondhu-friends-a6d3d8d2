@@ -1,4 +1,5 @@
 import { z } from "zod";
+import newsField from "@/assets/krishok-barta-field.webp.asset.json";
 
 export function isDhakaNewsToday(pubDate: string, now = new Date()): boolean {
   const date = new Date(pubDate);
@@ -23,8 +24,11 @@ export type NewsPick = z.infer<typeof pickSchema>;
 
 /** Ranked AI picks (best first), deduplicated and limited to supplied headlines. */
 export function parseNewsRanking(raw: string, count: number): NewsPick[] | null {
+  let json: unknown;
+  try { json = JSON.parse(raw.replace(/```json|```/g, "").trim()); }
+  catch { return null; }
   const parsed = z.object({ picks: z.array(z.unknown()).max(10) })
-    .safeParse(JSON.parse(raw.replace(/```json|```/g, "").trim()));
+    .safeParse(json);
   if (!parsed.success) return null;
   const seen = new Set<number>();
   const out: NewsPick[] = [];
@@ -37,14 +41,17 @@ export function parseNewsRanking(raw: string, count: number): NewsPick[] | null 
   return out.slice(0, 3);
 }
 
-export const KRISHOK_BARTA_FALLBACK_IMAGE = "/krishok-barta/default.webp";
+export const KRISHOK_BARTA_FALLBACK_IMAGE = newsField.url;
+export const NEWS_PREPARATION_CRON = "0 1 * * *"; // 07:00 Dhaka
+export const NEWS_PUBLICATION_CRON = "0 2 * * *"; // 08:00 Dhaka
 
 /** First ranked pick that has a publisher photo wins; otherwise the top pick with the fallback banner. */
 export function choosePickWithImage<T>(ranked: { pick: T; image: string | null }[]) {
-  if (!ranked.length) return null;
+  const first = ranked[0];
+  if (!first) return null;
   const withPhoto = ranked.find((r) => r.image);
-  if (withPhoto) return { pick: withPhoto.pick, image: withPhoto.image as string };
-  return { pick: ranked[0].pick, image: KRISHOK_BARTA_FALLBACK_IMAGE };
+  if (withPhoto?.image) return { pick: withPhoto.pick, image: withPhoto.image };
+  return { pick: first.pick, image: KRISHOK_BARTA_FALLBACK_IMAGE };
 }
 
 /** Dhaka calendar date (YYYY-MM-DD). */

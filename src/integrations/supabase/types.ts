@@ -769,6 +769,40 @@ export type Database = {
           },
         ]
       }
+      krishok_barta_job_state: {
+        Row: {
+          attempt_date: string | null
+          id: boolean
+          last_error: string | null
+          lease_token: string | null
+          lease_until: string | null
+          pause_reason: string | null
+          paused: boolean
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          attempt_date?: string | null
+          id?: boolean
+          last_error?: string | null
+          lease_token?: string | null
+          lease_until?: string | null
+          pause_reason?: string | null
+          paused?: boolean
+          updated_at?: string
+        }
+        Update: {
+          attempt_date?: string | null
+          id?: boolean
+          last_error?: string | null
+          lease_token?: string | null
+          lease_until?: string | null
+          pause_reason?: string | null
+          paused?: boolean
+          updated_at?: string
+        }
+        Relationships: []
+      }
       muted_users: {
         Row: {
           created_at: string
@@ -1723,6 +1757,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      acquire_krishok_barta_preparation: {
+        Args: { p_date: string; p_token: string }
+        Returns: boolean
+      }
       add_group_members: {
         Args: { _group_id: string; _member_ids: string[] }
         Returns: number
@@ -1760,6 +1798,10 @@ export type Database = {
       create_group_chat: {
         Args: { _member_ids: string[]; _name: string; _topic: string }
         Returns: string
+      }
+      finish_krishok_barta_preparation: {
+        Args: { p_error?: string; p_pause?: boolean; p_token: string }
+        Returns: undefined
       }
       get_connected_farmer_phone: {
         Args: { target_user_id: string }
@@ -1852,6 +1894,7 @@ export type Database = {
         Returns: number
       }
       mark_group_read: { Args: { _group_id: string }; Returns: undefined }
+      publish_krishok_barta_draft: { Args: { p_date: string }; Returns: string }
       record_cache_feedback: {
         Args: { _helpful: boolean; _id: string }
         Returns: undefined
@@ -1893,6 +1936,10 @@ export type Database = {
           isOneToOne: true
           isSetofReturn: false
         }
+      }
+      resume_krishok_barta_preparation: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
       }
       search_cache: {
         Args: {

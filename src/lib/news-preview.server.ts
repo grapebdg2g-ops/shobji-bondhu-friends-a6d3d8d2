@@ -47,6 +47,31 @@ async function fetchPage(value: string, signal: AbortSignal): Promise<{ url: str
   throw new Error("Invalid news URL or redirect limit");
 }
 
+// Check the image itself, not merely an OG tag. Never buffer a complete large photo.
+export async function verifyNewsImage(value: string): Promise<string | null> {
+  let url = safeNewsUrl(value);
+  const signal = AbortSignal.timeout(8000);
+  try {
+    for (let hop = 0; url && hop < 5; hop++) {
+      const response = await fetch(url, { redirect: "manual", signal, headers: { Range: "bytes=0-63" } });
+      if (response.status >= 300 && response.status < 400) {
+        const next = response.headers.get("location");
+        await response.body?.cancel();
+        url = next ? safeNewsUrl(next, url) : null;
+        continue;
+      }
+      const isImage = response.ok && /^image\/(jpeg|png|webp|gif|avif)(?:;|$)/i.test(response.headers.get("content-type") ?? "");
+      const reader = response.body?.getReader();
+      if (!reader) return null;
+      try {
+        const chunk = await reader.read();
+        return isImage && !chunk.done && chunk.value.byteLength > 0 ? url : null;
+      } finally { await reader.cancel(); }
+    }
+  } catch { /* The ranked fallback will supply a known image. */ }
+  return null;
+}
+
 export async function collectNewsPreview(sourceUrl: string) {
   const signal = AbortSignal.timeout(15_000);
   try {
@@ -78,7 +103,8 @@ export async function collectNewsPreview(sourceUrl: string) {
         }
       }
     }
-    return { url: page.url, image: new URL(page.url).hostname === "news.google.com" ? null : extractNewsImage(page.html, page.url) };
+    const image = new URL(page.url).hostname === "news.google.com" ? null : extractNewsImage(page.html, page.url);
+    return { url: page.url, image: image ? await verifyNewsImage(image) : null };
   } catch (error) {
     console.warn("News preview unavailable:", error instanceof Error ? error.message : "fetch failed");
     return { url: sourceUrl, image: null };

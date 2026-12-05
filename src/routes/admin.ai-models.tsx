@@ -3,6 +3,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState, useEffect } from "react";
 import { Bot, Save, CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
+import { NewsPreparationStatus } from "@/components/krishi/news-preparation-status";
 import {
   listAiModelSettings,
   updateAiModelSetting,
@@ -168,6 +169,7 @@ function AiModelsPage() {
       </div>
 
       {isLoading && <p className="text-sm text-gray-400 py-8 text-center">লোড হচ্ছে…</p>}
+      <NewsPreparationStatus />
       {!isLoading && settings.length === 0 && (
         <p className="text-sm text-gray-400 py-8 text-center">কোনো সেটিং পাওয়া যায়নি</p>
       )}
