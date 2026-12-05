@@ -1,6 +1,6 @@
 import { collectNewsPreview } from "@/lib/news-preview.server";
 import { newsPostPreview } from "@/lib/news-preview";
-import { isDhakaNewsToday, parseNewsRanking, choosePickWithImage, dhakaDate, type NewsPick } from "@/lib/krishok-barta";
+import { isDhakaNewsToday, parseNewsRanking, choosePickWithImage, dhakaDate, preparationReceipt, type NewsPick } from "@/lib/krishok-barta";
 import type { supabaseAdmin } from "@/integrations/supabase/client.server";
 
 // "কৃষক বার্তা": daily at 08:00 Dhaka, analyses today's agri news across Bangladesh
@@ -100,6 +100,7 @@ export async function prepareKrishokBarta(): Promise<Response> {
   if (lock.error) return Response.json({ ok: false, error: "preparation unavailable" }, { status: 503 });
   if (!lock.data) return Response.json({ ok: true, skipped: "prepared, paused or already attempted" });
   let failure: string | null = null;
+  let skipped = false;
   try {
     const queries: string[] = [];
     for (let i = 0; i < PAPERS.length; i += 6) {
@@ -118,6 +119,7 @@ export async function prepareKrishokBarta(): Promise<Response> {
     }).slice(0, 30);
     if (!fresh.length) {
       failure = "আজকের নতুন কৃষি সংবাদ পাওয়া যায়নি";
+      skipped = true;
       return Response.json({ ok: true, prepared: 0, reason: "no news" });
     }
     const list = fresh.map((n, i) => `${i + 1}. ${n.title} (${n.source || "সংবাদ"})`).join("\n");
@@ -130,6 +132,7 @@ export async function prepareKrishokBarta(): Promise<Response> {
     if (!picks) throw new Error("AI সংবাদ বাছাইয়ের ফল পড়া যায়নি");
     if (!picks.length) {
       failure = "AI কৃষি বিষয়ক সংবাদ বেছে নেয়নি";
+      skipped = true;
       return Response.json({ ok: true, prepared: 0, reason: "nothing relevant" });
     }
     const ranked: { pick: { selection: NewsPick; item: NewsItem; url: string }; image: string | null }[] = [];
@@ -160,9 +163,10 @@ export async function prepareKrishokBarta(): Promise<Response> {
     console.error("Krishok Barta preparation failed:", failure);
     return Response.json({ ok: false, error: failure }, { status: 502 });
   } finally {
-    // Fail closed: owner sees the reason and must explicitly resume; no inference replay.
+    // Fail closed on real errors (owner must resume; no inference replay). A quiet news day
+    // only records the reason; the same-day attempt guard still prevents a second AI call.
     const finished = await admin.rpc("finish_krishok_barta_preparation", {
-      p_token: token, p_error: failure ?? undefined, p_pause: Boolean(failure),
+      p_token: token, ...preparationReceipt({ failure, skipped }),
     });
     if (finished.error) console.error("News preparation receipt failed:", finished.error.message);
   }
