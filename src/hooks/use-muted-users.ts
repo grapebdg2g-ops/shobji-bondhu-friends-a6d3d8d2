@@ -6,6 +6,13 @@ import { toast } from "sonner";
 
 const PAGE_SIZE = 10;
 
+/**
+ * Stable fallback while muted ids load (or when signed out). A fresh `[]`
+ * default on every render changes hook dependencies each render, which made
+ * the feed refetch and re-subscribe in a loop until the query resolved.
+ */
+export const NO_MUTED_IDS: string[] = [];
+
 export function useMutedIds() {
   const { user } = useUser();
   return useQuery({

@@ -1,8 +1,9 @@
-import { useCallback, useEffect, useMemo } from "react";
+import { useCallback, useEffect, useMemo, useRef } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useUser } from "@/contexts/user-context";
 import { type ReactionType } from "@/lib/reactions";
+import { realtimeTopic } from "@/lib/realtime-topic";
 
 export type PostReaction = {
   post_id: string;
@@ -11,8 +12,7 @@ export type PostReaction = {
 };
 
 export type ReactionWriteResult =
-  | { ok: true }
-  | { ok: false; reason: "unauthenticated" | "storage" };
+  { ok: true } | { ok: false; reason: "unauthenticated" | "storage" };
 
 type ReactionState = {
   counts: Record<ReactionType, number>;
@@ -75,22 +75,26 @@ export function usePostReactions(postId: string, visiblePostIds: string[] = [pos
     staleTime: 30_000,
   });
 
+  // Read the latest batch key from a ref so loading more posts (which changes
+  // the key) does not tear down and re-create every card's subscription.
+  const queryKeyRef = useRef(queryKey);
+  queryKeyRef.current = queryKey;
   useEffect(() => {
-    if (postIds.length === 0) return;
+    if (!postId) return;
     const channel = supabase
-      .channel(`post-reaction-${postId}`)
+      .channel(realtimeTopic(`post-reaction-${postId}`))
       .on(
         "postgres_changes",
         { event: "*", schema: "public", table: "post_reactions", filter: `post_id=eq.${postId}` },
         () => {
-          void queryClient.invalidateQueries({ queryKey });
+          void queryClient.invalidateQueries({ queryKey: queryKeyRef.current });
         },
       )
       .subscribe();
     return () => {
       void supabase.removeChannel(channel);
     };
-  }, [postId, postIds.length, queryClient, queryKey]);
+  }, [postId, queryClient]);
 
   const state = useMemo<ReactionState>(() => {
     const counts = emptyReactionCounts();

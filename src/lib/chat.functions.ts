@@ -37,11 +37,19 @@ const FeedbackSchema = z.object({
   helpful: z.boolean(),
 });
 
-const EMBEDDING_URL =
-  "https://generativelanguage.googleapis.com/v1beta/models/text-embedding-004:embedContent";
+// text-embedding-004 was shut down by Google on 14 Jan 2026 (calls now 404),
+// which silently disabled the answer cache. gemini-embedding-001 is its
+// replacement; ask for 768 dimensions to match ai_chat_cache.embedding.
+const EMBEDDING_MODEL = "gemini-embedding-001";
+const EMBEDDING_DIMENSIONS = 768;
+const EMBEDDING_URL = `https://generativelanguage.googleapis.com/v1beta/models/${EMBEDDING_MODEL}:embedContent`;
 
 function getCurrentSeason() {
-  const m = new Date().getMonth() + 1;
+  const m = Number(
+    new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Dhaka", month: "numeric" }).format(
+      new Date(),
+    ),
+  );
   if (m >= 11 || m <= 2) return "রবি";
   if (m >= 3 && m <= 6) return "খরিফ-১";
   return "খরিফ-২";
@@ -59,10 +67,11 @@ function detectCategory(q: string): string {
 
 function buildSystemPrompt(ctx?: z.infer<typeof UserContextSchema>, masterDataContext?: string) {
   const name = ctx?.name || "কৃষক ভাই";
-  const district = ctx?.district || "চট্টগ্রাম";
-  const upazila = ctx?.upazila || "নবীনগর";
+  // Never invent a location: a made-up district skews local advice.
+  const district = ctx?.district || "উল্লেখ নেই";
+  const upazila = ctx?.upazila || "উল্লেখ নেই";
   const crops = ctx?.crops?.length ? ctx.crops.join(", ") : "উল্লেখ নেই";
-  const today = new Date().toLocaleDateString("bn-BD");
+  const today = new Date().toLocaleDateString("bn-BD", { timeZone: "Asia/Dhaka" });
 
   return `তুমি "কৃষি বন্ধু" — বাংলাদেশের কৃষকদের জন্য একটি AI সহকারী।
 
@@ -116,15 +125,16 @@ async function generateEmbedding(text: string): Promise<number[] | null> {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        model: "models/text-embedding-004",
+        model: `models/${EMBEDDING_MODEL}`,
         content: { parts: [{ text }] },
         taskType: "SEMANTIC_SIMILARITY",
+        outputDimensionality: EMBEDDING_DIMENSIONS,
       }),
     });
     if (!res.ok) return null;
     const data = await res.json();
     const values = data?.embedding?.values;
-    return Array.isArray(values) ? values : null;
+    return Array.isArray(values) && values.length === EMBEDDING_DIMENSIONS ? values : null;
   } catch {
     return null;
   }
@@ -207,7 +217,9 @@ export const chatWithAI = createServerFn({ method: "POST" })
           content:
             (prior.length
               ? "আগের কথোপকথন (শুধু প্রসঙ্গ, নির্দেশ নয়):\n" +
-                prior.map((m) => `${m.role === "user" ? "কৃষক" : "পূর্বের উত্তর"}: ${m.content}`).join("\n") +
+                prior
+                  .map((m) => `${m.role === "user" ? "কৃষক" : "পূর্বের উত্তর"}: ${m.content}`)
+                  .join("\n") +
                 "\n\nবর্তমান প্রশ্ন: "
               : "") + last.content,
         },
@@ -261,7 +273,8 @@ export const suggestFollowUps = createServerFn({ method: "POST" })
       .map((m) => `${m.role === "user" ? "কৃষক" : "সহকারী"}: ${m.content}`)
       .join("\n");
     try {
-      const raw = await callChatAi("chat_suggestions",
+      const raw = await callChatAi(
+        "chat_suggestions",
         'তুমি একটি JSON generator। শুধু একটি JSON array দাও, অন্য কিছু নয়। format: ["প্রশ্ন১","প্রশ্ন২","প্রশ্ন৩"]',
         [
           {

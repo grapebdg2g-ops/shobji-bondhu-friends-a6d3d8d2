@@ -7,6 +7,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useUser } from "@/contexts/user-context";
 import { sanitize } from "@/lib/sanitize";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { realtimeTopic } from "@/lib/realtime-topic";
 
 type Comment = {
   id: string;
@@ -73,7 +74,7 @@ export function CommentsSection({
 
   useEffect(() => {
     const channel = supabase
-      .channel(`post-comments-${postId}`)
+      .channel(realtimeTopic(`post-comments-${postId}`))
       .on(
         "postgres_changes",
         { event: "*", schema: "public", table: "post_comments", filter: `post_id=eq.${postId}` },

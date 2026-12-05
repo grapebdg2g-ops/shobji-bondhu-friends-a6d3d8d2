@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import type { OrganicFertilizerKey } from "@/data/organic-fertilizer-guide";
+import { realtimeTopic } from "@/lib/realtime-topic";
 
 export type OrganicGuideVideo = {
   id: string;
@@ -36,7 +37,7 @@ export function useOrganicGuideVideos(includeInactive = false) {
 
   useEffect(() => {
     const channel = supabase
-      .channel(`organic-guide-videos-${includeInactive ? "admin" : "app"}`)
+      .channel(realtimeTopic(`organic-guide-videos-${includeInactive ? "admin" : "app"}`))
       .on(
         "postgres_changes",
         { event: "*", schema: "public", table: "organic_guide_videos" },

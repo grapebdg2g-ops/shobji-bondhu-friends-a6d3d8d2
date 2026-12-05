@@ -1,6 +1,7 @@
 import { useEffect, useMemo } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { realtimeTopic } from "@/lib/realtime-topic";
 
 type Completion = { plan_id: string; task_id: string };
 
@@ -27,7 +28,7 @@ export function useCropCompletions(userId: string | null) {
   useEffect(() => {
     if (!userId) return;
     const channel = supabase
-      .channel(`crop-completions-${userId}`)
+      .channel(realtimeTopic(`crop-completions-${userId}`))
       .on(
         "postgres_changes",
         {
