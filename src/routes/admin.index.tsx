@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
+import { useProSummary } from "@/hooks/use-pro-summary";
 import {
   Users,
   UserPlus,
@@ -37,6 +38,7 @@ export const Route = createFileRoute("/admin/")({
 const COLORS = ["#16a34a", "#0284c7", "#f59e0b", "#8b5cf6", "#ef4444"];
 
 function OverviewPage() {
+  const { data: pro } = useProSummary();
   const { data: stats } = useQuery({
     queryKey: ["admin", "overview", "stats"],
     refetchInterval: 30_000,
@@ -264,15 +266,15 @@ function OverviewPage() {
         <Stat
           icon={Star}
           label="Pro User"
-          value={0}
-          sub="শীঘ্রই"
+          value={pro?.activePro ?? 0}
+          sub="সক্রিয় সাবস্ক্রিপশন"
           accent="bg-yellow-50 text-yellow-700"
         />
         <Stat
           icon={DollarSign}
           label="Revenue"
-          valueRaw={fmtBdt(0)}
-          sub="শীঘ্রই"
+          valueRaw={fmtBdt(pro?.monthRevenue ?? 0)}
+          sub="এই মাসে"
           accent="bg-green-50 text-green-700"
         />
       </section>

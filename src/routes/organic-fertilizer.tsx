@@ -8,7 +8,7 @@ import {
   type OrganicFertilizerKey,
 } from "@/data/organic-fertilizer-guide";
 import { UNIT_LABEL, UNIT_TO_SHOTOK, type Unit } from "@/data/fertilizer-guide";
-import { MASTER_CROP_LABELS } from "@/lib/crop-options";
+import { MASTER_CROP_LABELS, MASTER_CROP_OPTIONS } from "@/lib/crop-options";
 import { toBn } from "@/lib/bn";
 import { useOrganicGuideVideos } from "@/hooks/use-organic-guide-videos";
 
@@ -431,6 +431,10 @@ function Recipes({ recipes, color }: { recipes: any[]; color: string }) {
   );
 }
 
+const VEGETABLE_LABELS = new Set(
+  MASTER_CROP_OPTIONS.filter((c) => c.category === "সবজি").map((c) => c.label),
+);
+
 function Calculator({ activeKey }: { activeKey: OrganicFertilizerKey }) {
   const calcKey = CALC_KEYS[activeKey]!;
   const redKey = REDUCTION_KEYS[activeKey];
@@ -443,6 +447,8 @@ function Calculator({ activeKey }: { activeKey: OrganicFertilizerKey }) {
     if (name.includes("ধান") && availableCrops.has("ধান")) return "ধান";
     if ((name === "লাউ" || name === "মিষ্টি কুমড়া") && availableCrops.has("লাউ/কুমড়া"))
       return "লাউ/কুমড়া";
+    // Vegetables without their own row use the guide's general vegetable rate.
+    if (VEGETABLE_LABELS.has(name) && availableCrops.has("সবজি")) return "সবজি";
     return null;
   };
 
@@ -530,6 +536,11 @@ function Calculator({ activeKey }: { activeKey: OrganicFertilizerKey }) {
             <div className="font-bold text-emerald-900">
               {crop} — {toBn(area)} {UNIT_LABEL[unit]}-এর জন্য
             </div>
+            {rateKey === "সবজি" && crop !== "সবজি" && (
+              <p className="text-xs text-emerald-800">
+                এই ফসলের আলাদা হার নেই, তাই সাধারণ সবজির হার দেখানো হচ্ছে।
+              </p>
+            )}
 
             <div className="flex items-center justify-between bg-white rounded-xl p-3">
               <span className="flex items-center gap-2 text-sm font-semibold text-gray-800">
