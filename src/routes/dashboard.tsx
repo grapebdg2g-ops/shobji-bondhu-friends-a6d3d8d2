@@ -48,7 +48,7 @@ const CropAdvisoryWidget = lazy(() =>
     default: m.CropAdvisoryWidget,
   })),
 );
-import { useMutedIds } from "@/hooks/use-muted-users";
+import { useMutedIds, NO_MUTED_IDS } from "@/hooks/use-muted-users";
 import { supabase } from "@/integrations/supabase/client";
 import type { Post } from "@/hooks/use-feed";
 import { readSavedPostIds, writeSavedPostIds } from "@/lib/saved-posts";
@@ -59,6 +59,7 @@ import { NewsLinkPreview } from "@/components/krishi/news-link-preview";
 import { newsPostPreview } from "@/lib/news-preview";
 import { Button } from "@/components/ui/button";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, type CarouselApi } from "@/components/ui/carousel";
+import { realtimeTopic } from "@/lib/realtime-topic";
 
 export const Route = createFileRoute("/dashboard")({
   component: Dashboard,
@@ -759,7 +760,7 @@ function CommunityFeedSection({
   userName: string | null;
   onCompose: () => void;
 }) {
-  const { data: mutedIds = [] } = useMutedIds();
+  const { data: mutedIds = NO_MUTED_IDS } = useMutedIds();
   const queryClient = useQueryClient();
   const feedKey = useMemo(() => ["dashboard-feed", mutedIds.join(",")], [mutedIds]);
   const [savedIds, setSavedIds] = useState<string[]>([]);
@@ -781,7 +782,7 @@ function CommunityFeedSection({
 
   useEffect(() => {
     const channel = supabase
-      .channel("dashboard-community-feed")
+      .channel(realtimeTopic("dashboard-community-feed"))
       .on("postgres_changes", { event: "*", schema: "public", table: "posts" }, (payload) => {
         queryClient.setQueryData<Post[]>(feedKey, (current = []) => {
           if (payload.eventType === "DELETE")

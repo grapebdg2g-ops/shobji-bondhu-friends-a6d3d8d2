@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { realtimeTopic } from "@/lib/realtime-topic";
 
 export type PostType = "general" | "help" | "success" | "weather";
 
@@ -30,12 +31,19 @@ export type FeedFilters = {
 };
 
 const PAGE_SIZE = 10;
+const NO_IDS: string[] = [];
+
+/** Append rows that are not already shown (offset pages shift when new posts arrive). */
+function appendUnique(current: Post[], rows: Post[]): Post[] {
+  const seen = new Set(current.map((post) => post.id));
+  return [...current, ...rows.filter((post) => !seen.has(post.id))];
+}
 
 export function useFeed(
   filters: FeedFilters,
   myDistrict: string | null,
   myUpazila: string | null = null,
-  mutedIds: string[] = [],
+  mutedIds: string[] = NO_IDS,
 ) {
   const [posts, setPosts] = useState<Post[]>([]);
   const [loading, setLoading] = useState(true);
@@ -93,7 +101,7 @@ export function useFeed(
         return;
       }
       const rows = (data as Post[]) ?? [];
-      setPosts((prev) => (reset ? rows : [...prev, ...rows]));
+      setPosts((prev) => (reset ? rows : appendUnique(prev, rows)));
       setHasMore(rows.length === PAGE_SIZE);
       pageRef.current += 1;
       setLoading(false);
@@ -115,7 +123,9 @@ export function useFeed(
   useEffect(() => {
     const channel = supabase
       .channel(
-        `shared-feed-${filters.districtMode}-${filters.district ?? "none"}-${myDistrict ?? "none"}-${myUpazila ?? "none"}`,
+        realtimeTopic(
+          `shared-feed-${filters.districtMode}-${filters.district ?? "none"}-${myDistrict ?? "none"}-${myUpazila ?? "none"}`,
+        ),
       )
       .on("postgres_changes", { event: "*", schema: "public", table: "posts" }, (payload) => {
         if (payload.eventType === "DELETE") {
@@ -152,7 +162,10 @@ export function useFeed(
     load(false);
   }, [load, loading, loadingMore, hasMore]);
 
-  const prepend = useCallback((p: Post) => setPosts((prev) => [p, ...prev]), []);
+  const prepend = useCallback(
+    (p: Post) => setPosts((prev) => [p, ...prev.filter((post) => post.id !== p.id)]),
+    [],
+  );
   const updateById = useCallback((id: string, patch: Partial<Post>) => {
     setPosts((prev) => prev.map((x) => (x.id === id ? { ...x, ...patch } : x)));
   }, []);

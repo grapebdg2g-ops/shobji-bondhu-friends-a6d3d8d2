@@ -12,7 +12,8 @@ import { BottomSheet } from "@/components/krishi/bottom-sheet";
 import { PriceCardSkeleton } from "@/components/krishi/price-card-skeleton";
 import { sanitize } from "@/lib/sanitize";
 import { ContentMenu } from "@/components/krishi/content-menu";
-import { useMutedIds } from "@/hooks/use-muted-users";
+import { useMutedIds, NO_MUTED_IDS } from "@/hooks/use-muted-users";
+import { realtimeTopic } from "@/lib/realtime-topic";
 
 export const Route = createFileRoute("/prices")({
   component: PricesPage,
@@ -163,7 +164,7 @@ function PricesPage() {
     loadPrices(district);
 
     const ch = supabase
-      .channel(`prices-${district}`)
+      .channel(realtimeTopic(`prices-${district}`))
       .on(
         "postgres_changes",
         { event: "INSERT", schema: "public", table: "prices", filter: `district=eq.${district}` },
@@ -190,7 +191,7 @@ function PricesPage() {
     };
   }, [district, loadPrices]);
 
-  const { data: mutedIds = [] } = useMutedIds();
+  const { data: mutedIds = NO_MUTED_IDS } = useMutedIds();
   const mutedSet = useMemo(() => new Set(mutedIds), [mutedIds]);
 
   const filtered = useMemo(() => {

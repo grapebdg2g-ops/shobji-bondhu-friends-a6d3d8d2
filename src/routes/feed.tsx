@@ -20,7 +20,7 @@ import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
 import { useUser } from "@/contexts/user-context";
 import { useFeed, type FeedFilters, type Post, type PostType } from "@/hooks/use-feed";
-import { useMutedIds } from "@/hooks/use-muted-users";
+import { useMutedIds, NO_MUTED_IDS } from "@/hooks/use-muted-users";
 import { ContentMenu } from "@/components/krishi/content-menu";
 import { BottomSheet } from "@/components/krishi/bottom-sheet";
 const CreatePostSheet = lazy(() =>
@@ -41,6 +41,7 @@ import { useAuthorAvatars } from "@/hooks/use-author-avatars";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { NewsLinkPreview } from "@/components/krishi/news-link-preview";
 import { newsPostPreview } from "@/lib/news-preview";
+import { realtimeTopic } from "@/lib/realtime-topic";
 
 const feedSearchSchema = z.object({
   filter: z.enum(["all", "help", "success"]).optional().catch("all"),
@@ -152,7 +153,7 @@ function FeedPage() {
     });
   }, [filter]);
 
-  const { data: mutedIds = [] } = useMutedIds();
+  const { data: mutedIds = NO_MUTED_IDS } = useMutedIds();
   const {
     posts,
     loading,
@@ -261,7 +262,7 @@ function FeedPage() {
     setNewCount(0);
     const filterStr = districtForSub ? `district=eq.${districtForSub}` : undefined;
     const ch = supabase
-      .channel(`feed-${districtForSub ?? "all"}`)
+      .channel(realtimeTopic(`feed-${districtForSub ?? "all"}`))
       .on(
         "postgres_changes",
         {

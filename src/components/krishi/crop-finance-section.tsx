@@ -182,7 +182,7 @@ export function CropFinanceSection({
     if (!w) return toast.error("পপআপ চালু করুন");
     w.document
       .write(`<html><head><meta charset="utf-8"><title>${esc(cropType)} আয়-ব্যয় রিপোর্ট</title><link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla&display=swap" rel="stylesheet"><style>body{font-family:'Tiro Bangla',serif;padding:24px;color:#111}table{width:100%;border-collapse:collapse;margin-bottom:12px}td,th{border:1px solid #999;padding:6px;text-align:left}.r{text-align:right}h1{margin:0}.sum td{font-weight:bold}</style></head><body>
-<h1>কৃষক বন্ধু — আয়-ব্যয় রিপোর্ট</h1><p>ফসল: <b>${esc(cropType)}</b> · তারিখ: ${formatBnDate(new Date().toISOString().slice(0, 10))}</p>
+<h1>কৃষক বন্ধু — আয়-ব্যয় রিপোর্ট</h1><p>ফসল: <b>${esc(cropType)}</b> · তারিখ: ${formatBnDate(new Date())}</p>
 ${ENTRY_TYPES.filter((t) => totals[t] > 0)
   .map(table)
   .join("")}
