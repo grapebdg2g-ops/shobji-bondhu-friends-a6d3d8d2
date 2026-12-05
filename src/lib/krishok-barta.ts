@@ -54,6 +54,14 @@ export function choosePickWithImage<T>(ranked: { pick: T; image: string | null }
   return { pick: first.pick, image: KRISHOK_BARTA_FALLBACK_IMAGE };
 }
 
+/** How a finished preparation is recorded. A quiet news day ("skip") is not an error:
+ * it is shown to the owner but does not pause the job, so tomorrow runs normally.
+ * Any real failure pauses for admin review so billed AI work is never replayed. */
+export function preparationReceipt(outcome: { failure: string | null; skipped: boolean }) {
+  if (!outcome.failure) return { p_error: undefined, p_pause: false };
+  return { p_error: outcome.failure, p_pause: !outcome.skipped };
+}
+
 /** Dhaka calendar date (YYYY-MM-DD). */
 export function dhakaDate(now = new Date()) {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Dhaka" }).format(now);
