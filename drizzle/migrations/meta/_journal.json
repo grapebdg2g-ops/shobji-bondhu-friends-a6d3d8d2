@@ -183,6 +183,13 @@
       "when": 1796446321249,
       "tag": "0025_krishok_barta_staging_safety",
       "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1796493600000,
+      "tag": "0026_krishok_barta_prepare_schedule",
+      "breakpoints": true
     }
   ]
 }
