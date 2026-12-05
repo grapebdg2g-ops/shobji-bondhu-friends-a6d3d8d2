@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { useProSummary } from "@/hooks/use-pro-summary";
 import { useServerFn } from "@tanstack/react-start";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid, ResponsiveContainer } from "recharts";
 import { Download } from "lucide-react";
@@ -75,6 +76,7 @@ function AnalyticsPage() {
     },
   });
 
+  const { data: pro } = useProSummary();
   const { data: retention } = useQuery({
     queryKey: ["admin", "analytics", "retention"],
     queryFn: async () => {
@@ -183,7 +185,11 @@ function AnalyticsPage() {
           sub={`কোহোর্ট: ${toBn(retention?.total ?? 0)} জন`}
         />
         <Stat label="সক্রিয় জেলা" value={toBn(districts.length)} />
-        <Stat label="MRR (Revenue)" value={fmtBdt(0)} sub="Pro শীঘ্রই" />
+        <Stat
+          label="এই মাসের আয় (Pro)"
+          value={fmtBdt(pro?.monthRevenue ?? 0)}
+          sub={`সক্রিয় Pro: ${toBn(pro?.activePro ?? 0)} জন`}
+        />
       </div>
 
       <Card title="সক্রিয় জেলা (টপ ১০)" onExport={() => exportCsv(districts, "districts")}>

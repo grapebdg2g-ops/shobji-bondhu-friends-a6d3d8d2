@@ -34,6 +34,7 @@ import { useCropCompletions } from "@/hooks/use-crop-completions";
 import { CropFinanceSection } from "@/components/krishi/crop-finance-section";
 import { GapProtocolSection } from "@/components/krishi/gap-protocol-section";
 import { isTaskDone, legacyUpgrades, stableTaskId } from "@/lib/task-id";
+import { setTaskReminder } from "@/lib/task-reminders";
 
 export const Route = createFileRoute("/crop-guide/plan/$planId")({
   component: PlanAdvisory,
@@ -92,6 +93,7 @@ function PlanAdvisory() {
     idx: number;
   } | null>(null);
   const [loaded, setLoaded] = useState(false);
+  const [reminding, setReminding] = useState(false);
   const [phiUntil, setPhiUntil] = useState<{ date: Date; product: string } | null>(null);
   useEffect(() => {
     if (!user) return;
@@ -219,6 +221,29 @@ function PlanAdvisory() {
       return;
     }
     toast.success("কাজ সম্পন্ন হিসেবে চিহ্নিত");
+  }
+
+  async function remindTask(stage: FarmingStage, task: FarmingTask) {
+    if (!user || !plan || reminding) return;
+    setReminding(true);
+    try {
+      const r = await setTaskReminder({
+        userId: user.id,
+        planId,
+        cropType: plan.crop_type,
+        plantingDate: plan.planting_date,
+        stageStartDay: stage.startDay,
+        taskTitle: task.title,
+        taskDesc: task.desc,
+      });
+      const when = formatBnDate(r.date);
+      if (r.alreadySet) toast.info(`রিমাইন্ডার আগেই দেওয়া আছে — ${when}`);
+      else toast.success(`রিমাইন্ডার সেট হয়েছে — ${when} সকাল ৬টায় জানানো হবে`);
+    } catch {
+      toast.error("রিমাইন্ডার সংরক্ষণ ব্যর্থ");
+    } finally {
+      setReminding(false);
+    }
   }
 
   async function handleShare() {
@@ -582,8 +607,9 @@ function PlanAdvisory() {
                         <Check className="h-4 w-4" /> {done ? "সম্পন্ন" : "সম্পন্ন হয়েছে"}
                       </button>
                       <button
-                        onClick={() => toast.info("রিমাইন্ডার শীঘ্রই আসছে")}
-                        className="py-3 rounded-xl bg-sky-50 text-sky-700 font-bold text-sm ring-1 ring-sky-200 inline-flex items-center justify-center gap-1.5"
+                        onClick={() => remindTask(activeTask.stage, activeTask.task)}
+                        disabled={reminding}
+                        className="disabled:opacity-60 py-3 rounded-xl bg-sky-50 text-sky-700 font-bold text-sm ring-1 ring-sky-200 inline-flex items-center justify-center gap-1.5"
                       >
                         <Bell className="h-4 w-4" /> রিমাইন্ডার
                       </button>
