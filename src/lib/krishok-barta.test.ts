@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { isDhakaNewsToday, parseNewsSelection, parseNewsRanking, choosePickWithImage, KRISHOK_BARTA_FALLBACK_IMAGE, NEWS_PREPARATION_CRON, NEWS_PUBLICATION_CRON, dhakaDate } from "./krishok-barta";
+import { isDhakaNewsToday, parseNewsSelection, parseNewsRanking, choosePickWithImage, KRISHOK_BARTA_FALLBACK_IMAGE, NEWS_PREPARATION_CRON, NEWS_PUBLICATION_CRON, dhakaDate, preparationReceipt } from "./krishok-barta";
 
 test("daily news uses today's Bangladesh date, not the previous 24 hours", () => {
   const now = new Date("2026-11-14T02:00:00Z");
@@ -41,4 +41,12 @@ test("preparation starts at 7 and publication at 8 Bangladesh time, one hour apa
 test("bad ranking output does not select a made-up news item", () => {
   expect(parseNewsRanking("truncated JSON", 3)).toBeNull();
   expect(choosePickWithImage([])).toBeNull();
+});
+
+test("a quiet news day is recorded without pausing; real failures still pause", () => {
+  expect(preparationReceipt({ failure: null, skipped: false })).toEqual({ p_error: undefined, p_pause: false });
+  expect(preparationReceipt({ failure: "আজকের নতুন কৃষি সংবাদ পাওয়া যায়নি", skipped: true }))
+    .toEqual({ p_error: "আজকের নতুন কৃষি সংবাদ পাওয়া যায়নি", p_pause: false });
+  expect(preparationReceipt({ failure: "AI সংবাদ বাছাইয়ের ফল পড়া যায়নি", skipped: false }))
+    .toEqual({ p_error: "AI সংবাদ বাছাইয়ের ফল পড়া যায়নি", p_pause: true });
 });
