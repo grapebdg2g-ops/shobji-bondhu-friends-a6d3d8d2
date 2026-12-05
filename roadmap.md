@@ -4,6 +4,7 @@
 - [x] Store daily drafts with source links and validated images, with a known agricultural image fallback.
 - [x] Split bounded preparation and atomic publication; lease, deduplication and owner-visible pause state prevent replay.
 - [x] Quiet news days (no fresh news or no relevant AI pick) record the reason without pausing; real failures still pause.
+- [x] 08:00 publish callbacks (#13 and #14) prepare today's draft first when no 07:00 preparation ran, so one existing schedule is enough; lease and per-day guard keep it to one AI call and one post.
 - [ ] Test real preparation, image rendering and duplicate-free publication.
 - [ ] Publish new preparation callback and activate 07:00/08:00 Dhaka schedules; retire the legacy schedule after successful publication. User approved publishing and activation.
 

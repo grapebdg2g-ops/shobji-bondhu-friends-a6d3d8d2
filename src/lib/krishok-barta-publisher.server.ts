@@ -172,7 +172,7 @@ export async function prepareKrishokBarta(): Promise<Response> {
   }
 }
 
-/** Publication only reads today's draft; it never fetches news or calls AI. */
+/** Publication posts today's draft. If none exists yet it first runs the guarded preparation once. */
 export async function publishKrishokBarta(request: Request): Promise<Response> {
   const { supabaseAdmin: admin } = await import("@/integrations/supabase/client.server");
   if (new URL(request.url).searchParams.get("enrich") === "1") {
@@ -193,7 +193,15 @@ export async function publishKrishokBarta(request: Request): Promise<Response> {
     }
     return Response.json({ ok: true, enriched });
   }
-  const result = await admin.rpc("publish_krishok_barta_draft", { p_date: dhakaDate() });
+  // Catch-up: if no 07:00 preparation schedule ran, prepare today's draft now. Safe to call
+  // from every publish trigger (#13, #14): the database lease and per-day attempt guard allow
+  // at most one preparation per Dhaka day, and an existing draft makes this a no-op.
+  const date = dhakaDate();
+  const existing = await admin.from("krishok_barta_drafts").select("id").eq("news_date", date).maybeSingle();
+  if (existing.error) return Response.json({ ok: false, error: "news publication unavailable" }, { status: 503 });
+  let preparation: unknown = "draft already prepared";
+  if (!existing.data) preparation = await prepareKrishokBarta().then((r) => r.json()).catch(() => "preparation failed");
+  const result = await admin.rpc("publish_krishok_barta_draft", { p_date: date });
   if (result.error) return Response.json({ ok: false, error: "news publication unavailable" }, { status: 503 });
-  return Response.json({ ok: true, posted: result.data ? 1 : 0, post_id: result.data });
+  return Response.json({ ok: true, posted: result.data ? 1 : 0, post_id: result.data, preparation });
 }
