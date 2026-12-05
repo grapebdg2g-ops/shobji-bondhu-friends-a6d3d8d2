@@ -110,7 +110,10 @@ for (const provider of ["gemini", "torveai", "lovable_gateway"] as const) {
       return Response.json({ text: "টমেটো" });
     }) as unknown as typeof fetch;
     const run = transcribeAudio as unknown as (args: unknown) => Promise<{ text: string }>;
-    expect(await run({ data: { audioBase64: "YXVkaW8=", mimeType: "audio/webm" } })).toEqual({
+    const quotaContext = { supabase: { rpc: async () => ({ data: true, error: null }) } };
+    expect(
+      await run({ data: { audioBase64: "YXVkaW8=", mimeType: "audio/webm" }, context: quotaContext }),
+    ).toEqual({
       text: "টমেটো",
     });
     expect(globalThis.fetch).toHaveBeenCalledTimes(1);

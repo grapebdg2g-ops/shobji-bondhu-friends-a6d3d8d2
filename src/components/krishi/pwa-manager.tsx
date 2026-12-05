@@ -120,11 +120,15 @@ export function PWAManager() {
       if (outcome === "accepted") {
         try {
           const { data } = await supabase.auth.getSession();
-          await supabase.from("app_installs").insert({
-            user_id: data.session?.user.id ?? null,
-            platform: navigator.platform,
-            user_agent: navigator.userAgent,
-          });
+          // Only signed-in installs are recorded (database rejects anonymous rows).
+          const userId = data.session?.user.id;
+          if (userId) {
+            await supabase.from("app_installs").insert({
+              user_id: userId,
+              platform: navigator.platform,
+              user_agent: navigator.userAgent,
+            });
+          }
         } catch {
           // best-effort tracking
         }
