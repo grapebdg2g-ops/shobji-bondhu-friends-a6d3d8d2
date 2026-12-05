@@ -7,6 +7,7 @@ import {
   buildMasterDataContext,
 } from "@/lib/crop-data";
 import { getAiSetting, callAi } from "@/lib/ai-settings.server";
+import { assertAiQuota, consumeAiQuota } from "@/lib/ai-quota.server";
 
 const MessageSchema = z.object({
   role: z.enum(["user", "assistant"]),
@@ -136,12 +137,14 @@ export const chatWithAI = createServerFn({ method: "POST" })
   .handler(
     async ({
       data,
+      context,
     }): Promise<{
       reply: string;
       source: "cache" | "gemini";
       cacheId: string | null;
       similarity?: number;
     }> => {
+      await assertAiQuota(context.supabase, "chat");
       const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
       const lastUser = [...data.messages].reverse().find((m) => m.role === "user");
@@ -255,7 +258,8 @@ export const recordCacheFeedback = createServerFn({ method: "POST" })
 export const suggestFollowUps = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: unknown) => SuggestInputSchema.parse(d))
-  .handler(async ({ data }): Promise<{ suggestions: string[] }> => {
+  .handler(async ({ data, context }): Promise<{ suggestions: string[] }> => {
+    if (!(await consumeAiQuota(context.supabase, "follow_ups"))) return { suggestions: [] };
     const transcript = data.messages
       .slice(-6)
       .map((m) => `${m.role === "user" ? "কৃষক" : "সহকারী"}: ${m.content}`)
