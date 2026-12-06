@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate, useRouter } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate, useRouter } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useReducer, useRef, useState } from "react";
 import {
@@ -13,9 +13,11 @@ import {
   ChevronDown,
   X,
   History,
+  Video,
 } from "lucide-react";
 import { toast } from "sonner";
 import { BengaliButton } from "@/components/krishi/bengali-button";
+import { SpeakButton } from "@/components/krishi/speak-button";
 import { cn } from "@/lib/utils";
 import { analyzeDisease, type DiseaseResult } from "@/lib/disease.functions";
 import { toBn } from "@/lib/bn";
@@ -358,6 +360,22 @@ function LandingScreen({
         </BengaliButton>
       </div>
 
+      <Link
+        to="/live-diagnosis"
+        search={crop ? { crop } : {}}
+        className="flex items-center gap-3 rounded-2xl border border-primary/30 bg-primary/5 p-4 active:scale-[0.99] transition"
+      >
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
+          <Video className="h-5 w-5" />
+        </span>
+        <span className="min-w-0">
+          <span className="block text-base font-bold text-foreground">লাইভ ক্যামেরায় দেখান</span>
+          <span className="block text-sm text-muted-foreground">
+            ক্যামেরা ধরুন, AI দেখে মুখে বাংলায় বলে দেবে
+          </span>
+        </span>
+      </Link>
+
       <div>
         <h2 className="text-base font-bold text-foreground mb-2">
           কোন ফসল? <span className="text-destructive">*</span>
@@ -549,6 +567,12 @@ function ResultScreen({
             AI সহায়ক বিশ্লেষণ — নিশ্চিত নির্ণয় নয়। রাসায়নিক ব্যবহারের আগে product label, PHI/PPE
             যাচাই করুন{result.severity === "high" ? " এবং উপজেলা কৃষি কর্মকর্তার পরামর্শ নিন" : ""}।
           </p>
+          <SpeakButton
+            id={`disease-result-${result.diseaseName}`}
+            text={resultSpeech(result, sev.label)}
+            label="ফলাফল শুনুন"
+            className="mt-2"
+          />
         </div>
       </div>
 
@@ -612,6 +636,14 @@ function ResultScreen({
       </BengaliButton>
     </div>
   );
+}
+
+function resultSpeech(r: DiseaseResult, severityLabel: string): string {
+  const parts = [`রোগ: ${r.diseaseName}। তীব্রতা: ${severityLabel}।`, r.description];
+  if (r.treatments.length) parts.push(`চিকিৎসা। ${r.treatments.join("। ")}।`);
+  if (r.prevention.length) parts.push(`প্রতিরোধ। ${r.prevention.join("। ")}।`);
+  parts.push("এটি AI সহায়ক বিশ্লেষণ, নিশ্চিত নির্ণয় নয়।");
+  return parts.join("\n");
 }
 
 function Section({

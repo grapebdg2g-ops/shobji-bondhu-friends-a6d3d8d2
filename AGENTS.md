@@ -35,3 +35,5 @@
 - Save crop checklist ticks with stableTaskId (src/lib/task-id.ts, title-based) and read via isTaskDone, which also honours legacy index ids; reordering guide tasks must never move a farmer's tick.
 
 - Name every realtime channel with realtimeTopic() (src/lib/realtime-topic.ts) and keep fallback arrays used in hook dependencies stable (e.g. NO_MUTED_IDS); reused topics return a leaving channel and fresh `[]` defaults cause refetch/resubscribe loops.
+
+- Voice AI: read-aloud goes through SpeakButton/speech-player (device Bangla voice first, then quota-limited Gemini TTS in ≤400-char chunks); live camera diagnosis mints a single-use Gemini Live token locked to the setup on the server (quota fails closed) and streams camera/mic from the browser, so the API key never reaches the phone.

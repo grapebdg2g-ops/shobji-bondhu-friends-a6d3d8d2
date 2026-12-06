@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 import { getCrop, type CropData, type Variety, type SoilType } from "@/data/master-crop-data";
 import { toBn, fmtBdt } from "@/lib/bn";
+import { SpeakButton } from "@/components/krishi/speak-button";
 
 export const Route = createFileRoute("/vegetable-guide/$slug")({
   component: CropDetailPage,
@@ -157,6 +158,12 @@ function CropDetailPage() {
           <p className="text-sm text-white/85 mt-2">
             {crop.nameEn} — {crop.category}
           </p>
+          <SpeakButton
+            id={`crop-guide-${crop.id}`}
+            text={cropSpeech(crop)}
+            label="গাইড শুনুন"
+            className="mt-3 border-white/40 bg-white/15 text-white"
+          />
         </div>
 
         {/* Quick stats */}
@@ -204,6 +211,17 @@ function CropDetailPage() {
       </div>
     </main>
   );
+}
+
+function cropSpeech(crop: CropData): string {
+  const parts = [
+    `${crop.name} চাষ গাইড।`,
+    `মৌসুম: ${crop.seasons.join(" ও ")}। মোট সময় ${toBn(crop.totalDays)} দিন।`,
+    `উপযুক্ত মাটি: ${crop.soilTypes.join(", ")}। পানির চাহিদা ${crop.waterRequirement}। ঝুঁকি ${crop.riskLevel}।`,
+  ];
+  if (crop.riskFactors.length) parts.push(`ঝুঁকির কারণ: ${crop.riskFactors.join(", ")}।`);
+  if (crop.tips.length) parts.push(`পরামর্শ। ${crop.tips.join("। ")}।`);
+  return parts.join("\n");
 }
 
 function Stat({ icon, top, bottom }: { icon: string; top: string; bottom: string }) {

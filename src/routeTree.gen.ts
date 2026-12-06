@@ -21,6 +21,7 @@ import { Route as ExchangeRouteImport } from './routes/exchange'
 import { Route as FarmersRouteImport } from './routes/farmers'
 import { Route as FeedRouteImport } from './routes/feed'
 import { Route as FriendsRouteImport } from './routes/friends'
+import { Route as LiveDiagnosisRouteImport } from './routes/live-diagnosis'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as McpRouteImport } from './routes/mcp'
 import { Route as MessagesRouteImport } from './routes/messages'
@@ -139,6 +140,11 @@ const FeedRoute = FeedRouteImport.update({
 const FriendsRoute = FriendsRouteImport.update({
   id: '/friends',
   path: '/friends',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LiveDiagnosisRoute = LiveDiagnosisRouteImport.update({
+  id: '/live-diagnosis',
+  path: '/live-diagnosis',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -462,6 +468,7 @@ export interface FileRoutesByFullPath {
   '/farmers': typeof FarmersRoute
   '/feed': typeof FeedRoute
   '/friends': typeof FriendsRoute
+  '/live-diagnosis': typeof LiveDiagnosisRoute
   '/login': typeof LoginRoute
   '/mcp': typeof McpRoute
   '/messages': typeof MessagesRouteWithChildren
@@ -533,6 +540,7 @@ export interface FileRoutesByTo {
   '/farmers': typeof FarmersRoute
   '/feed': typeof FeedRoute
   '/friends': typeof FriendsRoute
+  '/live-diagnosis': typeof LiveDiagnosisRoute
   '/login': typeof LoginRoute
   '/mcp': typeof McpRoute
   '/messages': typeof MessagesRouteWithChildren
@@ -607,6 +615,7 @@ export interface FileRoutesById {
   '/farmers': typeof FarmersRoute
   '/feed': typeof FeedRoute
   '/friends': typeof FriendsRoute
+  '/live-diagnosis': typeof LiveDiagnosisRoute
   '/login': typeof LoginRoute
   '/mcp': typeof McpRoute
   '/messages': typeof MessagesRouteWithChildren
@@ -682,6 +691,7 @@ export interface FileRouteTypes {
     | '/farmers'
     | '/feed'
     | '/friends'
+    | '/live-diagnosis'
     | '/login'
     | '/mcp'
     | '/messages'
@@ -753,6 +763,7 @@ export interface FileRouteTypes {
     | '/farmers'
     | '/feed'
     | '/friends'
+    | '/live-diagnosis'
     | '/login'
     | '/mcp'
     | '/messages'
@@ -826,6 +837,7 @@ export interface FileRouteTypes {
     | '/farmers'
     | '/feed'
     | '/friends'
+    | '/live-diagnosis'
     | '/login'
     | '/mcp'
     | '/messages'
@@ -900,6 +912,7 @@ export interface RootRouteChildren {
   FarmersRoute: typeof FarmersRoute
   FeedRoute: typeof FeedRoute
   FriendsRoute: typeof FriendsRoute
+  LiveDiagnosisRoute: typeof LiveDiagnosisRoute
   LoginRoute: typeof LoginRoute
   McpRoute: typeof McpRoute
   MessagesRoute: typeof MessagesRouteWithChildren
@@ -1026,6 +1039,13 @@ declare module '@tanstack/react-router' {
       path: '/friends'
       fullPath: '/friends'
       preLoaderRoute: typeof FriendsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/live-diagnosis': {
+      id: '/live-diagnosis'
+      path: '/live-diagnosis'
+      fullPath: '/live-diagnosis'
+      preLoaderRoute: typeof LiveDiagnosisRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -1543,6 +1563,7 @@ const rootRouteChildren: RootRouteChildren = {
   FarmersRoute: FarmersRoute,
   FeedRoute: FeedRoute,
   FriendsRoute: FriendsRoute,
+  LiveDiagnosisRoute: LiveDiagnosisRoute,
   LoginRoute: LoginRoute,
   McpRoute: McpRoute,
   MessagesRoute: MessagesRouteWithChildren,

@@ -31,6 +31,14 @@ test("quota lets the call through when the check itself fails", async () => {
   expect(await consumeAiQuota(c, "soil_extract")).toBe(true);
 });
 
+test("costly features are blocked when the check itself fails", async () => {
+  const c = client({ data: null, error: { message: "Unknown AI feature" } });
+  expect(await consumeAiQuota(c, "live_diagnosis", { failClosed: true })).toBe(false);
+  await expect(assertAiQuota(c, "live_diagnosis", { failClosed: true })).rejects.toThrow(
+    AI_QUOTA_EXCEEDED_MESSAGE,
+  );
+});
+
 test("cron secret comparison is exact", () => {
   expect(safeEqual("abc123", "abc123")).toBe(true);
   expect(safeEqual("abc123", "abc124")).toBe(false);

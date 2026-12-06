@@ -197,6 +197,13 @@
       "when": 1796493601000,
       "tag": "0027_security_hardening",
       "breakpoints": true
+    },
+    {
+      "idx": 28,
+      "version": "7",
+      "when": 1796493602000,
+      "tag": "0028_voice_ai_quota",
+      "breakpoints": true
     }
   ]
 }

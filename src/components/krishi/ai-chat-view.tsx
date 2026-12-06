@@ -26,6 +26,7 @@ import { transcribeAudio } from "@/lib/transcribe.functions";
 import { useUser } from "@/contexts/user-context";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
+import { SpeakButton } from "@/components/krishi/speak-button";
 
 type Msg = {
   role: "user" | "assistant";
@@ -685,6 +686,7 @@ export function AiChatView({ sessionId: initialSessionId }: { sessionId?: string
               </div>
               {m.role === "assistant" && (
                 <div className="mt-1 ml-1 flex items-center gap-2 text-[11px] text-gray-500">
+                  <SpeakButton id={`ai-chat-${i}-${m.content.length}`} text={m.content} compact />
                   <span className="rounded-full bg-gray-100 px-2 py-0.5">
                     {m.source === "cache" ? "সংরক্ষিত উত্তর" : "AI উত্তর"}
                   </span>

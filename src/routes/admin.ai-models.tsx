@@ -32,6 +32,8 @@ const FEATURE_LABELS: Record<string, string> = {
   price_prediction: "দাম পূর্বাভাস",
   soil_analysis: "মাটি বিশ্লেষণ",
   transcribe: "ভয়েস → লেখা",
+  tts: "বাংলায় পড়ে শোনানো (লেখা → ভয়েস)",
+  live_diagnosis: "লাইভ ক্যামেরা রোগ নির্ণয় (ভয়েস)",
   krishok_barta: "কৃষক বার্তা (দৈনিক সংবাদ)",
 };
 
