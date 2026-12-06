@@ -12,6 +12,8 @@
 //   vegetables). The decisions are listed in `SOURCE_DECISIONS`.
 // - Stage ids match master-crop-data.ts so day ranges come from one place.
 
+import { MORE_CROPS } from "./stage-protection-more";
+
 export type SourceRef = { label: string; url: string };
 
 /** How a spray is triggered. Calendar spraying for everything is not IPM. */
@@ -599,6 +601,55 @@ const AMAN: CropProtection = {
     },
     {
       stageId: "harvest-aman",
+      summary: "শীষের প্রায় তিন-চতুর্থাংশ দানা হলুদ হলে কাটুন। এই সময় কোনো স্প্রে নয়।",
+      care: ["আক্রান্ত জমির নাড়া পুড়িয়ে ফেলুন।"],
+      watch: [],
+    },
+  ],
+};
+
+const AUS: CropProtection = {
+  cropName: "আউশ ধান",
+  basis: "ব্রি (ব্লাস্ট সতর্কবার্তা) ও DAE কৃষকের জানালা",
+  threats: RICE_THREATS,
+  notes: RICE_NOTES,
+  stages: [
+    {
+      stageId: "sowing",
+      summary: "শোধিত বীজ বপন বা চারা রোপণ; বাকানি ও বাদামি দাগ রোগ ঠেকাতে বীজ শোধন জরুরি।",
+      care: ["আক্রান্ত, লম্বা-হলদে চারা বেছে ফেলুন।"],
+      watch: ["rice-bakanae", "rice-brown-spot", "rice-stem-borer"],
+    },
+    {
+      stageId: "vegetative",
+      summary: "কুশি গজানোর সময়; মাজরা, পাতা পোড়া, পাতা মোড়ানো ও বাদামি দাগের ঝুঁকি।",
+      care: ["সপ্তাহে অন্তত একবার জমি ঘুরে দেখুন।", "পাখি বসার ডাল পুঁতে দিন।"],
+      watch: [
+        "rice-stem-borer",
+        "rice-blb",
+        "rice-leaf-roller",
+        "rice-hispa",
+        "rice-brown-spot",
+        "rice-blast",
+        "rice-bph",
+        "rice-tungro",
+      ],
+    },
+    {
+      stageId: "bridge-70",
+      summary: "ফুল, দুধ ও দানা পুষ্ট হওয়ার সময়; শীষ ব্লাস্ট, খোলপোড়া ও গান্ধি পোকা।",
+      care: ["জমিতে পানি ধরে রাখুন।"],
+      watch: [
+        "rice-blast",
+        "rice-sheath-blight",
+        "rice-gandhi-bug",
+        "rice-bph",
+        "rice-stem-borer",
+        "rice-false-smut",
+      ],
+    },
+    {
+      stageId: "harvest-aus",
       summary: "শীষের প্রায় তিন-চতুর্থাংশ দানা হলুদ হলে কাটুন। এই সময় কোনো স্প্রে নয়।",
       care: ["আক্রান্ত জমির নাড়া পুড়িয়ে ফেলুন।"],
       watch: [],
@@ -1818,6 +1869,8 @@ export const STAGE_PROTECTION: Record<string, CropProtection> = Object.fromEntri
     ONION_CROP,
     CUCUMBER_CROP,
     CAULIFLOWER_CROP,
+    AUS,
+    ...MORE_CROPS,
   ].map((c) => [c.cropName, c]),
 );
 
