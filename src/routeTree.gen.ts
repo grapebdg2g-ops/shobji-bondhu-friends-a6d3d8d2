@@ -30,6 +30,7 @@ import { Route as NotificationsRouteImport } from './routes/notifications'
 import { Route as OfflineRouteImport } from './routes/offline'
 import { Route as OnboardingRouteImport } from './routes/onboarding'
 import { Route as OrganicFertilizerRouteImport } from './routes/organic-fertilizer'
+import { Route as PriceAlertsRouteImport } from './routes/price-alerts'
 import { Route as PricePredictionRouteImport } from './routes/price-prediction'
 import { Route as PricesRouteImport } from './routes/prices'
 import { Route as RegisterRouteImport } from './routes/register'
@@ -78,6 +79,7 @@ import { Route as ApiPublicHooksFetchGovtPricesRouteImport } from './routes/api/
 import { Route as ApiPublicHooksKrishokBartaRouteImport } from './routes/api/public/hooks/krishok-barta'
 import { Route as ApiPublicHooksPushNotificationsRouteImport } from './routes/api/public/hooks/push-notifications'
 import { Route as ApiPublicHooksSendScheduledBroadcastsRouteImport } from './routes/api/public/hooks/send-scheduled-broadcasts'
+import { Route as ApiPublicHooksSmsDispatchRouteImport } from './routes/api/public/hooks/sms-dispatch'
 import { Route as ApiPublicHooksWeatherAlertsRouteImport } from './routes/api/public/hooks/weather-alerts'
 import { Route as ApiPublicJobsKrishokBartaRouteImport } from './routes/api/public/jobs/krishok-barta'
 import { Route as ApiPublicJobsKrishokBartaPrepareRouteImport } from './routes/api/public/jobs/krishok-barta-prepare'
@@ -185,6 +187,11 @@ const OnboardingRoute = OnboardingRouteImport.update({
 const OrganicFertilizerRoute = OrganicFertilizerRouteImport.update({
   id: '/organic-fertilizer',
   path: '/organic-fertilizer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PriceAlertsRoute = PriceAlertsRouteImport.update({
+  id: '/price-alerts',
+  path: '/price-alerts',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PricePredictionRoute = PricePredictionRouteImport.update({
@@ -436,6 +443,12 @@ const ApiPublicHooksSendScheduledBroadcastsRoute =
     path: '/api/public/hooks/send-scheduled-broadcasts',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicHooksSmsDispatchRoute =
+  ApiPublicHooksSmsDispatchRouteImport.update({
+    id: '/api/public/hooks/sms-dispatch',
+    path: '/api/public/hooks/sms-dispatch',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicHooksWeatherAlertsRoute =
   ApiPublicHooksWeatherAlertsRouteImport.update({
     id: '/api/public/hooks/weather-alerts',
@@ -477,6 +490,7 @@ export interface FileRoutesByFullPath {
   '/offline': typeof OfflineRoute
   '/onboarding': typeof OnboardingRoute
   '/organic-fertilizer': typeof OrganicFertilizerRoute
+  '/price-alerts': typeof PriceAlertsRoute
   '/price-prediction': typeof PricePredictionRouteWithChildren
   '/prices': typeof PricesRoute
   '/register': typeof RegisterRoute
@@ -525,6 +539,7 @@ export interface FileRoutesByFullPath {
   '/api/public/hooks/krishok-barta': typeof ApiPublicHooksKrishokBartaRoute
   '/api/public/hooks/push-notifications': typeof ApiPublicHooksPushNotificationsRoute
   '/api/public/hooks/send-scheduled-broadcasts': typeof ApiPublicHooksSendScheduledBroadcastsRoute
+  '/api/public/hooks/sms-dispatch': typeof ApiPublicHooksSmsDispatchRoute
   '/api/public/hooks/weather-alerts': typeof ApiPublicHooksWeatherAlertsRoute
   '/api/public/jobs/krishok-barta': typeof ApiPublicJobsKrishokBartaRoute
   '/api/public/jobs/krishok-barta-prepare': typeof ApiPublicJobsKrishokBartaPrepareRoute
@@ -549,6 +564,7 @@ export interface FileRoutesByTo {
   '/offline': typeof OfflineRoute
   '/onboarding': typeof OnboardingRoute
   '/organic-fertilizer': typeof OrganicFertilizerRoute
+  '/price-alerts': typeof PriceAlertsRoute
   '/price-prediction': typeof PricePredictionRouteWithChildren
   '/prices': typeof PricesRoute
   '/register': typeof RegisterRoute
@@ -597,6 +613,7 @@ export interface FileRoutesByTo {
   '/api/public/hooks/krishok-barta': typeof ApiPublicHooksKrishokBartaRoute
   '/api/public/hooks/push-notifications': typeof ApiPublicHooksPushNotificationsRoute
   '/api/public/hooks/send-scheduled-broadcasts': typeof ApiPublicHooksSendScheduledBroadcastsRoute
+  '/api/public/hooks/sms-dispatch': typeof ApiPublicHooksSmsDispatchRoute
   '/api/public/hooks/weather-alerts': typeof ApiPublicHooksWeatherAlertsRoute
   '/api/public/jobs/krishok-barta': typeof ApiPublicJobsKrishokBartaRoute
   '/api/public/jobs/krishok-barta-prepare': typeof ApiPublicJobsKrishokBartaPrepareRoute
@@ -624,6 +641,7 @@ export interface FileRoutesById {
   '/offline': typeof OfflineRoute
   '/onboarding': typeof OnboardingRoute
   '/organic-fertilizer': typeof OrganicFertilizerRoute
+  '/price-alerts': typeof PriceAlertsRoute
   '/price-prediction': typeof PricePredictionRouteWithChildren
   '/prices': typeof PricesRoute
   '/register': typeof RegisterRoute
@@ -672,6 +690,7 @@ export interface FileRoutesById {
   '/api/public/hooks/krishok-barta': typeof ApiPublicHooksKrishokBartaRoute
   '/api/public/hooks/push-notifications': typeof ApiPublicHooksPushNotificationsRoute
   '/api/public/hooks/send-scheduled-broadcasts': typeof ApiPublicHooksSendScheduledBroadcastsRoute
+  '/api/public/hooks/sms-dispatch': typeof ApiPublicHooksSmsDispatchRoute
   '/api/public/hooks/weather-alerts': typeof ApiPublicHooksWeatherAlertsRoute
   '/api/public/jobs/krishok-barta': typeof ApiPublicJobsKrishokBartaRoute
   '/api/public/jobs/krishok-barta-prepare': typeof ApiPublicJobsKrishokBartaPrepareRoute
@@ -700,6 +719,7 @@ export interface FileRouteTypes {
     | '/offline'
     | '/onboarding'
     | '/organic-fertilizer'
+    | '/price-alerts'
     | '/price-prediction'
     | '/prices'
     | '/register'
@@ -748,6 +768,7 @@ export interface FileRouteTypes {
     | '/api/public/hooks/krishok-barta'
     | '/api/public/hooks/push-notifications'
     | '/api/public/hooks/send-scheduled-broadcasts'
+    | '/api/public/hooks/sms-dispatch'
     | '/api/public/hooks/weather-alerts'
     | '/api/public/jobs/krishok-barta'
     | '/api/public/jobs/krishok-barta-prepare'
@@ -772,6 +793,7 @@ export interface FileRouteTypes {
     | '/offline'
     | '/onboarding'
     | '/organic-fertilizer'
+    | '/price-alerts'
     | '/price-prediction'
     | '/prices'
     | '/register'
@@ -820,6 +842,7 @@ export interface FileRouteTypes {
     | '/api/public/hooks/krishok-barta'
     | '/api/public/hooks/push-notifications'
     | '/api/public/hooks/send-scheduled-broadcasts'
+    | '/api/public/hooks/sms-dispatch'
     | '/api/public/hooks/weather-alerts'
     | '/api/public/jobs/krishok-barta'
     | '/api/public/jobs/krishok-barta-prepare'
@@ -846,6 +869,7 @@ export interface FileRouteTypes {
     | '/offline'
     | '/onboarding'
     | '/organic-fertilizer'
+    | '/price-alerts'
     | '/price-prediction'
     | '/prices'
     | '/register'
@@ -894,6 +918,7 @@ export interface FileRouteTypes {
     | '/api/public/hooks/krishok-barta'
     | '/api/public/hooks/push-notifications'
     | '/api/public/hooks/send-scheduled-broadcasts'
+    | '/api/public/hooks/sms-dispatch'
     | '/api/public/hooks/weather-alerts'
     | '/api/public/jobs/krishok-barta'
     | '/api/public/jobs/krishok-barta-prepare'
@@ -921,6 +946,7 @@ export interface RootRouteChildren {
   OfflineRoute: typeof OfflineRoute
   OnboardingRoute: typeof OnboardingRoute
   OrganicFertilizerRoute: typeof OrganicFertilizerRoute
+  PriceAlertsRoute: typeof PriceAlertsRoute
   PricePredictionRoute: typeof PricePredictionRouteWithChildren
   PricesRoute: typeof PricesRoute
   RegisterRoute: typeof RegisterRoute
@@ -950,6 +976,7 @@ export interface RootRouteChildren {
   ApiPublicHooksKrishokBartaRoute: typeof ApiPublicHooksKrishokBartaRoute
   ApiPublicHooksPushNotificationsRoute: typeof ApiPublicHooksPushNotificationsRoute
   ApiPublicHooksSendScheduledBroadcastsRoute: typeof ApiPublicHooksSendScheduledBroadcastsRoute
+  ApiPublicHooksSmsDispatchRoute: typeof ApiPublicHooksSmsDispatchRoute
   ApiPublicHooksWeatherAlertsRoute: typeof ApiPublicHooksWeatherAlertsRoute
   ApiPublicJobsKrishokBartaRoute: typeof ApiPublicJobsKrishokBartaRoute
   ApiPublicJobsKrishokBartaPrepareRoute: typeof ApiPublicJobsKrishokBartaPrepareRoute
@@ -1102,6 +1129,13 @@ declare module '@tanstack/react-router' {
       path: '/organic-fertilizer'
       fullPath: '/organic-fertilizer'
       preLoaderRoute: typeof OrganicFertilizerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/price-alerts': {
+      id: '/price-alerts'
+      path: '/price-alerts'
+      fullPath: '/price-alerts'
+      preLoaderRoute: typeof PriceAlertsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/price-prediction': {
@@ -1440,6 +1474,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicHooksSendScheduledBroadcastsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/hooks/sms-dispatch': {
+      id: '/api/public/hooks/sms-dispatch'
+      path: '/api/public/hooks/sms-dispatch'
+      fullPath: '/api/public/hooks/sms-dispatch'
+      preLoaderRoute: typeof ApiPublicHooksSmsDispatchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/hooks/weather-alerts': {
       id: '/api/public/hooks/weather-alerts'
       path: '/api/public/hooks/weather-alerts'
@@ -1572,6 +1613,7 @@ const rootRouteChildren: RootRouteChildren = {
   OfflineRoute: OfflineRoute,
   OnboardingRoute: OnboardingRoute,
   OrganicFertilizerRoute: OrganicFertilizerRoute,
+  PriceAlertsRoute: PriceAlertsRoute,
   PricePredictionRoute: PricePredictionRouteWithChildren,
   PricesRoute: PricesRoute,
   RegisterRoute: RegisterRoute,
@@ -1604,6 +1646,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicHooksPushNotificationsRoute: ApiPublicHooksPushNotificationsRoute,
   ApiPublicHooksSendScheduledBroadcastsRoute:
     ApiPublicHooksSendScheduledBroadcastsRoute,
+  ApiPublicHooksSmsDispatchRoute: ApiPublicHooksSmsDispatchRoute,
   ApiPublicHooksWeatherAlertsRoute: ApiPublicHooksWeatherAlertsRoute,
   ApiPublicJobsKrishokBartaRoute: ApiPublicJobsKrishokBartaRoute,
   ApiPublicJobsKrishokBartaPrepareRoute: ApiPublicJobsKrishokBartaPrepareRoute,

@@ -156,7 +156,9 @@ function PricePredictionPage() {
     if (!result) return;
     try {
       await runSetAlert({ data: { product, district, threshold: 10, direction: "both" } });
-      toast.success("🔔 দাম পরিবর্তনে জানানো হবে");
+      toast.success("🔔 দাম ১০% বদলালে জানানো হবে", {
+        action: { label: "অ্যালার্ট দেখুন", onClick: () => navigate({ to: "/price-alerts" }) },
+      });
     } catch (e) {
       toast.error(e instanceof Error ? e.message : "ব্যর্থ হয়েছে");
     }

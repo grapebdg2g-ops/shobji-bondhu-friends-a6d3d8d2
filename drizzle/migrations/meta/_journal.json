@@ -199,9 +199,16 @@
       "breakpoints": true
     },
     {
+      "idx": 28,
+      "version": "7",
+      "when": 1796572800000,
+      "tag": "0028_price_alert_delivery",
+      "breakpoints": true
+    },
+    {
       "idx": 30,
       "version": "7",
-      "when": 1796493604000,
+      "when": 1796572802000,
       "tag": "0030_voice_ai_quota",
       "breakpoints": true
     }
