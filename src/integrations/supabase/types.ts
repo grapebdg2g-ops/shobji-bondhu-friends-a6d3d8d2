@@ -1126,8 +1126,12 @@ export type Database = {
           district: string
           id: string
           is_active: boolean
+          last_price: number | null
           last_triggered: string | null
           product_name: string
+          sms_enabled: boolean
+          target_price: number | null
+          unit: string
           user_id: string
         }
         ComputedFields: never
@@ -1138,8 +1142,12 @@ export type Database = {
           district: string
           id?: string
           is_active?: boolean
+          last_price?: number | null
           last_triggered?: string | null
           product_name: string
+          sms_enabled?: boolean
+          target_price?: number | null
+          unit?: string
           user_id: string
         }
         Update: {
@@ -1149,8 +1157,12 @@ export type Database = {
           district?: string
           id?: string
           is_active?: boolean
+          last_price?: number | null
           last_triggered?: string | null
           product_name?: string
+          sms_enabled?: boolean
+          target_price?: number | null
+          unit?: string
           user_id?: string
         }
         Relationships: []
@@ -1536,6 +1548,52 @@ export type Database = {
           id?: string
           result_json?: NonNullable<Json>
           soil_type?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      sms_outbox: {
+        Row: {
+          attempts: number
+          body: string
+          created_at: string
+          error: string | null
+          id: string
+          kind: string
+          provider: string | null
+          provider_ref: string | null
+          ref_id: string | null
+          sent_at: string | null
+          status: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          attempts?: number
+          body: string
+          created_at?: string
+          error?: string | null
+          id?: string
+          kind?: string
+          provider?: string | null
+          provider_ref?: string | null
+          ref_id?: string | null
+          sent_at?: string | null
+          status?: string
+          user_id: string
+        }
+        Update: {
+          attempts?: number
+          body?: string
+          created_at?: string
+          error?: string | null
+          id?: string
+          kind?: string
+          provider?: string | null
+          provider_ref?: string | null
+          ref_id?: string | null
+          sent_at?: string | null
+          status?: string
           user_id?: string
         }
         Relationships: []
