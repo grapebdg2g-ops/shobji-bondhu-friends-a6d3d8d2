@@ -440,7 +440,7 @@ function TodayPlan({
             </p>
             <h2 className="mt-1 text-xl font-black text-gray-900">আজকের কাজ</h2>
             <p className="mt-1 text-xs text-gray-500">
-              আপনার active crop plan ও growth stage অনুযায়ী সাজানো।
+              আপনার চলমান ফসল পরিকল্পনা ও ফসলের বৃদ্ধির ধাপ অনুযায়ী সাজানো।
             </p>
           </div>
           <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#EAF6FF] text-sm font-black text-sky-700">
@@ -814,7 +814,7 @@ function DiaryForm({
               ))}
             </select>
           </Field>
-          <Field label="কোন crop plan-এর সঙ্গে যুক্ত? (ঐচ্ছিক)">
+          <Field label="কোন ফসল পরিকল্পনার সঙ্গে যুক্ত? (ঐচ্ছিক)">
             <select
               name="plan_id"
               className="field h-12 rounded-xl border border-[#D8E5DB] bg-white px-4 text-sm font-semibold text-foreground shadow-sm outline-none transition placeholder:text-[#9AA7A0] focus:border-primary focus:ring-4 focus:ring-primary/10"
@@ -971,7 +971,7 @@ function ReminderForm({
               ))}
             </select>
           </Field>
-          <Field label="কোন crop plan-এর সঙ্গে যুক্ত? (ঐচ্ছিক)">
+          <Field label="কোন ফসল পরিকল্পনার সঙ্গে যুক্ত? (ঐচ্ছিক)">
             <select
               name="plan_id"
               className="field h-12 rounded-xl border border-[#D8E5DB] bg-white px-4 text-sm font-semibold text-foreground shadow-sm outline-none transition placeholder:text-[#9AA7A0] focus:border-primary focus:ring-4 focus:ring-primary/10"

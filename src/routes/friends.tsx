@@ -125,7 +125,7 @@ function FriendsPage() {
               বন্ধু তালিকা
             </h1>
           </div>
-          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#E7F3FF] text-[#1877F2]">
+          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 text-primary">
             <Users className="h-5 w-5" />
           </div>
         </div>
@@ -138,7 +138,7 @@ function FriendsPage() {
             <div className="absolute -bottom-20 left-1/3 h-36 w-36 rounded-full bg-[#F4A261]/20 blur-2xl" />
           </div>
           <div className="flex items-center gap-3">
-            <div className="-mt-3 flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full border-4 border-white bg-[#E7F3FF] text-2xl font-black text-[#1877F2] shadow-sm">
+            <div className="-mt-3 flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full border-4 border-white bg-primary/10 text-2xl font-black text-primary shadow-sm">
               {user?.name?.charAt(0) ?? "ক"}
             </div>
             <div className="min-w-0">
@@ -149,9 +149,9 @@ function FriendsPage() {
             </div>
           </div>
           <div className="mt-5 flex border-b border-[#DADDE1]">
-            <div className="relative px-1 pb-3 text-sm font-extrabold text-[#1877F2]">
+            <div className="relative px-1 pb-3 text-sm font-extrabold text-primary">
               সব বন্ধু
-              <span className="absolute inset-x-0 bottom-[-1px] h-0.5 rounded-full bg-[#1877F2]" />
+              <span className="absolute inset-x-0 bottom-[-1px] h-0.5 rounded-full bg-primary" />
             </div>
           </div>
         </section>
@@ -164,7 +164,7 @@ function FriendsPage() {
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="বন্ধু খুঁজুন"
-                className="h-10 w-full rounded-full bg-[#F0F2F5] pl-9 pr-4 text-sm text-[#1C1E21] outline-none placeholder:text-[#65676B] focus:ring-2 focus:ring-[#1877F2]/25"
+                className="h-10 w-full rounded-full bg-[#F0F2F5] pl-9 pr-4 text-sm text-[#1C1E21] outline-none placeholder:text-[#65676B] focus:ring-2 focus:ring-primary/25"
               />
             </label>
             <div className="flex h-10 items-center gap-1.5 rounded-full bg-[#F0F2F5] px-3 sm:w-64">
@@ -272,7 +272,7 @@ function FacebookFriendRow({
           params={{ userId: profile.id }}
           className="flex min-w-0 flex-1 items-center gap-3 rounded-lg p-1 transition hover:bg-[#F0F2F5]"
         >
-          <div className="h-14 w-14 shrink-0 overflow-hidden rounded-full bg-[#E7F3FF] text-xl font-black text-[#1877F2]">
+          <div className="h-14 w-14 shrink-0 overflow-hidden rounded-full bg-primary/10 text-xl font-black text-primary">
             {profile.avatar_url ? (
               <LazyImage
                 src={profile.avatar_url}
@@ -324,7 +324,7 @@ function FacebookFriendRow({
             disabled={contactBusy}
             onClick={() => void contact("message")}
             aria-label={`${profile.name} কে মেসেজ করুন`}
-            className="flex h-9 w-9 items-center justify-center rounded-full bg-[#E7F3FF] text-[#1877F2] transition hover:bg-[#D8ECFF] disabled:opacity-50"
+            className="flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 text-primary transition hover:bg-[#D8ECFF] disabled:opacity-50"
           >
             <MessageCircle className="h-4 w-4" />
           </button>

@@ -17,6 +17,7 @@ import { weatherCodeBn } from "@/lib/weather-rules";
 import { useUser } from "@/contexts/user-context";
 import type { Forecast, DailyPoint } from "@/lib/weather-types";
 import { NotificationToggle } from "@/components/krishi/notification-toggle";
+import { ErrorMessage } from "@/components/krishi/error-message";
 import { useGeolocation } from "@/hooks/use-geolocation";
 import { Navigation } from "lucide-react";
 
@@ -65,7 +66,7 @@ function WeatherPage() {
 
   const fetchForecast = useServerFn(getWeatherForecast);
   const { pos, status: geoStatus, request: requestGeo } = useGeolocation(true);
-  const { data, isLoading, error } = useQuery({
+  const { data, isLoading, error, refetch, isFetching } = useQuery({
     queryKey: ["weather-full", district, upazila, pos?.lat ?? null, pos?.lng ?? null],
     queryFn: () =>
       fetchForecast({
@@ -83,8 +84,7 @@ function WeatherPage() {
       >
         <button
           onClick={() => navigate({ to: "/dashboard" })}
-          className="flex items-center gap-1 text-white/90 mb-4"
-          aria-label="পেছনে"
+          className="-ml-2 mb-2 inline-flex min-h-11 items-center gap-1 rounded-full px-2 text-white/90"
         >
           <ArrowLeft className="h-5 w-5" />
           <span className="text-sm font-medium">পেছনে</span>
@@ -109,10 +109,6 @@ function WeatherPage() {
         )}
       </header>
 
-      <div className="px-5">
-        <NotificationToggle />
-      </div>
-
       {isLoading && (
         <div className="px-5 mt-6">
           <div className="rounded-2xl bg-card p-8 text-center text-muted-foreground">
@@ -122,13 +118,19 @@ function WeatherPage() {
       )}
       {(error || (data && !data.forecast)) && (
         <div className="px-5 mt-6">
-          <div className="rounded-2xl bg-destructive/10 border border-destructive p-4 text-sm text-destructive">
-            আবহাওয়া তথ্য আনা যায়নি।
-          </div>
+          <ErrorMessage
+            title="আবহাওয়া তথ্য আনা যায়নি"
+            description="ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।"
+            onRetry={isFetching ? undefined : () => void refetch()}
+          />
         </div>
       )}
 
       {data?.forecast && <WeatherContent forecast={data.forecast} />}
+
+      <div className="px-5">
+        <NotificationToggle />
+      </div>
     </main>
   );
 }

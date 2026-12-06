@@ -55,6 +55,7 @@
 - [x] Guest access: introduction homepage, today's prices, crop guides
 - [x] Forecast range band + disclaimer; removed fake online dot in message list
 - [x] Feed one-tap reaction; larger dose/money text; max-w-6xl page width + back button
+- [x] Dec 6 pass: Bangla 404/error pages, hidden-sidebar shadow + focus fix, brand green instead of Facebook blue (messages, friends, profile), weather retry + overlap fix, guest/error states on ask-officer & agri-shops, 44px back buttons, bigger filter chips, missing Bangla labels
 
 ## Current request
 - [x] Highlight market prices and farmer social connections; remove planning promotion from introduction

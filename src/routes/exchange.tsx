@@ -59,6 +59,7 @@ function ExchangePage() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="খুঁজুন..."
+            aria-label="বিনিময় পোস্ট খুঁজুন"
             className="w-full h-11 pl-10 pr-3 rounded-xl bg-white text-foreground placeholder:text-muted-foreground text-sm focus:outline-none"
           />
         </div>
@@ -81,6 +82,7 @@ function ExchangePage() {
 
       <div className="px-4 mt-3 flex gap-2 flex-wrap">
         <select
+          aria-label="জেলা"
           value={district ?? ""}
           onChange={(e) => setDistrict(e.target.value || null)}
           className="h-9 px-3 rounded-lg bg-card border border-border text-sm font-medium"
@@ -99,6 +101,7 @@ function ExchangePage() {
           {freeOnly ? "বিনামূল্যে" : "সব মূল্য"}
         </button>
         <select
+          aria-label="সাজানোর ধরন"
           value={sort}
           onChange={(e) => setSort(e.target.value as "newest" | "cheapest")}
           className="h-9 px-3 rounded-lg bg-card border border-border text-sm font-medium"

@@ -40,7 +40,7 @@ export function DistrictUpazilaPicker({
     if (val !== district) onUpazilaChange("");
   };
 
-  const wrap = layout === "row" ? "grid grid-cols-2 gap-3" : "space-y-4";
+  const wrap = layout === "row" ? "grid grid-cols-1 gap-3 sm:grid-cols-2 sm:items-end" : "space-y-4";
 
   return (
     <div className={wrap}>
@@ -56,6 +56,7 @@ export function DistrictUpazilaPicker({
         />
         <select
           required={required}
+          aria-label={districtLabel}
           value={district}
           onChange={(e) => handleDistrict(e.target.value)}
           className="w-full h-11 px-3 rounded-xl border border-input bg-background text-base focus:outline-none focus:ring-2 focus:ring-primary/30"

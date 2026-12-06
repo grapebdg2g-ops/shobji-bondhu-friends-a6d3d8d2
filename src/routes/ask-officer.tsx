@@ -15,6 +15,8 @@ import {
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useUser } from "@/contexts/user-context";
+import { GuestPrompt } from "@/components/krishi/guest-prompt";
+import { ErrorMessage } from "@/components/krishi/error-message";
 import { useRole } from "@/hooks/use-role";
 import { MASTER_CROP_LABELS } from "@/lib/crop-options";
 import { uploadOptimizedImage } from "@/lib/upload-image";
@@ -65,7 +67,12 @@ function AskOfficerPage() {
   const [filter, setFilter] = useState<Filter>(canAnswer ? "open" : "all");
   const [asking, setAsking] = useState(false);
 
-  const { data: questions = [], isLoading } = useQuery({
+  const {
+    data: questions = [],
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ["expert-questions", filter, user?.id],
     enabled: !!user,
     queryFn: async () => {
@@ -112,7 +119,7 @@ function AskOfficerPage() {
         <Link
           to="/dashboard"
           aria-label="ফিরে যান"
-          className="h-9 w-9 rounded-full bg-white/15 inline-flex items-center justify-center mb-3"
+          className="h-11 w-11 rounded-full bg-white/15 inline-flex items-center justify-center mb-3"
         >
           <ArrowLeft className="h-5 w-5" />
         </Link>
@@ -139,7 +146,8 @@ function AskOfficerPage() {
           <button
             key={k}
             onClick={() => setFilter(k)}
-            className={`px-3 py-1.5 rounded-full text-[13px] font-bold ring-1 ${
+            aria-pressed={filter === k}
+            className={`min-h-10 px-3.5 py-1.5 rounded-full text-[13px] font-bold ring-1 ${
               filter === k
                 ? "bg-emerald-600 text-white ring-emerald-600"
                 : "bg-white text-gray-700 ring-emerald-100"
@@ -157,8 +165,12 @@ function AskOfficerPage() {
       )}
 
       <section className="px-5 mt-3 space-y-3">
-        {isLoading ? (
-          <p className="text-center text-gray-500 py-8">লোড হচ্ছে…</p>
+        {!user ? (
+          <GuestPrompt text="প্রশ্ন ও উত্তর দেখতে লগইন করুন।" />
+        ) : isLoading ? (
+          <p className="text-center text-gray-500 py-8" role="status">লোড হচ্ছে…</p>
+        ) : isError ? (
+          <ErrorMessage title="প্রশ্নগুলো আনা যায়নি" onRetry={() => void refetch()} />
         ) : list.length === 0 ? (
           <div className="bg-white rounded-2xl p-6 text-center text-gray-500 ring-1 ring-emerald-100">
             {filter === "mine" ? "আপনি এখনো কোনো প্রশ্ন করেননি।" : "এখানে কোনো প্রশ্ন নেই।"}

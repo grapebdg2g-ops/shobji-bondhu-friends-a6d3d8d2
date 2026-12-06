@@ -349,7 +349,7 @@ function ProfilePage() {
 
         <div className="relative mx-auto max-w-3xl px-4 pb-4 sm:px-6">
           <div className="relative z-10 flex items-center justify-between gap-3 pt-4">
-            <div className="relative h-24 w-24 shrink-0 rounded-full border-4 border-white bg-[#E7F3FF] text-4xl font-black text-[#1877F2] shadow-md sm:h-32 sm:w-32">
+            <div className="relative h-24 w-24 shrink-0 rounded-full border-4 border-white bg-primary/10 text-4xl font-black text-primary shadow-md sm:h-32 sm:w-32">
               <div className="h-full w-full overflow-hidden rounded-full">
                 {full.avatar_url ? (
                   <LazyImage
@@ -388,7 +388,7 @@ function ProfilePage() {
             <div className="flex gap-2 pb-1">
               <Link
                 to="/friends"
-                className="flex h-10 items-center gap-1.5 rounded-lg bg-[#1877F2] px-3 text-xs font-extrabold text-white shadow-sm transition hover:bg-[#166FE5]"
+                className="flex h-10 items-center gap-1.5 rounded-lg bg-primary px-3 text-xs font-extrabold text-white shadow-sm transition hover:bg-primary/90"
               >
                 <Users className="h-4 w-4" /> বন্ধু
               </Link>
@@ -411,7 +411,7 @@ function ProfilePage() {
               {full.district || "বাংলাদেশ"}
               {full.upazila ? `, ${full.upazila}` : ""}
             </span>
-            <span className="rounded-full bg-[#E7F3FF] px-2 py-0.5 text-xs font-bold text-[#1877F2]">
+            <span className="rounded-full bg-primary/10 px-2 py-0.5 text-xs font-bold text-primary">
               {roleLabel}
             </span>
           </div>
@@ -434,11 +434,11 @@ function ProfilePage() {
 
       <section className="mx-auto mt-3 max-w-3xl border-y border-[#DADDE1] bg-white px-4 py-3 shadow-sm sm:rounded-xl sm:border sm:px-6">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#E7F3FF] ring-1 ring-black/5">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-primary/10 ring-1 ring-black/5">
             {full.avatar_url ? (
               <LazyImage src={full.avatar_url} alt="" wrapperClassName="h-full w-full" />
             ) : (
-              <span className="text-lg font-black text-[#1877F2]">{initials(full.name)}</span>
+              <span className="text-lg font-black text-primary">{initials(full.name)}</span>
             )}
           </div>
           <button
@@ -464,7 +464,7 @@ function ProfilePage() {
             onClick={() => setCreatePostOpen(true)}
             className="flex flex-1 items-center justify-center gap-2 rounded-lg py-2 text-[13px] font-semibold text-[#65676B] transition hover:bg-[#F2F2F2]"
           >
-            <Edit3 className="h-5 w-5 text-[#1877F2]" />
+            <Edit3 className="h-5 w-5 text-primary" />
             <span>পোস্ট লিখুন</span>
           </button>
         </div>
@@ -483,7 +483,7 @@ function ProfilePage() {
             <button
               key={k}
               onClick={() => setTab(k)}
-              className={`min-w-fit flex-1 border-b-2 px-2 py-3 text-xs font-extrabold transition whitespace-nowrap ${tab === k ? "border-[#1877F2] text-[#1877F2]" : "border-transparent text-[#65676B] hover:bg-[#F0F2F5]"}`}
+              className={`min-w-fit flex-1 border-b-2 px-2 py-3 text-xs font-extrabold transition whitespace-nowrap ${tab === k ? "border-primary text-primary" : "border-transparent text-[#65676B] hover:bg-[#F0F2F5]"}`}
             >
               {label}
             </button>
@@ -576,7 +576,7 @@ function ProfileMetric({
   return (
     <span className="flex min-w-0 flex-col items-center justify-center px-1">
       <span
-        className={`text-lg font-black leading-tight ${accent ? "text-[#1877F2]" : "text-[#1C1E21]"}`}
+        className={`text-lg font-black leading-tight ${accent ? "text-primary" : "text-[#1C1E21]"}`}
       >
         {value}
       </span>

@@ -110,7 +110,8 @@ function CalculatorPage() {
             onClick={() =>
               step === 1 ? navigate({ to: "/ai-bondhu" }) : setStep((step - 1) as 1 | 2)
             }
-            className="h-9 w-9 rounded-full bg-white/15 flex items-center justify-center"
+            className="h-11 w-11 rounded-full bg-white/15 flex items-center justify-center"
+            aria-label="ফিরে যান"
           >
             <ArrowLeft className="h-5 w-5" />
           </button>

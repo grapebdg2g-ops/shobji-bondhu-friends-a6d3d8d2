@@ -16,6 +16,8 @@ import {
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useUser } from "@/contexts/user-context";
+import { GuestPrompt } from "@/components/krishi/guest-prompt";
+import { ErrorMessage } from "@/components/krishi/error-message";
 import { useRole } from "@/hooks/use-role";
 import { useGeolocation } from "@/hooks/use-geolocation";
 import { DistrictUpazilaPicker } from "@/components/krishi/district-upazila-picker";
@@ -62,7 +64,12 @@ function AgriShopsPage() {
     if (!district && user?.district) setDistrict(user.district);
   }, [user?.district, district]);
 
-  const { data: shops = [], isLoading } = useQuery({
+  const {
+    data: shops = [],
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ["agri-shops", district, upazila],
     enabled: !!user && !!district,
     queryFn: async () => {
@@ -112,7 +119,7 @@ function AgriShopsPage() {
         <Link
           to="/dashboard"
           aria-label="ফিরে যান"
-          className="h-9 w-9 rounded-full bg-white/15 inline-flex items-center justify-center mb-3"
+          className="h-11 w-11 rounded-full bg-white/15 inline-flex items-center justify-center mb-3"
         >
           <ArrowLeft className="h-5 w-5" />
         </Link>
@@ -155,7 +162,8 @@ function AgriShopsPage() {
           <button
             key={c}
             onClick={() => setCat(c)}
-            className={`shrink-0 px-3 py-1.5 rounded-full text-[13px] font-bold ring-1 ${
+            aria-pressed={cat === c}
+            className={`shrink-0 min-h-10 px-3.5 py-1.5 rounded-full text-[13px] font-bold ring-1 ${
               cat === c
                 ? "bg-emerald-600 text-white ring-emerald-600"
                 : "bg-white text-gray-700 ring-emerald-100"
@@ -167,10 +175,14 @@ function AgriShopsPage() {
       </div>
 
       <section className="px-5 mt-3 space-y-3">
-        {!district ? (
+        {!user ? (
+          <GuestPrompt text="দোকানের তালিকা দেখতে লগইন করুন।" />
+        ) : !district ? (
           <p className="text-center text-gray-500 py-6">জেলা বাছাই করুন।</p>
         ) : isLoading ? (
-          <p className="text-center text-gray-500 py-6">লোড হচ্ছে…</p>
+          <p className="text-center text-gray-500 py-6" role="status">লোড হচ্ছে…</p>
+        ) : isError ? (
+          <ErrorMessage title="দোকানের তালিকা আনা যায়নি" onRetry={() => void refetch()} />
         ) : list.length === 0 ? (
           <div className="bg-white rounded-2xl p-5 text-center ring-1 ring-emerald-100 space-y-3">
             <p className="text-gray-600 text-sm">এই এলাকায় এখনো কোনো দোকান যোগ হয়নি।</p>
@@ -351,7 +363,7 @@ function AddShopSheet({
                 key={c}
                 type="button"
                 onClick={() => setCats(on ? cats.filter((x) => x !== c) : [...cats, c])}
-                className={`px-3 py-1.5 rounded-full text-[13px] font-bold ring-1 ${
+                className={`min-h-10 px-3.5 py-1.5 rounded-full text-[13px] font-bold ring-1 ${
                   on
                     ? "bg-emerald-600 text-white ring-emerald-600"
                     : "bg-white text-gray-700 ring-gray-200"
