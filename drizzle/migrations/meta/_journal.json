@@ -197,6 +197,13 @@
       "when": 1796572800000,
       "tag": "0028_price_alert_delivery",
       "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "7",
+      "when": 1796576400000,
+      "tag": "0029_farmer_info_features",
+      "breakpoints": true
     }
   ]
 }

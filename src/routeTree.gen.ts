@@ -11,6 +11,8 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
+import { Route as AgriShopsRouteImport } from './routes/agri-shops'
+import { Route as AskOfficerRouteImport } from './routes/ask-officer'
 import { Route as ConnectionsRouteImport } from './routes/connections'
 import { Route as CropDiaryRouteImport } from './routes/crop-diary'
 import { Route as CropGuideRouteImport } from './routes/crop-guide'
@@ -21,6 +23,8 @@ import { Route as ExchangeRouteImport } from './routes/exchange'
 import { Route as FarmersRouteImport } from './routes/farmers'
 import { Route as FeedRouteImport } from './routes/feed'
 import { Route as FriendsRouteImport } from './routes/friends'
+import { Route as GovtSupportRouteImport } from './routes/govt-support'
+import { Route as KrishokBartaRouteImport } from './routes/krishok-barta'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as McpRouteImport } from './routes/mcp'
 import { Route as MessagesRouteImport } from './routes/messages'
@@ -63,6 +67,7 @@ import { Route as MessagesUserIdRouteImport } from './routes/messages.$userId'
 import { Route as PricePredictionHistoryRouteImport } from './routes/price-prediction.history'
 import { Route as ProfileIndexRouteImport } from './routes/profile.index'
 import { Route as ProfileDiseaseHistoryRouteImport } from './routes/profile.disease-history'
+import { Route as SeasonReportPlanIdRouteImport } from './routes/season-report.$planId'
 import { Route as UUserIdRouteImport } from './routes/u.$userId'
 import { Route as VegetableGuideIndexRouteImport } from './routes/vegetable-guide.index'
 import { Route as VegetableGuideSlugRouteImport } from './routes/vegetable-guide.$slug'
@@ -91,6 +96,16 @@ const IndexRoute = IndexRouteImport.update({
 const AdminRoute = AdminRouteImport.update({
   id: '/admin',
   path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AgriShopsRoute = AgriShopsRouteImport.update({
+  id: '/agri-shops',
+  path: '/agri-shops',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AskOfficerRoute = AskOfficerRouteImport.update({
+  id: '/ask-officer',
+  path: '/ask-officer',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ConnectionsRoute = ConnectionsRouteImport.update({
@@ -141,6 +156,16 @@ const FeedRoute = FeedRouteImport.update({
 const FriendsRoute = FriendsRouteImport.update({
   id: '/friends',
   path: '/friends',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GovtSupportRoute = GovtSupportRouteImport.update({
+  id: '/govt-support',
+  path: '/govt-support',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KrishokBartaRoute = KrishokBartaRouteImport.update({
+  id: '/krishok-barta',
+  path: '/krishok-barta',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -355,6 +380,11 @@ const ProfileDiseaseHistoryRoute = ProfileDiseaseHistoryRouteImport.update({
   path: '/profile/disease-history',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SeasonReportPlanIdRoute = SeasonReportPlanIdRouteImport.update({
+  id: '/season-report/$planId',
+  path: '/season-report/$planId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const UUserIdRoute = UUserIdRouteImport.update({
   id: '/u/$userId',
   path: '/u/$userId',
@@ -465,6 +495,8 @@ const ApiPublicJobsKrishokBartaPrepareRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteWithChildren
+  '/agri-shops': typeof AgriShopsRoute
+  '/ask-officer': typeof AskOfficerRoute
   '/connections': typeof ConnectionsRoute
   '/crop-diary': typeof CropDiaryRoute
   '/crop-guide': typeof CropGuideRouteWithChildren
@@ -475,6 +507,8 @@ export interface FileRoutesByFullPath {
   '/farmers': typeof FarmersRoute
   '/feed': typeof FeedRoute
   '/friends': typeof FriendsRoute
+  '/govt-support': typeof GovtSupportRoute
+  '/krishok-barta': typeof KrishokBartaRoute
   '/login': typeof LoginRoute
   '/mcp': typeof McpRoute
   '/messages': typeof MessagesRouteWithChildren
@@ -513,6 +547,7 @@ export interface FileRoutesByFullPath {
   '/messages/$userId': typeof MessagesUserIdRoute
   '/price-prediction/history': typeof PricePredictionHistoryRoute
   '/profile/disease-history': typeof ProfileDiseaseHistoryRoute
+  '/season-report/$planId': typeof SeasonReportPlanIdRoute
   '/u/$userId': typeof UUserIdRoute
   '/vegetable-guide/$slug': typeof VegetableGuideSlugRoute
   '/admin/': typeof AdminIndexRoute
@@ -539,6 +574,8 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/agri-shops': typeof AgriShopsRoute
+  '/ask-officer': typeof AskOfficerRoute
   '/connections': typeof ConnectionsRoute
   '/crop-diary': typeof CropDiaryRoute
   '/crop-planner': typeof CropPlannerRouteWithChildren
@@ -548,6 +585,8 @@ export interface FileRoutesByTo {
   '/farmers': typeof FarmersRoute
   '/feed': typeof FeedRoute
   '/friends': typeof FriendsRoute
+  '/govt-support': typeof GovtSupportRoute
+  '/krishok-barta': typeof KrishokBartaRoute
   '/login': typeof LoginRoute
   '/mcp': typeof McpRoute
   '/messages': typeof MessagesRouteWithChildren
@@ -586,6 +625,7 @@ export interface FileRoutesByTo {
   '/messages/$userId': typeof MessagesUserIdRoute
   '/price-prediction/history': typeof PricePredictionHistoryRoute
   '/profile/disease-history': typeof ProfileDiseaseHistoryRoute
+  '/season-report/$planId': typeof SeasonReportPlanIdRoute
   '/u/$userId': typeof UUserIdRoute
   '/vegetable-guide/$slug': typeof VegetableGuideSlugRoute
   '/admin': typeof AdminIndexRoute
@@ -614,6 +654,8 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteWithChildren
+  '/agri-shops': typeof AgriShopsRoute
+  '/ask-officer': typeof AskOfficerRoute
   '/connections': typeof ConnectionsRoute
   '/crop-diary': typeof CropDiaryRoute
   '/crop-guide': typeof CropGuideRouteWithChildren
@@ -624,6 +666,8 @@ export interface FileRoutesById {
   '/farmers': typeof FarmersRoute
   '/feed': typeof FeedRoute
   '/friends': typeof FriendsRoute
+  '/govt-support': typeof GovtSupportRoute
+  '/krishok-barta': typeof KrishokBartaRoute
   '/login': typeof LoginRoute
   '/mcp': typeof McpRoute
   '/messages': typeof MessagesRouteWithChildren
@@ -662,6 +706,7 @@ export interface FileRoutesById {
   '/messages/$userId': typeof MessagesUserIdRoute
   '/price-prediction/history': typeof PricePredictionHistoryRoute
   '/profile/disease-history': typeof ProfileDiseaseHistoryRoute
+  '/season-report/$planId': typeof SeasonReportPlanIdRoute
   '/u/$userId': typeof UUserIdRoute
   '/vegetable-guide/$slug': typeof VegetableGuideSlugRoute
   '/admin/': typeof AdminIndexRoute
@@ -691,6 +736,8 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/admin'
+    | '/agri-shops'
+    | '/ask-officer'
     | '/connections'
     | '/crop-diary'
     | '/crop-guide'
@@ -701,6 +748,8 @@ export interface FileRouteTypes {
     | '/farmers'
     | '/feed'
     | '/friends'
+    | '/govt-support'
+    | '/krishok-barta'
     | '/login'
     | '/mcp'
     | '/messages'
@@ -739,6 +788,7 @@ export interface FileRouteTypes {
     | '/messages/$userId'
     | '/price-prediction/history'
     | '/profile/disease-history'
+    | '/season-report/$planId'
     | '/u/$userId'
     | '/vegetable-guide/$slug'
     | '/admin/'
@@ -765,6 +815,8 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/agri-shops'
+    | '/ask-officer'
     | '/connections'
     | '/crop-diary'
     | '/crop-planner'
@@ -774,6 +826,8 @@ export interface FileRouteTypes {
     | '/farmers'
     | '/feed'
     | '/friends'
+    | '/govt-support'
+    | '/krishok-barta'
     | '/login'
     | '/mcp'
     | '/messages'
@@ -812,6 +866,7 @@ export interface FileRouteTypes {
     | '/messages/$userId'
     | '/price-prediction/history'
     | '/profile/disease-history'
+    | '/season-report/$planId'
     | '/u/$userId'
     | '/vegetable-guide/$slug'
     | '/admin'
@@ -839,6 +894,8 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/admin'
+    | '/agri-shops'
+    | '/ask-officer'
     | '/connections'
     | '/crop-diary'
     | '/crop-guide'
@@ -849,6 +906,8 @@ export interface FileRouteTypes {
     | '/farmers'
     | '/feed'
     | '/friends'
+    | '/govt-support'
+    | '/krishok-barta'
     | '/login'
     | '/mcp'
     | '/messages'
@@ -887,6 +946,7 @@ export interface FileRouteTypes {
     | '/messages/$userId'
     | '/price-prediction/history'
     | '/profile/disease-history'
+    | '/season-report/$planId'
     | '/u/$userId'
     | '/vegetable-guide/$slug'
     | '/admin/'
@@ -915,6 +975,8 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRouteWithChildren
+  AgriShopsRoute: typeof AgriShopsRoute
+  AskOfficerRoute: typeof AskOfficerRoute
   ConnectionsRoute: typeof ConnectionsRoute
   CropDiaryRoute: typeof CropDiaryRoute
   CropGuideRoute: typeof CropGuideRouteWithChildren
@@ -925,6 +987,8 @@ export interface RootRouteChildren {
   FarmersRoute: typeof FarmersRoute
   FeedRoute: typeof FeedRoute
   FriendsRoute: typeof FriendsRoute
+  GovtSupportRoute: typeof GovtSupportRoute
+  KrishokBartaRoute: typeof KrishokBartaRoute
   LoginRoute: typeof LoginRoute
   McpRoute: typeof McpRoute
   MessagesRoute: typeof MessagesRouteWithChildren
@@ -948,6 +1012,7 @@ export interface RootRouteChildren {
   CropFinancePlanIdRoute: typeof CropFinancePlanIdRoute
   GroupsGroupIdRoute: typeof GroupsGroupIdRoute
   ProfileDiseaseHistoryRoute: typeof ProfileDiseaseHistoryRoute
+  SeasonReportPlanIdRoute: typeof SeasonReportPlanIdRoute
   UUserIdRoute: typeof UUserIdRoute
   VegetableGuideSlugRoute: typeof VegetableGuideSlugRoute
   AiBondhuIndexRoute: typeof AiBondhuIndexRoute
@@ -983,6 +1048,20 @@ declare module '@tanstack/react-router' {
       path: '/admin'
       fullPath: '/admin'
       preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/agri-shops': {
+      id: '/agri-shops'
+      path: '/agri-shops'
+      fullPath: '/agri-shops'
+      preLoaderRoute: typeof AgriShopsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ask-officer': {
+      id: '/ask-officer'
+      path: '/ask-officer'
+      fullPath: '/ask-officer'
+      preLoaderRoute: typeof AskOfficerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/connections': {
@@ -1053,6 +1132,20 @@ declare module '@tanstack/react-router' {
       path: '/friends'
       fullPath: '/friends'
       preLoaderRoute: typeof FriendsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/govt-support': {
+      id: '/govt-support'
+      path: '/govt-support'
+      fullPath: '/govt-support'
+      preLoaderRoute: typeof GovtSupportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/krishok-barta': {
+      id: '/krishok-barta'
+      path: '/krishok-barta'
+      fullPath: '/krishok-barta'
+      preLoaderRoute: typeof KrishokBartaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -1349,6 +1442,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProfileDiseaseHistoryRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/season-report/$planId': {
+      id: '/season-report/$planId'
+      path: '/season-report/$planId'
+      fullPath: '/season-report/$planId'
+      preLoaderRoute: typeof SeasonReportPlanIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/u/$userId': {
       id: '/u/$userId'
       path: '/u/$userId'
@@ -1574,6 +1674,8 @@ const PricePredictionRouteWithChildren = PricePredictionRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRouteWithChildren,
+  AgriShopsRoute: AgriShopsRoute,
+  AskOfficerRoute: AskOfficerRoute,
   ConnectionsRoute: ConnectionsRoute,
   CropDiaryRoute: CropDiaryRoute,
   CropGuideRoute: CropGuideRouteWithChildren,
@@ -1584,6 +1686,8 @@ const rootRouteChildren: RootRouteChildren = {
   FarmersRoute: FarmersRoute,
   FeedRoute: FeedRoute,
   FriendsRoute: FriendsRoute,
+  GovtSupportRoute: GovtSupportRoute,
+  KrishokBartaRoute: KrishokBartaRoute,
   LoginRoute: LoginRoute,
   McpRoute: McpRoute,
   MessagesRoute: MessagesRouteWithChildren,
@@ -1608,6 +1712,7 @@ const rootRouteChildren: RootRouteChildren = {
   CropFinancePlanIdRoute: CropFinancePlanIdRoute,
   GroupsGroupIdRoute: GroupsGroupIdRoute,
   ProfileDiseaseHistoryRoute: ProfileDiseaseHistoryRoute,
+  SeasonReportPlanIdRoute: SeasonReportPlanIdRoute,
   UUserIdRoute: UUserIdRoute,
   VegetableGuideSlugRoute: VegetableGuideSlugRoute,
   AiBondhuIndexRoute: AiBondhuIndexRoute,
