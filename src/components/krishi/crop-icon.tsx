@@ -1,7 +1,11 @@
 import { getAllCrops } from "@/data/master-crop-data";
 import { cn } from "@/lib/utils";
 
-/** Resolve both persisted Bengali labels and master IDs without duplicating icon maps. */
+/**
+ * Crop icon shown as a small white tile, so real photos (white background) and the
+ * emoji fallback look like one consistent set on any card or header colour.
+ * Resolves both persisted Bengali labels and master IDs.
+ */
 export function CropIcon({
   crop,
   fallback = "🌱",
@@ -15,7 +19,7 @@ export function CropIcon({
   return (
     <span
       className={cn(
-        "inline-flex h-[1.25em] w-[1.25em] shrink-0 items-center justify-center align-middle",
+        "inline-flex h-[1.25em] w-[1.25em] shrink-0 items-center justify-center overflow-hidden rounded-[28%] bg-white align-middle shadow-[0_1px_2px_rgba(0,0,0,0.08)] ring-1 ring-black/5",
         className,
       )}
       aria-hidden="true"
@@ -28,10 +32,10 @@ export function CropIcon({
           height={128}
           loading="lazy"
           decoding="async"
-          className="h-full w-full rounded-sm object-contain"
+          className="h-full w-full object-contain p-[6%]"
         />
       ) : (
-        (entry?.icon ?? fallback)
+        <span className="text-[0.8em] leading-none">{entry?.icon ?? fallback}</span>
       )}
     </span>
   );

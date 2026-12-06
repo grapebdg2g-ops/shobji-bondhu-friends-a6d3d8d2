@@ -83,9 +83,7 @@ function CalendarPage() {
               params={{ crop: c.name }}
               className="bg-white rounded-2xl p-4 border border-gray-100 flex items-center gap-3 active:scale-[0.99] transition"
             >
-              <div className="h-12 w-12 rounded-xl bg-emerald-100 flex items-center justify-center text-2xl">
-                <CropIcon crop={c.id} />
-              </div>
+              <CropIcon crop={c.id} className="h-12 w-12 rounded-xl text-[2.4rem]" />
               <div className="flex-1 min-w-0">
                 <h3 className="font-bold text-gray-900">{c.name}</h3>
                 <p className="text-xs text-gray-500 mt-0.5 truncate">

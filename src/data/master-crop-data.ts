@@ -14,6 +14,21 @@ import mustardIcon from "@/assets/crops/shorisha.webp";
 import sesameIcon from "@/assets/crops/til.webp";
 import turmericIcon from "@/assets/crops/holud.webp";
 import wheatIcon from "@/assets/crops/gom.webp";
+import cornIcon from "@/assets/crops/vutta.webp";
+import tomatoIcon from "@/assets/crops/tomato.webp";
+import cabbageIcon from "@/assets/crops/badhakopi.webp";
+import brinjalIcon from "@/assets/crops/begun.webp";
+import chiliIcon from "@/assets/crops/morich.webp";
+import cucumberIcon from "@/assets/crops/shasha.webp";
+import potatoIcon from "@/assets/crops/alu.webp";
+import peanutIcon from "@/assets/crops/chinabadaam.webp";
+import sunflowerIcon from "@/assets/crops/surjomukhi.webp";
+import gingerIcon from "@/assets/crops/ada.webp";
+import onionIcon from "@/assets/crops/peyaj.webp";
+import garlicIcon from "@/assets/crops/roshun.webp";
+import watermelonIcon from "@/assets/crops/watermelon.webp";
+import capsicumIcon from "@/assets/crops/capsicum.webp";
+import broccoliIcon from "@/assets/crops/broccoli.webp";
 
 // ══════════════════════════════════════
 // TYPE DEFINITIONS
@@ -884,6 +899,7 @@ export const CROPS: Record<string, CropData> = {
     name: "ভুট্টা",
     nameEn: "Maize",
     icon: "🌽",
+    iconImage: cornIcon,
     category: "ধান্য",
     seasons: ["রবি", "খরিফ-১"],
     plantingMonths: [10, 11, 3],
@@ -1043,6 +1059,7 @@ export const CROPS: Record<string, CropData> = {
     name: "টমেটো",
     nameEn: "Tomato",
     icon: "🍅",
+    iconImage: tomatoIcon,
     category: "সবজি",
     seasons: ["রবি"],
     plantingMonths: [9, 10, 11],
@@ -1663,6 +1680,7 @@ export const CROPS: Record<string, CropData> = {
     name: "বাঁধাকপি",
     nameEn: "Cabbage",
     icon: "🥬",
+    iconImage: cabbageIcon,
     category: "সবজি",
     seasons: ["রবি"],
     plantingMonths: [9, 10, 11],
@@ -1814,6 +1832,7 @@ export const CROPS: Record<string, CropData> = {
     name: "বেগুন",
     nameEn: "Eggplant",
     icon: "🍆",
+    iconImage: brinjalIcon,
     category: "সবজি",
     seasons: ["রবি", "খরিফ-১", "সারা বছর"],
     plantingMonths: [9, 10, 2, 3],
@@ -1978,6 +1997,7 @@ export const CROPS: Record<string, CropData> = {
     name: "মরিচ",
     nameEn: "Chilli",
     icon: "🌶️",
+    iconImage: chiliIcon,
     category: "মসলা",
     seasons: ["রবি", "খরিফ-১"],
     plantingMonths: [9, 10, 2],
@@ -2273,6 +2293,7 @@ export const CROPS: Record<string, CropData> = {
     name: "শসা",
     nameEn: "Cucumber",
     icon: "🥒",
+    iconImage: cucumberIcon,
     category: "সবজি",
     seasons: ["রবি", "খরিফ-১"],
     plantingMonths: [1, 2, 7, 8],
@@ -3179,6 +3200,7 @@ export const CROPS: Record<string, CropData> = {
     name: "আলু",
     nameEn: "Potato",
     icon: "🥔",
+    iconImage: potatoIcon,
     category: "কন্দাল",
     seasons: ["রবি"],
     plantingMonths: [10, 11],
@@ -3527,6 +3549,7 @@ export const CROPS: Record<string, CropData> = {
     name: "চিনাবাদাম",
     nameEn: "Groundnut",
     icon: "🥜",
+    iconImage: peanutIcon,
     category: "তেল",
     seasons: ["খরিফ-১", "রবি"],
     plantingMonths: [3, 4, 11],
@@ -3798,6 +3821,7 @@ export const CROPS: Record<string, CropData> = {
     name: "সূর্যমুখী",
     nameEn: "Sunflower",
     icon: "🌻",
+    iconImage: sunflowerIcon,
     category: "তেল",
     seasons: ["রবি", "খরিফ-১"],
     plantingMonths: [10, 11, 2, 3],
@@ -3956,6 +3980,7 @@ export const CROPS: Record<string, CropData> = {
     name: "আদা",
     nameEn: "Ginger",
     icon: "🫚",
+    iconImage: gingerIcon,
     category: "মসলা",
     seasons: ["খরিফ-১"],
     plantingMonths: [3, 4],
@@ -4220,6 +4245,7 @@ export const CROPS: Record<string, CropData> = {
     name: "পেঁয়াজ",
     nameEn: "Onion",
     icon: "🧅",
+    iconImage: onionIcon,
     category: "মসলা",
     seasons: ["রবি"],
     plantingMonths: [11, 12, 1],
@@ -4414,6 +4440,7 @@ export const CROPS: Record<string, CropData> = {
     name: "রসুন",
     nameEn: "Garlic",
     icon: "🧄",
+    iconImage: garlicIcon,
     category: "মসলা",
     seasons: ["রবি"],
     plantingMonths: [10, 11],
@@ -4779,6 +4806,7 @@ export const CROPS: Record<string, CropData> = {
     name: "তরমুজ",
     nameEn: "Watermelon",
     icon: "🍉",
+    iconImage: watermelonIcon,
     category: "সবজি",
     seasons: ["রবি", "খরিফ-১"],
     plantingMonths: [12, 1, 2],
@@ -4977,6 +5005,7 @@ export const CROPS: Record<string, CropData> = {
     name: "ক্যাপসিকাম",
     nameEn: "Capsicum",
     icon: "🫑",
+    iconImage: capsicumIcon,
     category: "সবজি",
     seasons: ["রবি"],
     plantingMonths: [10, 11],
@@ -5135,6 +5164,7 @@ export const CROPS: Record<string, CropData> = {
     name: "ব্রকলি",
     nameEn: "Broccoli",
     icon: "🥦",
+    iconImage: broccoliIcon,
     category: "সবজি",
     seasons: ["রবি"],
     plantingMonths: [9, 10, 11],
