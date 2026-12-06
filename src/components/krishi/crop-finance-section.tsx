@@ -13,6 +13,7 @@ import {
   X,
   BarChart3,
   CheckCircle2,
+  FileText,
 } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import {
@@ -440,6 +441,13 @@ ${ENTRY_TYPES.filter((t) => totals[t] > 0)
             >
               <Printer className="h-4 w-4" /> প্রিন্ট / PDF
             </button>
+            <Link
+              to="/season-report/$planId"
+              params={{ planId }}
+              className="mt-2 w-full inline-flex items-center justify-center gap-1 py-2 rounded-full bg-amber-50 text-amber-800 text-[13px] font-bold ring-1 ring-amber-200"
+            >
+              <FileText className="h-4 w-4" /> মৌসুম শেষের পূর্ণ রিপোর্ট (PDF)
+            </Link>
           </div>
         )}
       </div>

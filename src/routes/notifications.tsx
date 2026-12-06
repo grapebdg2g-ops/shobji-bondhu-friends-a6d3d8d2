@@ -44,6 +44,8 @@ function iconFor(type: string) {
     return { Icon: UserPlus, color: "text-emerald-600", bg: "bg-emerald-50" };
   if (type === "connection_response" || type === "friend_added")
     return { Icon: Check, color: "text-primary", bg: "bg-primary/10" };
+  if (type === "expert_answer")
+    return { Icon: MessageCircle, color: "text-emerald-700", bg: "bg-emerald-50" };
   if (type === "crop_reminder")
     return { Icon: CalendarDays, color: "text-emerald-600", bg: "bg-emerald-50" };
   return { Icon: Bell, color: "text-primary", bg: "bg-primary/10" };
@@ -67,6 +69,8 @@ function NotificationsPage() {
       navigate({ to: "/u/$userId", params: { userId: n.ref_id } });
     else if (n.ref_type === "post") navigate({ to: "/feed" });
     else if (n.ref_type === "price") navigate({ to: "/prices" });
+    else if (n.ref_type === "expert_question" && n.ref_id)
+      navigate({ to: "/ask-officer", search: { q: n.ref_id } });
     else if (n.ref_type === "crop_reminder" || n.ref_type === "crop_plan_task")
       navigate({ to: "/crop-diary" });
   };

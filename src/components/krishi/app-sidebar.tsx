@@ -17,6 +17,10 @@ import {
   CalendarDays,
   Users,
   MessageCircle,
+  MessageSquareText,
+  Landmark,
+  Store,
+  Archive,
 } from "lucide-react";
 import { useUser } from "@/contexts/user-context";
 import { useNotifications } from "@/hooks/use-notifications";
@@ -36,6 +40,10 @@ type Item = {
     | "/farmers"
     | "/messages"
     | "/weather"
+    | "/ask-officer"
+    | "/govt-support"
+    | "/agri-shops"
+    | "/krishok-barta"
     | "/notifications"
     | "/profile"
     | "/moderation"
@@ -108,6 +116,10 @@ export function AppSidebar({
   ];
   const secondary: Item[] = [
     { label: "আবহাওয়া", to: "/weather", icon: CloudSun },
+    { label: "কর্মকর্তাকে প্রশ্ন", to: "/ask-officer", icon: MessageSquareText },
+    { label: "সরকারি সহায়তা", to: "/govt-support", icon: Landmark },
+    { label: "কাছের দোকান", to: "/agri-shops", icon: Store },
+    { label: "কৃষক বার্তা আর্কাইভ", to: "/krishok-barta", icon: Archive },
     { label: "মেসেজ", to: "/messages", icon: MessageCircle, badge: messageUnreadCount },
     { label: "নোটিফিকেশন", to: "/notifications", icon: Bell, badge: unreadCount },
   ];

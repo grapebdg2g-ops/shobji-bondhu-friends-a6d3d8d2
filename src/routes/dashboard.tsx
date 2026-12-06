@@ -28,6 +28,9 @@ import {
   UserCheck,
   UserPlus,
   X,
+  Landmark,
+  Store,
+  Newspaper,
 } from "lucide-react";
 import { toast } from "sonner";
 import { useNotifications } from "@/hooks/use-notifications";
@@ -613,6 +616,38 @@ const QUICK_ACTIONS = [
     desc: "চাষের ধাপ সাজান",
     bg: "bg-[#F0EBFF]",
     color: "text-[#7457C7]",
+  },
+  {
+    href: "/ask-officer",
+    Icon: MessageSquareText,
+    label: "কর্মকর্তাকে প্রশ্ন",
+    desc: "বিশেষজ্ঞের পরামর্শ নিন",
+    bg: "bg-[#E8F7EC]",
+    color: "text-[#1B4332]",
+  },
+  {
+    href: "/govt-support",
+    Icon: Landmark,
+    label: "সরকারি সহায়তা",
+    desc: "কার্ড, প্রণোদনা, ঋণ",
+    bg: "bg-[#FFF8E1]",
+    color: "text-[#B7791F]",
+  },
+  {
+    href: "/agri-shops",
+    Icon: Store,
+    label: "কাছের দোকান",
+    desc: "সার, বীজ, কীটনাশক",
+    bg: "bg-[#FFF1E5]",
+    color: "text-[#C05621]",
+  },
+  {
+    href: "/krishok-barta",
+    Icon: Newspaper,
+    label: "কৃষক বার্তা",
+    desc: "পুরনো সব সংবাদ",
+    bg: "bg-[#E7F4FB]",
+    color: "text-[#2B6CB0]",
   },
 ];
 

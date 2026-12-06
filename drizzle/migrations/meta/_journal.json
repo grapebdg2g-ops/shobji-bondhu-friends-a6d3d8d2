@@ -206,9 +206,16 @@
       "breakpoints": true
     },
     {
+      "idx": 29,
+      "version": "7",
+      "when": 1796576400000,
+      "tag": "0029_farmer_info_features",
+      "breakpoints": true
+    },
+    {
       "idx": 30,
       "version": "7",
-      "when": 1796572802000,
+      "when": 1796576402000,
       "tag": "0030_voice_ai_quota",
       "breakpoints": true
     }
