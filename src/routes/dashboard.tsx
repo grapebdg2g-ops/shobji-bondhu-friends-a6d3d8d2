@@ -750,7 +750,7 @@ function TodayBrief({ onCreatePost }: { onCreatePost: () => void }) {
             <CircleCheck className="h-4 w-4" />
           </span>
           <p className="text-xs font-semibold leading-relaxed text-gray-600">
-            আপনার crop plan থেকে আজকের কাজ সাজানো হয়েছে। প্ল্যানে গিয়ে কাজ সম্পন্ন চিহ্ন দিন।
+            আপনার ফসল পরিকল্পনা থেকে আজকের কাজ সাজানো হয়েছে। প্ল্যানে গিয়ে কাজ সম্পন্ন চিহ্ন দিন।
           </p>
           <ArrowUpRight className="ml-auto h-4 w-4 shrink-0 text-[#2D6A4F]" />
         </div>

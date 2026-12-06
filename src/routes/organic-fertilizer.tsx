@@ -81,8 +81,8 @@ function OrganicFertilizerPage() {
       >
         <button
           onClick={() => navigate({ to: "/dashboard" })}
-          className="h-9 w-9 rounded-full bg-white/15 flex items-center justify-center text-white"
-          aria-label="Back"
+          className="h-11 w-11 rounded-full bg-white/15 flex items-center justify-center text-white"
+          aria-label="ফিরে যান"
         >
           <ArrowLeft className="h-5 w-5" />
         </button>
@@ -485,6 +485,7 @@ function Calculator({ activeKey }: { activeKey: OrganicFertilizerKey }) {
         <div>
           <label className="text-xs font-semibold text-gray-600">ফসল বাছাই করুন</label>
           <select
+            aria-label="ফসল বাছাই করুন"
             value={crop}
             onChange={(e) => setCrop(e.target.value)}
             className="mt-1 w-full h-11 rounded-xl border border-gray-200 px-3 bg-white text-sm"
@@ -503,6 +504,7 @@ function Calculator({ activeKey }: { activeKey: OrganicFertilizerKey }) {
           <div className="mt-1 flex gap-2">
             <input
               type="number"
+              aria-label="জমির পরিমাণ"
               inputMode="decimal"
               min={0}
               step="0.1"
@@ -511,6 +513,7 @@ function Calculator({ activeKey }: { activeKey: OrganicFertilizerKey }) {
               className="flex-1 h-11 rounded-xl border border-gray-200 px-3 text-sm font-semibold"
             />
             <select
+              aria-label="জমির একক"
               value={unit}
               onChange={(e) => setUnit(e.target.value as Unit)}
               className="h-11 px-3 rounded-xl bg-gray-100 text-sm font-semibold"

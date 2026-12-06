@@ -138,6 +138,15 @@ export function AppSidebar({
   const expanded = !collapsed;
   const showOverlay = expanded;
 
+  useEffect(() => {
+    if (!expanded) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setCollapsed(true);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [expanded, setCollapsed]);
+
   return (
     <>
       {/* Backdrop when expanded (all screen sizes) */}
@@ -150,8 +159,8 @@ export function AppSidebar({
       )}
 
       <aside
-        className={`fixed left-0 top-0 h-full z-40 bg-card border-r border-border shadow-lg flex flex-col w-64 transition-transform duration-[250ms] ease-in-out ${
-          expanded ? "translate-x-0" : "-translate-x-full"
+        className={`fixed left-0 top-0 h-full z-40 bg-card border-r border-border flex flex-col w-64 transition-[transform,visibility] duration-[250ms] ease-in-out ${
+          expanded ? "visible translate-x-0 shadow-lg" : "invisible -translate-x-full"
         }`}
         aria-label="মূল মেনু"
         aria-hidden={!expanded}

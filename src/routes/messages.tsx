@@ -83,14 +83,14 @@ function MessagesPage() {
           <p className="text-xs text-[#65676B]">বন্ধু ও গ্রুপের সঙ্গে কথা বলুন</p>
         </div>
         {unreadCount > 0 && (
-          <span className="rounded-full bg-[#1877F2] px-2.5 py-1 text-xs font-black text-white">
+          <span className="rounded-full bg-primary px-2.5 py-1 text-xs font-black text-white">
             {unreadCount > 99 ? "৯৯+" : unreadCount}
           </span>
         )}
         <button
           type="button"
           onClick={() => setCreateOpen(true)}
-          className="flex items-center gap-1 rounded-full bg-[#1877F2] px-3 py-2 text-xs font-bold text-white"
+          className="flex items-center gap-1 rounded-full bg-primary px-3 py-2 text-xs font-bold text-white"
         >
           <Plus className="h-4 w-4" /> নতুন গ্রুপ
         </button>
@@ -103,7 +103,7 @@ function MessagesPage() {
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="মেসেজ খুঁজুন..."
-            className="h-11 w-full rounded-full bg-[#F0F2F5] pl-10 pr-4 text-sm outline-none focus:ring-2 focus:ring-[#1877F2]/30"
+            className="h-11 w-full rounded-full bg-[#F0F2F5] pl-10 pr-4 text-sm outline-none focus:ring-2 focus:ring-primary/30"
           />
         </label>
         <div className="mt-3 flex gap-2">
@@ -118,7 +118,8 @@ function MessagesPage() {
               key={k}
               type="button"
               onClick={() => setTab(k)}
-              className={`rounded-full px-4 py-1.5 text-xs font-bold ${tab === k ? "bg-[#1877F2] text-white" : "bg-[#F0F2F5] text-[#1C1E21]"}`}
+              aria-pressed={tab === k}
+              className={`min-h-9 rounded-full px-4 py-1.5 text-xs font-bold ${tab === k ? "bg-primary text-white" : "bg-[#F0F2F5] text-[#1C1E21]"}`}
             >
               {l}
             </button>
@@ -138,12 +139,12 @@ function MessagesPage() {
       )}
       {tab === "groups" && filteredGroups.length === 0 && !groups.loading && (
         <section className="mx-auto mt-3 max-w-2xl rounded-2xl border border-[#E4E6EB] bg-white px-6 py-12 text-center shadow-sm">
-          <Users className="mx-auto h-8 w-8 text-[#1877F2]" />
+          <Users className="mx-auto h-8 w-8 text-primary" />
           <p className="mt-3 text-sm font-bold text-[#1C1E21]">এখনো কোনো গ্রুপ নেই</p>
           <button
             type="button"
             onClick={() => setCreateOpen(true)}
-            className="mt-3 rounded-full bg-[#1877F2] px-4 py-2 text-sm font-bold text-white"
+            className="mt-3 rounded-full bg-primary px-4 py-2 text-sm font-bold text-white"
           >
             নতুন গ্রুপ খুলুন
           </button>
@@ -166,7 +167,7 @@ function MessagesPage() {
               <button
                 type="button"
                 onClick={() => void refresh()}
-                className="mt-4 rounded-full bg-[#1877F2] px-4 py-2.5 text-sm font-bold text-white"
+                className="mt-4 rounded-full bg-primary px-4 py-2.5 text-sm font-bold text-white"
               >
                 আবার চেষ্টা করুন
               </button>
@@ -179,7 +180,7 @@ function MessagesPage() {
             </div>
           ) : filtered.length === 0 ? (
             <div className="px-6 py-14 text-center">
-              <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#E7F3FF] text-[#1877F2]">
+              <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-primary/10 text-primary">
                 {query ? <Search className="h-6 w-6" /> : <Users className="h-6 w-6" />}
               </span>
               <h2 className="mt-4 text-base font-black text-[#1C1E21]">
@@ -193,7 +194,7 @@ function MessagesPage() {
               {!query && (
                 <Link
                   to="/friends"
-                  className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#1877F2] px-4 py-2.5 text-sm font-bold text-white"
+                  className="mt-4 inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2.5 text-sm font-bold text-white"
                 >
                   বন্ধু তালিকা দেখুন <ChevronRight className="h-4 w-4" />
                 </Link>
@@ -237,7 +238,7 @@ function ThreadRow({ thread, onOpen }: { thread: DirectThread; onOpen: () => voi
       onClick={onOpen}
       className="flex w-full items-center gap-3 px-4 py-3 text-left transition hover:bg-[#F0F2F5]"
     >
-      <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full bg-[#E7F3FF] text-lg font-black text-[#1877F2]">
+      <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full bg-primary/10 text-lg font-black text-primary">
         {thread.peer_avatar_url ? (
           <LazyImage
             src={thread.peer_avatar_url}
@@ -268,7 +269,7 @@ function ThreadRow({ thread, onOpen }: { thread: DirectThread; onOpen: () => voi
             {thread.last_body}
           </p>
           {thread.unread_count > 0 && (
-            <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-[#1877F2] px-1 text-[10px] font-black text-white">
+            <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-black text-white">
               {thread.unread_count > 9 ? "৯+" : thread.unread_count}
             </span>
           )}
@@ -278,7 +279,7 @@ function ThreadRow({ thread, onOpen }: { thread: DirectThread; onOpen: () => voi
         )}
       </div>
       <span
-        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#E7F3FF] text-[#1877F2]"
+        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary"
         aria-hidden="true"
       >
         <MessageCircle className="h-5 w-5" />
@@ -295,7 +296,7 @@ function GroupRow({ group }: { group: GroupThread }) {
       params={{ groupId: group.group_id }}
       className="flex w-full items-center gap-3 px-4 py-3 text-left transition hover:bg-[#F0F2F5]"
     >
-      <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#E7F3FF] text-[#1877F2]">
+      <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
         <Users className="h-6 w-6" />
       </span>
       <div className="min-w-0 flex-1">
@@ -316,7 +317,7 @@ function GroupRow({ group }: { group: GroupThread }) {
               : group.topic || `${group.member_count} জন সদস্য`}
           </p>
           {unread > 0 && (
-            <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-[#1877F2] px-1 text-[10px] font-black text-white">
+            <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-black text-white">
               {unread > 9 ? "৯+" : unread}
             </span>
           )}

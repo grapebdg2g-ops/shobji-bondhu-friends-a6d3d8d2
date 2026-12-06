@@ -23,7 +23,7 @@ export function NotificationToggle() {
     return (
       <div className="mt-4 rounded-xl border border-yellow-300 bg-yellow-50 p-4">
         <p className="text-sm text-yellow-900 leading-relaxed">
-          ⚠️ আপনার ফোনে push notification সাপোর্ট নেই। In-app রিমাইন্ডার অবশ্যই দেখা যাবে।
+          ⚠️ এই ব্রাউজারে পুশ নোটিফিকেশন চলে না। অ্যাপের ভেতরের নোটিফিকেশন ও রিমাইন্ডার ঠিকই দেখা যাবে। আইফোনে অ্যাপটি হোম স্ক্রিনে যোগ করলে পুশ চালু করা যায়।
         </p>
       </div>
     );

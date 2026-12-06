@@ -37,7 +37,7 @@ function iconFor(type: string) {
     return { Icon: MessageCircle, color: "text-sky-500", bg: "bg-sky-50" };
   if (type === "reaction") return { Icon: Heart, color: "text-rose-500", bg: "bg-rose-50" };
   if (type === "message")
-    return { Icon: MessageCircle, color: "text-[#1877F2]", bg: "bg-[#E7F3FF]" };
+    return { Icon: MessageCircle, color: "text-primary", bg: "bg-primary/10" };
   if (type === "price_alert")
     return { Icon: TrendingDown, color: "text-amber-600", bg: "bg-amber-50" };
   if (type === "connection_request")

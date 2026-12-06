@@ -223,7 +223,8 @@ function PricesPage() {
         <div className="flex items-center gap-3 text-white">
           <Link
             to={user ? "/dashboard" : "/"}
-            className="h-10 w-10 rounded-full bg-white/15 flex items-center justify-center"
+            aria-label="ফিরে যান"
+            className="h-11 w-11 rounded-full bg-white/15 flex items-center justify-center"
           >
             <ArrowLeft className="h-5 w-5" />
           </Link>
@@ -250,6 +251,7 @@ function PricesPage() {
           <div className="flex-1 relative" data-guest-allow>
             <MapPin className="h-4 w-4 absolute left-3 top-1/2 -translate-y-1/2 text-primary" />
             <select
+              aria-label="জেলা"
               value={district}
               onChange={(e) => {
                 setDistrict(e.target.value);
@@ -277,7 +279,7 @@ function PricesPage() {
           <div className="flex gap-2 min-w-max pb-1">
             <button
               onClick={() => setUpazila("all")}
-              className={`px-3 py-1.5 rounded-full text-xs font-semibold transition ${upazila === "all" ? "bg-primary text-primary-foreground" : "bg-card text-foreground border border-border"}`}
+              className={`min-h-9 px-3 py-1.5 rounded-full text-xs font-semibold transition ${upazila === "all" ? "bg-primary text-primary-foreground" : "bg-card text-foreground border border-border"}`}
             >
               সব উপজেলা
             </button>
@@ -285,7 +287,7 @@ function PricesPage() {
               <button
                 key={u}
                 onClick={() => setUpazila(u)}
-                className={`px-3 py-1.5 rounded-full text-xs font-semibold transition ${upazila === u ? "bg-primary text-primary-foreground" : "bg-card text-foreground border border-border"}`}
+                className={`min-h-9 px-3 py-1.5 rounded-full text-xs font-semibold transition ${upazila === u ? "bg-primary text-primary-foreground" : "bg-card text-foreground border border-border"}`}
               >
                 {u}
               </button>
@@ -327,7 +329,7 @@ function PricesPage() {
               key={source}
               type="button"
               onClick={() => setSourceFilter(source)}
-              className={`rounded-full px-3 py-1.5 text-xs font-bold transition ${sourceFilter === source ? "bg-[#E7F3FF] text-[#1877F2] ring-1 ring-[#1877F2]/20" : "bg-card text-muted-foreground ring-1 ring-border"}`}
+              className={`min-h-9 rounded-full px-3 py-1.5 text-xs font-bold transition ${sourceFilter === source ? "bg-primary/10 text-primary ring-1 ring-primary/20" : "bg-card text-muted-foreground ring-1 ring-border"}`}
             >
               {source}
             </button>
@@ -383,7 +385,7 @@ function PricesPage() {
                         <h3 className="min-w-0 truncate text-lg font-bold text-foreground">
                           {p.product_name}
                         </h3>
-                        <span className="shrink-0 rounded-full bg-[#E7F3FF] px-2 py-0.5 text-[10px] font-bold text-[#1877F2]">
+                        <span className="shrink-0 rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-bold text-primary">
                           কৃষক রিপোর্ট
                         </span>
                       </div>

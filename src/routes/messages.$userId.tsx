@@ -100,11 +100,11 @@ function DirectMessagePage() {
     return (
       <main className="flex min-h-[calc(100dvh-4rem)] items-center justify-center bg-[#F0FFF4] px-6 pb-6 text-center">
         <div>
-          <MessageCircle className="mx-auto h-10 w-10 text-[#1877F2]" />
+          <MessageCircle className="mx-auto h-10 w-10 text-primary" />
           <h1 className="mt-3 font-black">কৃষক খুঁজে পাওয়া যায়নি</h1>
           <Link
             to="/messages"
-            className="mt-4 inline-flex rounded-full bg-[#1877F2] px-4 py-2 text-sm font-bold text-white"
+            className="mt-4 inline-flex rounded-full bg-primary px-4 py-2 text-sm font-bold text-white"
           >
             মেসেজে ফিরুন
           </Link>
@@ -130,7 +130,7 @@ function DirectMessagePage() {
           params={{ userId }}
           className="flex min-w-0 flex-1 items-center gap-3"
         >
-          <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full bg-[#E7F3FF] text-lg font-black text-[#1877F2]">
+          <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full bg-primary/10 text-lg font-black text-primary">
             {profile?.avatar_url ? (
               <LazyImage
                 src={profile.avatar_url}
@@ -161,7 +161,7 @@ function DirectMessagePage() {
           to="/u/$userId"
           params={{ userId }}
           aria-label="প্রোফাইল দেখুন"
-          className="flex h-10 w-10 items-center justify-center rounded-full bg-[#E7F3FF] text-[#1877F2]"
+          className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary"
         >
           <UserRound className="h-5 w-5" />
         </Link>
@@ -177,7 +177,7 @@ function DirectMessagePage() {
           </div>
           {busy ? (
             <div className="py-10 text-center">
-              <Loader2 className="mx-auto h-6 w-6 animate-spin text-[#1877F2]" />
+              <Loader2 className="mx-auto h-6 w-6 animate-spin text-primary" />
             </div>
           ) : conversation.messages.length === 0 ? (
             <div className="py-10 text-center text-sm text-[#65676B]">
@@ -189,7 +189,7 @@ function DirectMessagePage() {
               return (
                 <div key={message.id} className={`flex ${mine ? "justify-end" : "justify-start"}`}>
                   <div
-                    className={`max-w-[82%] rounded-2xl px-3.5 py-2.5 shadow-sm ${mine ? "rounded-br-md bg-[#1877F2] text-white" : "rounded-bl-md border border-[#E4E6EB] bg-white text-[#1C1E21]"}`}
+                    className={`max-w-[82%] rounded-2xl px-3.5 py-2.5 shadow-sm ${mine ? "rounded-br-md bg-primary text-white" : "rounded-bl-md border border-[#E4E6EB] bg-white text-[#1C1E21]"}`}
                   >
                     <p className="whitespace-pre-wrap break-words text-sm leading-relaxed">
                       {message.body}
@@ -228,13 +228,13 @@ function DirectMessagePage() {
               onChange={(event) => setDraft(event.target.value)}
               maxLength={2000}
               placeholder="মেসেজ লিখুন..."
-              className="h-11 min-w-0 flex-1 rounded-full bg-[#F0F2F5] px-4 text-sm outline-none focus:ring-2 focus:ring-[#1877F2]/30"
+              className="h-11 min-w-0 flex-1 rounded-full bg-[#F0F2F5] px-4 text-sm outline-none focus:ring-2 focus:ring-primary/30"
             />
             <button
               type="submit"
               disabled={!draft.trim() || conversation.sending}
               aria-label="মেসেজ পাঠান"
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#1877F2] text-white disabled:opacity-50"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary text-white disabled:opacity-50"
             >
               {conversation.sending ? (
                 <Loader2 className="h-5 w-5 animate-spin" />

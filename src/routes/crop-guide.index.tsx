@@ -117,7 +117,7 @@ function CropGuideIndex() {
           <Link
             to="/dashboard"
             aria-label="ফিরে যান"
-            className="h-9 w-9 rounded-full bg-white/15 flex items-center justify-center"
+            className="h-11 w-11 rounded-full bg-white/15 flex items-center justify-center"
           >
             <ArrowLeft className="h-5 w-5" />
           </Link>
