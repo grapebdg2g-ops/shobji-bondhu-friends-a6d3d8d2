@@ -1,6 +1,6 @@
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { ArrowLeft, Plus, MapPin, TrendingUp, TrendingDown, Sprout, BarChart3 } from "lucide-react";
+import { ArrowLeft, Plus, MapPin, TrendingUp, TrendingDown, Sprout, BarChart3, Bell } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { DISTRICTS, getUpazilas } from "@/lib/bd-data";
 import { toast } from "sonner";
@@ -235,6 +235,15 @@ function PricesPage() {
             <BarChart3 className="h-4 w-4" />
             পূর্বাভাস
           </Link>
+          {user && (
+            <Link
+              to="/price-alerts"
+              aria-label="দামের অ্যালার্ট"
+              className="h-10 w-10 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center active:scale-95 transition"
+            >
+              <Bell className="h-4 w-4" />
+            </Link>
+          )}
         </div>
 
         <div className="mt-4 flex items-center gap-2">

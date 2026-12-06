@@ -35,3 +35,5 @@
 - Save crop checklist ticks with stableTaskId (src/lib/task-id.ts, title-based) and read via isTaskDone, which also honours legacy index ids; reordering guide tasks must never move a farmer's tick.
 
 - Name every realtime channel with realtimeTopic() (src/lib/realtime-topic.ts) and keep fallback arrays used in hook dependencies stable (e.g. NO_MUTED_IDS); reused topics return a leaving channel and fresh `[]` defaults cause refetch/resubscribe loops.
+
+- Price alerts are evaluated in the database (evaluate_price_alerts, drizzle 0028) on every new prices/govt_prices row and delivered as 'price_alert' notifications, so push reuses the notifications pipeline. SMS goes through public.sms_outbox and the sms-dispatch hook, which sends only when SMS_PROVIDER names a real provider with a key (src/lib/sms.ts); unknown values mean off, and a per-farmer daily cap bounds cost.

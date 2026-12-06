@@ -264,6 +264,7 @@ export const setPriceAlert = createServerFn({ method: "POST" })
         district: data.district,
         alert_threshold: data.threshold,
         direction: data.direction,
+        target_price: null,
         is_active: true,
       },
       { onConflict: "user_id,product_name,district" },
