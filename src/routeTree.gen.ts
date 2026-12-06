@@ -63,6 +63,8 @@ import { Route as AiBondhuSoilRouteImport } from './routes/ai-bondhu.soil'
 import { Route as CropFinancePlanIdRouteImport } from './routes/crop-finance.$planId'
 import { Route as CropGuideIndexRouteImport } from './routes/crop-guide.index'
 import { Route as CropPlannerMyPlansRouteImport } from './routes/crop-planner.my-plans'
+import { Route as CropProtectionIndexRouteImport } from './routes/crop-protection.index'
+import { Route as CropProtectionCropRouteImport } from './routes/crop-protection.$crop'
 import { Route as GroupsGroupIdRouteImport } from './routes/groups.$groupId'
 import { Route as MessagesUserIdRouteImport } from './routes/messages.$userId'
 import { Route as PricePredictionHistoryRouteImport } from './routes/price-prediction.history'
@@ -361,6 +363,16 @@ const CropPlannerMyPlansRoute = CropPlannerMyPlansRouteImport.update({
   path: '/my-plans',
   getParentRoute: () => CropPlannerRoute,
 } as any)
+const CropProtectionIndexRoute = CropProtectionIndexRouteImport.update({
+  id: '/crop-protection/',
+  path: '/crop-protection/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CropProtectionCropRoute = CropProtectionCropRouteImport.update({
+  id: '/crop-protection/$crop',
+  path: '/crop-protection/$crop',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GroupsGroupIdRoute = GroupsGroupIdRouteImport.update({
   id: '/groups/$groupId',
   path: '/groups/$groupId',
@@ -550,6 +562,7 @@ export interface FileRoutesByFullPath {
   '/ai-bondhu/soil': typeof AiBondhuSoilRoute
   '/crop-finance/$planId': typeof CropFinancePlanIdRoute
   '/crop-planner/my-plans': typeof CropPlannerMyPlansRoute
+  '/crop-protection/$crop': typeof CropProtectionCropRoute
   '/groups/$groupId': typeof GroupsGroupIdRoute
   '/messages/$userId': typeof MessagesUserIdRoute
   '/price-prediction/history': typeof PricePredictionHistoryRoute
@@ -560,6 +573,7 @@ export interface FileRoutesByFullPath {
   '/admin/': typeof AdminIndexRoute
   '/ai-bondhu/': typeof AiBondhuIndexRoute
   '/crop-guide/': typeof CropGuideIndexRoute
+  '/crop-protection/': typeof CropProtectionIndexRoute
   '/profile/': typeof ProfileIndexRoute
   '/vegetable-guide/': typeof VegetableGuideIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
@@ -629,6 +643,7 @@ export interface FileRoutesByTo {
   '/ai-bondhu/soil': typeof AiBondhuSoilRoute
   '/crop-finance/$planId': typeof CropFinancePlanIdRoute
   '/crop-planner/my-plans': typeof CropPlannerMyPlansRoute
+  '/crop-protection/$crop': typeof CropProtectionCropRoute
   '/groups/$groupId': typeof GroupsGroupIdRoute
   '/messages/$userId': typeof MessagesUserIdRoute
   '/price-prediction/history': typeof PricePredictionHistoryRoute
@@ -639,6 +654,7 @@ export interface FileRoutesByTo {
   '/admin': typeof AdminIndexRoute
   '/ai-bondhu': typeof AiBondhuIndexRoute
   '/crop-guide': typeof CropGuideIndexRoute
+  '/crop-protection': typeof CropProtectionIndexRoute
   '/profile': typeof ProfileIndexRoute
   '/vegetable-guide': typeof VegetableGuideIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
@@ -711,6 +727,7 @@ export interface FileRoutesById {
   '/ai-bondhu/soil': typeof AiBondhuSoilRoute
   '/crop-finance/$planId': typeof CropFinancePlanIdRoute
   '/crop-planner/my-plans': typeof CropPlannerMyPlansRoute
+  '/crop-protection/$crop': typeof CropProtectionCropRoute
   '/groups/$groupId': typeof GroupsGroupIdRoute
   '/messages/$userId': typeof MessagesUserIdRoute
   '/price-prediction/history': typeof PricePredictionHistoryRoute
@@ -721,6 +738,7 @@ export interface FileRoutesById {
   '/admin/': typeof AdminIndexRoute
   '/ai-bondhu/': typeof AiBondhuIndexRoute
   '/crop-guide/': typeof CropGuideIndexRoute
+  '/crop-protection/': typeof CropProtectionIndexRoute
   '/profile/': typeof ProfileIndexRoute
   '/vegetable-guide/': typeof VegetableGuideIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
@@ -794,6 +812,7 @@ export interface FileRouteTypes {
     | '/ai-bondhu/soil'
     | '/crop-finance/$planId'
     | '/crop-planner/my-plans'
+    | '/crop-protection/$crop'
     | '/groups/$groupId'
     | '/messages/$userId'
     | '/price-prediction/history'
@@ -804,6 +823,7 @@ export interface FileRouteTypes {
     | '/admin/'
     | '/ai-bondhu/'
     | '/crop-guide/'
+    | '/crop-protection/'
     | '/profile/'
     | '/vegetable-guide/'
     | '/.lovable/oauth/consent'
@@ -873,6 +893,7 @@ export interface FileRouteTypes {
     | '/ai-bondhu/soil'
     | '/crop-finance/$planId'
     | '/crop-planner/my-plans'
+    | '/crop-protection/$crop'
     | '/groups/$groupId'
     | '/messages/$userId'
     | '/price-prediction/history'
@@ -883,6 +904,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/ai-bondhu'
     | '/crop-guide'
+    | '/crop-protection'
     | '/profile'
     | '/vegetable-guide'
     | '/.lovable/oauth/consent'
@@ -954,6 +976,7 @@ export interface FileRouteTypes {
     | '/ai-bondhu/soil'
     | '/crop-finance/$planId'
     | '/crop-planner/my-plans'
+    | '/crop-protection/$crop'
     | '/groups/$groupId'
     | '/messages/$userId'
     | '/price-prediction/history'
@@ -964,6 +987,7 @@ export interface FileRouteTypes {
     | '/admin/'
     | '/ai-bondhu/'
     | '/crop-guide/'
+    | '/crop-protection/'
     | '/profile/'
     | '/vegetable-guide/'
     | '/.lovable/oauth/consent'
@@ -1023,12 +1047,14 @@ export interface RootRouteChildren {
   AiBondhuPesticideRoute: typeof AiBondhuPesticideRoute
   AiBondhuSoilRoute: typeof AiBondhuSoilRoute
   CropFinancePlanIdRoute: typeof CropFinancePlanIdRoute
+  CropProtectionCropRoute: typeof CropProtectionCropRoute
   GroupsGroupIdRoute: typeof GroupsGroupIdRoute
   ProfileDiseaseHistoryRoute: typeof ProfileDiseaseHistoryRoute
   SeasonReportPlanIdRoute: typeof SeasonReportPlanIdRoute
   UUserIdRoute: typeof UUserIdRoute
   VegetableGuideSlugRoute: typeof VegetableGuideSlugRoute
   AiBondhuIndexRoute: typeof AiBondhuIndexRoute
+  CropProtectionIndexRoute: typeof CropProtectionIndexRoute
   ProfileIndexRoute: typeof ProfileIndexRoute
   VegetableGuideIndexRoute: typeof VegetableGuideIndexRoute
   DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
@@ -1427,6 +1453,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CropPlannerMyPlansRouteImport
       parentRoute: typeof CropPlannerRoute
     }
+    '/crop-protection/': {
+      id: '/crop-protection/'
+      path: '/crop-protection'
+      fullPath: '/crop-protection/'
+      preLoaderRoute: typeof CropProtectionIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/crop-protection/$crop': {
+      id: '/crop-protection/$crop'
+      path: '/crop-protection/$crop'
+      fullPath: '/crop-protection/$crop'
+      preLoaderRoute: typeof CropProtectionCropRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/groups/$groupId': {
       id: '/groups/$groupId'
       path: '/groups/$groupId'
@@ -1731,12 +1771,14 @@ const rootRouteChildren: RootRouteChildren = {
   AiBondhuPesticideRoute: AiBondhuPesticideRoute,
   AiBondhuSoilRoute: AiBondhuSoilRoute,
   CropFinancePlanIdRoute: CropFinancePlanIdRoute,
+  CropProtectionCropRoute: CropProtectionCropRoute,
   GroupsGroupIdRoute: GroupsGroupIdRoute,
   ProfileDiseaseHistoryRoute: ProfileDiseaseHistoryRoute,
   SeasonReportPlanIdRoute: SeasonReportPlanIdRoute,
   UUserIdRoute: UUserIdRoute,
   VegetableGuideSlugRoute: VegetableGuideSlugRoute,
   AiBondhuIndexRoute: AiBondhuIndexRoute,
+  CropProtectionIndexRoute: CropProtectionIndexRoute,
   ProfileIndexRoute: ProfileIndexRoute,
   VegetableGuideIndexRoute: VegetableGuideIndexRoute,
   DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,

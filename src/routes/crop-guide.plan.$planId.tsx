@@ -3,7 +3,7 @@ import { stageAtDay } from "@/lib/crop-stage";
 import { scaleGuide, varietyDays } from "@/lib/crop-timeline";
 import { CropIcon } from "@/components/krishi/crop-icon";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowLeft,
   Share2,
@@ -34,6 +34,7 @@ import { useCropCompletions } from "@/hooks/use-crop-completions";
 import { CropFinanceSection } from "@/components/krishi/crop-finance-section";
 import { GapProtocolSection } from "@/components/krishi/gap-protocol-section";
 import { isTaskDone, legacyUpgrades, stableTaskId } from "@/lib/task-id";
+const CurrentStageProtection = lazy(() => import("@/components/krishi/current-stage-protection"));
 
 export const Route = createFileRoute("/crop-guide/plan/$planId")({
   component: PlanAdvisory,
@@ -401,6 +402,14 @@ function PlanAdvisory() {
           }}
         />
       )}
+
+      <Suspense fallback={null}>
+        <CurrentStageProtection
+          cropType={plan.crop_type}
+          stage={currentStage}
+          plantingDate={plan.planting_date}
+        />
+      </Suspense>
 
       <CropKnowledgePanel
         cropType={plan.crop_type}
