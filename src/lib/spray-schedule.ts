@@ -11,6 +11,12 @@ import { firstHarvestDay } from "@/lib/crop-stage";
 import { maxPhiDays } from "@/lib/spray-tools";
 import { getBioOptions } from "@/data/crop-knowledge";
 import { toBn } from "@/lib/bn";
+import {
+  getStageProtection,
+  threatById,
+  TRIGGER_LABEL,
+  type Threat,
+} from "@/data/stage-protection";
 
 export const SPRAY_REMINDER_PREFIX = "🧪 স্প্রে: ";
 
@@ -35,6 +41,63 @@ function matchProblem(title: string, desc: string): Problem | undefined {
   });
 }
 
+/** Turns a sourced stage-protection threat into the Problem shape the spray tools use. */
+export function threatToProblem(t: Threat, cropType: string): Problem {
+  return {
+    id: t.id,
+    type: t.kind === "pest" ? "insect" : "disease",
+    name: t.name,
+    emoji: t.kind === "pest" ? "🐛" : "🍂",
+    crops: cropType,
+    symptoms: t.sign,
+    organic: t.steps,
+    chemicals: t.sprays.map((s) => ({
+      name: [s.ingredient, s.formulation].filter(Boolean).join(" "),
+      dose: s.dose,
+      method: [s.interval, s.note].filter(Boolean).join(" · ") || "স্প্রে",
+    })),
+    phi: t.harvestGapDays ? `${toBn(t.harvestGapDays)} দিন` : undefined,
+  };
+}
+
+/**
+ * Crops with a sourced stage-protection guide get their schedule from it: one
+ * "watch and control" event per watched threat in each stage, spread across the
+ * stage. Threshold/on-sight threats say so in the text, so nobody sprays by date alone.
+ */
+function buildFromStageProtection(cropType: string): SprayEvent[] | null {
+  const prot = getStageProtection(cropType);
+  const guide = FARMING_STAGES[cropType];
+  if (!prot || !guide) return null;
+  const events: SprayEvent[] = [];
+  for (const stage of guide.stages) {
+    const sp = prot.stages.find((s) => s.stageId === stage.id);
+    if (!sp) continue;
+    const threats = sp.watch
+      .map((id) => threatById(prot, id))
+      .filter((t): t is Threat => !!t && t.sprays.length > 0);
+    const span = Math.max(1, stage.endDay - stage.startDay);
+    threats.forEach((t, i) => {
+      const offset = Math.min(span - 1, Math.round(((i + 1) * span) / (threats.length + 1)));
+      const when =
+        t.trigger === "threshold" && t.threshold
+          ? `${TRIGGER_LABEL[t.trigger]}: ${t.threshold}`
+          : TRIGGER_LABEL[t.trigger];
+      events.push({
+        id: `spray::${stage.id}::${t.id}`,
+        day: stage.startDay + offset,
+        title: t.name,
+        desc: `${when} — ${t.sign}`,
+        kind: t.kind,
+        stageName: stage.name,
+        stageIcon: stage.icon,
+        problem: threatToProblem(t, cropType),
+      });
+    });
+  }
+  return events.sort((a, b) => a.day - b.day);
+}
+
 export function buildSpraySchedule(cropType: string, plantingDate?: string): SprayEvent[] {
   const guide = FARMING_STAGES[cropType];
   if (!guide) return [];
@@ -44,6 +107,8 @@ export function buildSpraySchedule(cropType: string, plantingDate?: string): Spr
       guide.totalDays,
       firstHarvestDay(guide.stages, guide.totalDays),
     );
+  const sourced = buildFromStageProtection(cropType);
+  if (sourced) return sourced;
   const events: SprayEvent[] = [];
   for (const stage of guide.stages) {
     const sprays = stage.tasks
@@ -96,8 +161,12 @@ export function harvestStartFor(cropType: string): number {
 
 /** Longest PHI among every chemical offered for this event (not just the first). */
 export function eventPhiDays(e: SprayEvent): number {
-  return e.problem ? maxPhiDays(e.problem.chemicals.map((c) => c.name)) : 0;
+  if (!e.problem) return 0;
+  const stated = parseInt(bnDigits(e.problem.phi ?? ""), 10) || 0;
+  return Math.max(stated, maxPhiDays(e.problem.chemicals.map((c) => c.name)));
 }
+
+const bnDigits = (s: string) => s.replace(/[০-৯]/g, (d) => String("০১২৩৪৫৬৭৮৯".indexOf(d)));
 
 /**
  * Harvest-safety for every plan: a chemical spray whose PHI runs past the first

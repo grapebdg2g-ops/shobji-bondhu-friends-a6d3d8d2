@@ -9,5 +9,9 @@ describe("public pages", () => {
     expect(isPublicPage("/vegetable-guide")).toBe(true);
     expect(isPublicPage("/vegetable-guide/tomato")).toBe(true);
   });
+  it("allows stage-wise protection guides without login", () => {
+    expect(isPublicPage("/crop-protection")).toBe(true);
+    expect(isPublicPage("/crop-protection/begun")).toBe(true);
+  });
   it("does not make personal plans public", () => expect(isPublicPage("/crop-guide/plan/example")).toBe(false));
 });

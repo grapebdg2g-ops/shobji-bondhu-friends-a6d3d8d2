@@ -26,6 +26,7 @@ import {
 import { getCrop, type CropData, type Variety, type SoilType } from "@/data/master-crop-data";
 import { toBn, fmtBdt } from "@/lib/bn";
 import { SpeakButton } from "@/components/krishi/speak-button";
+import { getStageProtection } from "@/data/stage-protection";
 
 export const Route = createFileRoute("/vegetable-guide/$slug")({
   component: CropDetailPage,
@@ -183,6 +184,24 @@ function CropDetailPage() {
         <VarietiesSection crop={crop} />
         <SoilSection crop={crop} />
         <StagesSection crop={crop} />
+        {getStageProtection(crop.name) && (
+          <Link
+            to="/crop-protection/$crop"
+            params={{ crop: crop.id }}
+            className="flex items-center gap-3 rounded-2xl bg-white p-4 border border-emerald-200"
+          >
+            <span className="text-2xl">🛡️</span>
+            <span className="flex-1">
+              <span className="block font-bold text-gray-900">
+                পর্যায়ভিত্তিক রোগ-পোকা ও স্প্রে শিডিউল
+              </span>
+              <span className="block text-[13px] text-gray-600">
+                প্রতিটি পর্যায়ে কী দেখবেন, কখন কোন ওষুধ — সরকারি সূত্রসহ
+              </span>
+            </span>
+            <span className="text-emerald-700 font-bold">→</span>
+          </Link>
+        )}
         <FertilizerSummary crop={crop} />
         <TipsSection crop={crop} />
         <CompanionsSection crop={crop} />
