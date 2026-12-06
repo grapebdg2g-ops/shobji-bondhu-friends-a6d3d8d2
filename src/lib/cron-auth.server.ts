@@ -12,12 +12,23 @@ function getCronSecret(): string {
   return process.env.CRON_SECRET ?? process.env.PUSH_CRON_SECRET ?? "";
 }
 
+// Constant-time comparison so response timing does not leak the secret.
+export function safeEqual(a: string, b: string): boolean {
+  const ea = new TextEncoder().encode(a);
+  const eb = new TextEncoder().encode(b);
+  let diff = ea.length ^ eb.length;
+  const n = Math.max(ea.length, eb.length);
+  for (let i = 0; i < n; i++) diff |= (ea[i] ?? 0) ^ (eb[i] ?? 0);
+  return diff === 0;
+}
+
 export function isAuthorizedCronRequest(request: Request): boolean {
   const cronSecret = getCronSecret();
   if (!cronSecret) return false;
   const provided =
     request.headers.get("x-cron-secret") ?? request.headers.get("x-push-cron-secret");
-  return provided === cronSecret;
+  if (!provided) return false;
+  return safeEqual(provided, cronSecret);
 }
 
 export function unauthorizedCronResponse() {

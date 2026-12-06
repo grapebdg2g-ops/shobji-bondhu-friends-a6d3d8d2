@@ -3,6 +3,7 @@ import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { CROP_FERTILIZERS, type FertilizerDose } from "@/lib/crop-data";
 import { getAiSetting, callAi } from "@/lib/ai-settings.server";
+import { assertAiQuota } from "@/lib/ai-quota.server";
 
 const LevelSchema = z.enum(["low", "medium", "high"]).optional();
 
@@ -566,7 +567,8 @@ export type SoilExtraction = {
 export const extractSoilReport = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: unknown) => SoilFileSchema.parse(d))
-  .handler(async ({ data }): Promise<SoilExtraction> => {
+  .handler(async ({ data, context }): Promise<SoilExtraction> => {
+    await assertAiQuota(context.supabase, "soil_extract");
     const setting = await getAiSetting("soil_analysis");
 
     const totalBytes = data.files.reduce((s, f) => s + Math.floor((f.data.length * 3) / 4), 0);
