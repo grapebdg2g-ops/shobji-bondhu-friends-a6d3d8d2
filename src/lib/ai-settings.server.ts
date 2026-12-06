@@ -45,6 +45,13 @@ const DEFAULTS: Record<string, Omit<AiSetting, "feature_key" | "is_active">> = {
     model: "openai/gpt-transcribe",
     api_key_secret: "LOVABLE_API_KEY",
   },
+  // Voice AI: only Gemini speaks Bangla audio here, so both default to it.
+  tts: { provider: "gemini", model: "gemini-3.8-flash-lite-tts", api_key_secret: "GEMINI_API_KEY" },
+  live_diagnosis: {
+    provider: "gemini",
+    model: "gemini-3.8-live",
+    api_key_secret: "GEMINI_API_KEY",
+  },
 };
 
 export async function getAiSetting(featureKey: string): Promise<AiSetting> {
@@ -256,4 +263,95 @@ async function assertTranscriptionResponse(res: Response): Promise<void> {
   if (res.status === 429) throw new Error("অনেক অনুরোধ, একটু পরে চেষ্টা করুন");
   if (res.status === 402) throw new Error("ক্রেডিট শেষ, পরে চেষ্টা করুন");
   if (!res.ok) throw new Error("নির্বাচিত ভয়েস মডেল বা API দিয়ে রূপান্তর ব্যর্থ হয়েছে");
+}
+
+const GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta";
+
+/**
+ * Bangla text → speech with Gemini TTS. Returns base64 audio and its MIME type
+ * (WAV, or raw 24 kHz 16-bit PCM labelled audio/L16 on older models).
+ */
+export async function callSpeech(
+  setting: AiSetting,
+  text: string,
+  voice: string,
+): Promise<{ audioBase64: string; mimeType: string }> {
+  assertAiActive(setting);
+  if (setting.provider !== "gemini") throw new Error("পড়ে শোনানো শুধু Google Gemini দিয়ে চলে");
+  const key = resolveAiKey(setting.api_key_secret);
+  if (!key) throw new Error("ভয়েস সেবা এখন কনফিগার করা নেই");
+
+  const request = (voiceConfig: unknown) =>
+    fetch(`${GEMINI_BASE}/models/${encodeURIComponent(setting.model)}:generateContent`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+      body: JSON.stringify({
+        contents: [
+          {
+            role: "user",
+            parts: [{ text: `স্পষ্ট, ধীর ও আন্তরিক বাংলা উচ্চারণে পড়ুন:\n${text}` }],
+          },
+        ],
+        generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig } },
+      }),
+    });
+
+  // Current models take voiceConfig.voice; older ones only prebuiltVoiceConfig.
+  let res = await request({ voice });
+  if (res.status === 400) res = await request({ prebuiltVoiceConfig: { voiceName: voice } });
+  if (res.status === 429) throw new Error("অনেক অনুরোধ এসেছে, একটু পরে আবার চেষ্টা করুন");
+  if (!res.ok) {
+    const err = await res.text().catch(() => "");
+    console.error("Gemini TTS error", res.status, err.slice(0, 300));
+    throw new Error("পড়ে শোনানো যাচ্ছে না, পরে চেষ্টা করুন");
+  }
+  const json = (await res.json()) as {
+    candidates?: {
+      content?: { parts?: { inlineData?: { data?: string; mimeType?: string } }[] };
+    }[];
+  };
+  const part = (json.candidates?.[0]?.content?.parts ?? []).find((p) => p.inlineData?.data);
+  if (!part?.inlineData?.data) throw new Error("পড়ে শোনানো যাচ্ছে না, পরে চেষ্টা করুন");
+  return {
+    audioBase64: part.inlineData.data,
+    mimeType: part.inlineData.mimeType ?? "audio/L16;rate=24000",
+  };
+}
+
+/**
+ * Mints a single-use Gemini Live token locked to the given setup, so the
+ * browser can stream camera and microphone directly without seeing the API key.
+ */
+export async function createLiveToken(
+  setting: AiSetting,
+  setup: Record<string, unknown>,
+  opts: { sessionMinutes: number },
+): Promise<string> {
+  assertAiActive(setting);
+  if (setting.provider !== "gemini") throw new Error("লাইভ ক্যামেরা শুধু Google Gemini দিয়ে চলে");
+  const key = resolveAiKey(setting.api_key_secret);
+  if (!key) throw new Error("লাইভ সেবা এখন কনফিগার করা নেই");
+
+  const now = Date.now();
+  const res = await fetch(`${GEMINI_BASE}/auth_tokens`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+    body: JSON.stringify({
+      uses: 1,
+      expireTime: new Date(now + opts.sessionMinutes * 60_000).toISOString(),
+      newSessionExpireTime: new Date(now + 60_000).toISOString(),
+      bidiGenerateContentSetup: setup,
+    }),
+  });
+  if (res.status === 429) throw new Error("অনেক অনুরোধ এসেছে, একটু পরে আবার চেষ্টা করুন");
+  if (!res.ok) {
+    const err = await res.text().catch(() => "");
+    console.error("Gemini live token error", res.status, err.slice(0, 300));
+    throw new Error("লাইভ সেবা চালু করা যাচ্ছে না, পরে চেষ্টা করুন");
+  }
+  const json = (await res.json()) as { name?: unknown };
+  if (typeof json.name !== "string" || !json.name) {
+    throw new Error("লাইভ সেবা চালু করা যাচ্ছে না, পরে চেষ্টা করুন");
+  }
+  return json.name;
 }

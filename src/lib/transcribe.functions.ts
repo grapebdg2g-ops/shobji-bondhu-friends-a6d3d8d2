@@ -20,7 +20,9 @@ function mimeToExt(mime: string): string {
 export const transcribeAudio = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: unknown) => InputSchema.parse(d))
-  .handler(async ({ data }): Promise<{ text: string }> => {
+  .handler(async ({ data, context }): Promise<{ text: string }> => {
+    const { assertAiQuota } = await import("./ai-quota.server");
+    await assertAiQuota(context.supabase, "transcribe");
     const { getAiSetting, callTranscription } = await import("./ai-settings.server");
     const setting = await getAiSetting("transcribe");
     const text = await callTranscription(setting, {

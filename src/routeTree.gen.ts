@@ -25,6 +25,7 @@ import { Route as FeedRouteImport } from './routes/feed'
 import { Route as FriendsRouteImport } from './routes/friends'
 import { Route as GovtSupportRouteImport } from './routes/govt-support'
 import { Route as KrishokBartaRouteImport } from './routes/krishok-barta'
+import { Route as LiveDiagnosisRouteImport } from './routes/live-diagnosis'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as McpRouteImport } from './routes/mcp'
 import { Route as MessagesRouteImport } from './routes/messages'
@@ -166,6 +167,11 @@ const GovtSupportRoute = GovtSupportRouteImport.update({
 const KrishokBartaRoute = KrishokBartaRouteImport.update({
   id: '/krishok-barta',
   path: '/krishok-barta',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LiveDiagnosisRoute = LiveDiagnosisRouteImport.update({
+  id: '/live-diagnosis',
+  path: '/live-diagnosis',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -509,6 +515,7 @@ export interface FileRoutesByFullPath {
   '/friends': typeof FriendsRoute
   '/govt-support': typeof GovtSupportRoute
   '/krishok-barta': typeof KrishokBartaRoute
+  '/live-diagnosis': typeof LiveDiagnosisRoute
   '/login': typeof LoginRoute
   '/mcp': typeof McpRoute
   '/messages': typeof MessagesRouteWithChildren
@@ -587,6 +594,7 @@ export interface FileRoutesByTo {
   '/friends': typeof FriendsRoute
   '/govt-support': typeof GovtSupportRoute
   '/krishok-barta': typeof KrishokBartaRoute
+  '/live-diagnosis': typeof LiveDiagnosisRoute
   '/login': typeof LoginRoute
   '/mcp': typeof McpRoute
   '/messages': typeof MessagesRouteWithChildren
@@ -668,6 +676,7 @@ export interface FileRoutesById {
   '/friends': typeof FriendsRoute
   '/govt-support': typeof GovtSupportRoute
   '/krishok-barta': typeof KrishokBartaRoute
+  '/live-diagnosis': typeof LiveDiagnosisRoute
   '/login': typeof LoginRoute
   '/mcp': typeof McpRoute
   '/messages': typeof MessagesRouteWithChildren
@@ -750,6 +759,7 @@ export interface FileRouteTypes {
     | '/friends'
     | '/govt-support'
     | '/krishok-barta'
+    | '/live-diagnosis'
     | '/login'
     | '/mcp'
     | '/messages'
@@ -828,6 +838,7 @@ export interface FileRouteTypes {
     | '/friends'
     | '/govt-support'
     | '/krishok-barta'
+    | '/live-diagnosis'
     | '/login'
     | '/mcp'
     | '/messages'
@@ -908,6 +919,7 @@ export interface FileRouteTypes {
     | '/friends'
     | '/govt-support'
     | '/krishok-barta'
+    | '/live-diagnosis'
     | '/login'
     | '/mcp'
     | '/messages'
@@ -989,6 +1001,7 @@ export interface RootRouteChildren {
   FriendsRoute: typeof FriendsRoute
   GovtSupportRoute: typeof GovtSupportRoute
   KrishokBartaRoute: typeof KrishokBartaRoute
+  LiveDiagnosisRoute: typeof LiveDiagnosisRoute
   LoginRoute: typeof LoginRoute
   McpRoute: typeof McpRoute
   MessagesRoute: typeof MessagesRouteWithChildren
@@ -1146,6 +1159,13 @@ declare module '@tanstack/react-router' {
       path: '/krishok-barta'
       fullPath: '/krishok-barta'
       preLoaderRoute: typeof KrishokBartaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/live-diagnosis': {
+      id: '/live-diagnosis'
+      path: '/live-diagnosis'
+      fullPath: '/live-diagnosis'
+      preLoaderRoute: typeof LiveDiagnosisRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -1688,6 +1708,7 @@ const rootRouteChildren: RootRouteChildren = {
   FriendsRoute: FriendsRoute,
   GovtSupportRoute: GovtSupportRoute,
   KrishokBartaRoute: KrishokBartaRoute,
+  LiveDiagnosisRoute: LiveDiagnosisRoute,
   LoginRoute: LoginRoute,
   McpRoute: McpRoute,
   MessagesRoute: MessagesRouteWithChildren,
