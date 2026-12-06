@@ -246,6 +246,27 @@ export function AppSidebar({
           <div className="border-t border-border p-3 text-[11px] text-muted-foreground leading-tight animate-fade-in">
             <p>v1.0.0</p>
             <p>কৃষক বন্ধু © ২০২৫</p>
+            <p className="mt-1.5">
+              কিছু সবজির ছবি:{" "}
+              <a
+                href="https://github.com/fruits-360"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline"
+              >
+                Fruits-360
+              </a>{" "}
+              (Mihai Oltean,{" "}
+              <a
+                href="https://creativecommons.org/licenses/by-sa/4.0/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline"
+              >
+                CC BY-SA 4.0
+              </a>
+              , কেটে ছোট করা); কিছু আইকন: Microsoft Fluent Emoji (MIT)
+            </p>
           </div>
         )}
       </aside>
