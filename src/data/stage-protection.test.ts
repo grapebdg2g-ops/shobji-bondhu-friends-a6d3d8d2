@@ -14,6 +14,11 @@ test("the first eight crops are covered", () => {
   for (const c of FIRST_EIGHT) assert.ok(STAGE_PROTECTION[c], `missing ${c}`);
 });
 
+test("every crop in the master catalog has a guide", () => {
+  for (const name of Object.keys(FARMING_STAGES))
+    assert.ok(STAGE_PROTECTION[name], `missing guide for ${name}`);
+});
+
 test("every guide stage is a real master stage and every master stage has a guide", () => {
   for (const [name, crop] of Object.entries(STAGE_PROTECTION)) {
     const master = FARMING_STAGES[name];
