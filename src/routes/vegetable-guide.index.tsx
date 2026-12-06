@@ -91,7 +91,8 @@ function VegetableGuidePage() {
         <button
           data-guest-allow
           onClick={() => navigate({ to: user ? "/dashboard" : "/" })}
-          className="h-9 w-9 rounded-full bg-white/15 flex items-center justify-center"
+          className="h-11 w-11 rounded-full bg-white/15 flex items-center justify-center"
+          aria-label="ফিরে যান"
         >
           <ArrowLeft className="h-5 w-5" />
         </button>
@@ -128,6 +129,7 @@ function VegetableGuidePage() {
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="ফসল খুঁজুন..."
+            aria-label="ফসল খুঁজুন"
             className="flex-1 h-9 outline-none text-sm bg-transparent"
           />
         </div>

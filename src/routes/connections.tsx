@@ -291,7 +291,7 @@ function PersonCard({
             type="button"
             onClick={() => setMessageOpen(true)}
             aria-label={`${profile.name} কে মেসেজ করুন`}
-            className="home-pressable flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E7F3FF] text-[#1877F2]"
+            className="home-pressable flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary"
           >
             <MessageCircle className="h-4 w-4" />
           </button>

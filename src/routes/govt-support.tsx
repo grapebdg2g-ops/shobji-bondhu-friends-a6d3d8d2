@@ -40,7 +40,7 @@ function GovtSupportPage() {
         <Link
           to="/dashboard"
           aria-label="ফিরে যান"
-          className="h-9 w-9 rounded-full bg-white/15 inline-flex items-center justify-center mb-3"
+          className="h-11 w-11 rounded-full bg-white/15 inline-flex items-center justify-center mb-3"
         >
           <ArrowLeft className="h-5 w-5" />
         </Link>
@@ -57,7 +57,8 @@ function GovtSupportPage() {
           <button
             key={c}
             onClick={() => setCat(c)}
-            className={`shrink-0 px-3 py-1.5 rounded-full text-[13px] font-bold ring-1 ${
+            aria-pressed={cat === c}
+            className={`shrink-0 min-h-10 px-3.5 py-1.5 rounded-full text-[13px] font-bold ring-1 ${
               cat === c
                 ? "bg-emerald-600 text-white ring-emerald-600"
                 : "bg-white text-gray-700 ring-emerald-100"

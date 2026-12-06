@@ -104,13 +104,18 @@ export function DashboardWeatherWidget({
   const fetchForecast = useServerFn(getWeatherForecast);
   const { pos, status: geoStatus, request: requestGeo } = useGeolocation(true);
   const location = dashboardWeatherLocation(district, upazila, pos);
-  const controls = (
-    <div data-guest-allow className="flex items-center gap-2">
-      <Button variant="ghost" size="sm" aria-label="লাইভ লোকেশন" title="লাইভ লোকেশন" disabled={geoStatus === "loading"} onClick={() => requestGeo()} className="gap-1.5 text-muted-foreground">
-        <Navigation className="h-4 w-4" />
-        লাইভ লোকেশন
-      </Button>
-    </div>
+  const geoButton = (
+    <Button
+      data-guest-allow
+      variant="ghost"
+      size="sm"
+      disabled={geoStatus === "loading"}
+      onClick={() => requestGeo()}
+      className="gap-1.5 text-muted-foreground"
+    >
+      <Navigation className="h-4 w-4" />
+      লাইভ লোকেশন
+    </Button>
   );
 
   const { data, isLoading, isFetching, refetch, error } = useQuery({
@@ -131,8 +136,7 @@ export function DashboardWeatherWidget({
   if (isLoading) {
     return (
       <section className="w-full px-4 pt-4 sm:px-5 sm:pt-5">
-        {controls}
-        <div role="status" aria-label="আবহাওয়া লোড হচ্ছে" className="mt-2 overflow-hidden rounded-[24px] border border-border bg-card shadow-[var(--shadow-card)]">
+        <div role="status" aria-label="আবহাওয়া লোড হচ্ছে" className="overflow-hidden rounded-[24px] border border-border bg-card shadow-[var(--shadow-card)]">
           <div className="flex items-center gap-2 border-b border-border bg-muted/40 px-4 py-3">
             <MapPin className="h-4 w-4 animate-bounce text-primary" />
             <span className="text-sm font-semibold text-muted-foreground">আপনার এলাকার আবহাওয়া আনা হচ্ছে…</span>
@@ -164,12 +168,12 @@ export function DashboardWeatherWidget({
   if (error || !data || !data.forecast) {
     return (
       <section className="w-full px-4 pt-4 sm:px-5 sm:pt-5">
-        {controls}
-        <div className="rounded-2xl bg-card border border-border p-4 text-sm text-muted-foreground">
-          আবহাওয়া তথ্য আনা যায়নি।{" "}
-          <Button data-guest-allow variant="link" onClick={() => refetch()} className="text-primary font-semibold">
-            আবার চেষ্টা
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-2xl border border-border bg-card p-4 text-sm text-muted-foreground shadow-[var(--shadow-card)]">
+          <span className="flex-1">আবহাওয়া তথ্য আনা যায়নি।</span>
+          <Button data-guest-allow variant="link" onClick={() => refetch()} className="px-1 font-semibold text-primary">
+            আবার চেষ্টা করুন
           </Button>
+          {geoButton}
         </div>
       </section>
     );

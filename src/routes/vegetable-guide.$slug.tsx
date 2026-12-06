@@ -136,13 +136,15 @@ function CropDetailPage() {
         <div className="flex items-center justify-between">
           <button
             onClick={() => navigate({ to: "/vegetable-guide" })}
-            className="h-9 w-9 rounded-full bg-white/15 flex items-center justify-center"
+            className="h-11 w-11 rounded-full bg-white/15 flex items-center justify-center"
+            aria-label="ফিরে যান"
           >
             <ArrowLeft className="h-5 w-5" />
           </button>
           <button
             onClick={handleShare}
-            className="h-9 w-9 rounded-full bg-white/15 flex items-center justify-center"
+            className="h-11 w-11 rounded-full bg-white/15 flex items-center justify-center"
+            aria-label="শেয়ার করুন"
           >
             <Share2 className="h-5 w-5" />
           </button>

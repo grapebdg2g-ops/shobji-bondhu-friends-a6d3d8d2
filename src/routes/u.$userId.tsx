@@ -167,7 +167,7 @@ function PublicProfilePage() {
             </div>
             <div className="px-4 pb-4 pt-3 sm:px-6 sm:pb-5 sm:pt-4">
               <div className="flex items-end justify-between gap-3">
-                <div className="h-20 w-20 shrink-0 overflow-hidden rounded-full border-4 border-white bg-[#E7F3FF] text-3xl font-black text-[#1877F2] shadow-md sm:h-32 sm:w-32 sm:text-4xl">
+                <div className="h-20 w-20 shrink-0 overflow-hidden rounded-full border-4 border-white bg-primary/10 text-3xl font-black text-primary shadow-md sm:h-32 sm:w-32 sm:text-4xl">
                   {profile.avatar_url ? (
                     <img
                       src={profile.avatar_url}
@@ -186,7 +186,7 @@ function PublicProfilePage() {
                       <button
                         type="button"
                         onClick={() => setMessageOpen(true)}
-                        className="home-pressable flex h-10 items-center gap-1.5 rounded-lg bg-[#1877F2] px-3 text-xs font-extrabold text-white shadow-sm transition hover:bg-[#166FE5]"
+                        className="home-pressable flex h-10 items-center gap-1.5 rounded-lg bg-primary px-3 text-xs font-extrabold text-white shadow-sm transition hover:bg-primary/90"
                       >
                         <MessageCircle className="h-4 w-4" /> <span>মেসেজ</span>
                       </button>
@@ -207,8 +207,8 @@ function PublicProfilePage() {
                 <h2 className="text-xl font-black tracking-tight sm:text-2xl">
                   {profile.name || "অজ্ঞাত"}
                 </h2>
-                {profile.is_verified && <BadgeCheck className="h-5 w-5 text-[#1877F2]" />}
-                <span className="rounded-full bg-[#E7F3FF] px-2.5 py-1 text-[11px] font-extrabold text-[#1877F2]">
+                {profile.is_verified && <BadgeCheck className="h-5 w-5 text-primary" />}
+                <span className="rounded-full bg-primary/10 px-2.5 py-1 text-[11px] font-extrabold text-primary">
                   {profile.role === "expert" ? "বিশেষজ্ঞ" : "কৃষক"}
                 </span>
               </div>
@@ -240,7 +240,7 @@ function PublicProfilePage() {
                         type="button"
                         disabled={connectionBusy}
                         onClick={() => void respond("accepted")}
-                        className="home-pressable flex h-10 flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#1877F2] text-xs font-extrabold text-white disabled:opacity-50"
+                        className="home-pressable flex h-10 flex-1 items-center justify-center gap-1.5 rounded-lg bg-primary text-xs font-extrabold text-white disabled:opacity-50"
                       >
                         <Check className="h-4 w-4" /> গ্রহণ করুন
                       </button>
@@ -259,7 +259,7 @@ function PublicProfilePage() {
                       type="button"
                       disabled={connectionBusy}
                       onClick={() => void request()}
-                      className="home-pressable flex h-10 flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#1877F2] text-xs font-extrabold text-white disabled:opacity-50"
+                      className="home-pressable flex h-10 flex-1 items-center justify-center gap-1.5 rounded-lg bg-primary text-xs font-extrabold text-white disabled:opacity-50"
                     >
                       <UserPlus className="h-4 w-4" /> সংযোগ করুন
                     </button>
@@ -280,13 +280,13 @@ function PublicProfilePage() {
               <h3 className="text-base font-black">পরিচিতি</h3>
               <div className="mt-3 grid gap-3 text-sm text-[#65676B] sm:grid-cols-2">
                 <p className="flex items-center gap-2">
-                  <MapPin className="h-4 w-4 shrink-0 text-[#1877F2]" />
+                  <MapPin className="h-4 w-4 shrink-0 text-primary" />
                   {profile.upazila
                     ? `${profile.upazila}, ${profile.district}`
                     : profile.district || "বাংলাদেশ"}
                 </p>
                 <p className="flex items-center gap-2">
-                  <CalendarDays className="h-4 w-4 shrink-0 text-[#1877F2]" />
+                  <CalendarDays className="h-4 w-4 shrink-0 text-primary" />
                   {formatMemberSince(profile.created_at)} থেকে কৃষক বন্ধুতে
                 </p>
                 <p className="flex items-center gap-2">
@@ -313,7 +313,7 @@ function PublicProfilePage() {
             <ConnectedFarmersList profileId={profile.id} currentUserId={user?.id} />
             <Link
               to="/feed"
-              className="block px-4 pb-4 text-center text-sm font-bold text-[#1877F2]"
+              className="block px-4 pb-4 text-center text-sm font-bold text-primary"
             >
               ফিডে ফিরে যান
             </Link>

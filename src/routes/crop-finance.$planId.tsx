@@ -125,7 +125,7 @@ function FinancePage() {
           to="/crop-guide/plan/$planId"
           params={{ planId }}
           aria-label="ফিরে যান"
-          className="h-9 w-9 rounded-full bg-white/15 inline-flex items-center justify-center mb-3"
+          className="h-11 w-11 rounded-full bg-white/15 inline-flex items-center justify-center mb-3"
         >
           <ArrowLeft className="h-5 w-5" />
         </Link>
