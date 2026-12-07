@@ -1,6 +1,7 @@
 import { CropIcon } from "@/components/krishi/crop-icon";
 import { createFileRoute, Link, useNavigate, notFound } from "@tanstack/react-router";
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
+import { taskDetails } from "@/data/task-details";
 import {
   ArrowLeft,
   Share2,
@@ -27,6 +28,7 @@ import { getCrop, type CropData, type Variety, type SoilType } from "@/data/mast
 import { toBn, fmtBdt } from "@/lib/bn";
 import { SpeakButton } from "@/components/krishi/speak-button";
 import { getStageProtection } from "@/data/stage-protection";
+const TaskDetailsView = lazy(() => import("@/components/krishi/task-details-view"));
 
 export const Route = createFileRoute("/vegetable-guide/$slug")({
   component: CropDetailPage,
@@ -707,11 +709,8 @@ function StagesSection({ crop }: { crop: CropData }) {
               </button>
               {isOpen && (
                 <div className="px-3 pb-3 space-y-2 border-t border-gray-100 pt-2">
-                  {s.tasks.slice(0, 4).map((t, j) => (
-                    <div key={j} className="text-xs">
-                      <p className="font-semibold text-gray-800">• {t.title}</p>
-                      <p className="text-gray-600 mt-0.5 pl-3">{t.desc}</p>
-                    </div>
+                  {s.tasks.map((t, j) => (
+                    <StageTaskRow key={j} cropName={crop.name} stageId={s.id} task={t} />
                   ))}
                 </div>
               )}
@@ -859,6 +858,43 @@ function Row({ label, value }: { label: string; value: string }) {
     <div className="flex gap-3">
       <span className="text-xs text-gray-500 w-20 shrink-0 pt-0.5">{label}</span>
       <span className="text-sm text-gray-800 flex-1 font-semibold">{value}</span>
+    </div>
+  );
+}
+
+function StageTaskRow({
+  cropName,
+  stageId,
+  task,
+}: {
+  cropName: string;
+  stageId: string;
+  task: { title: string; desc: string; timing?: string };
+}) {
+  const [show, setShow] = useState(false);
+  const has = !!taskDetails(cropName, stageId, task.title);
+  return (
+    <div className="text-xs">
+      <p className="font-semibold text-gray-800">• {task.title}</p>
+      {task.timing && <p className="text-[11px] text-emerald-700 pl-3">⏱ {task.timing}</p>}
+      {task.desc && <p className="text-gray-600 mt-0.5 pl-3">{task.desc}</p>}
+      {has && (
+        <button
+          type="button"
+          data-guest-allow
+          onClick={() => setShow((v) => !v)}
+          className="ml-3 mt-1 min-h-9 text-[12px] font-semibold text-primary"
+        >
+          {show ? "বিস্তারিত বন্ধ করুন ▲" : "ধাপে ধাপে বিস্তারিত ▼"}
+        </button>
+      )}
+      {show && (
+        <div className="mt-2 ml-1">
+          <Suspense fallback={null}>
+            <TaskDetailsView cropType={cropName} stageId={stageId} title={task.title} />
+          </Suspense>
+        </div>
+      )}
     </div>
   );
 }

@@ -35,6 +35,7 @@ import { CropFinanceSection } from "@/components/krishi/crop-finance-section";
 import { GapProtocolSection } from "@/components/krishi/gap-protocol-section";
 import { isTaskDone, legacyUpgrades, stableTaskId } from "@/lib/task-id";
 const CurrentStageProtection = lazy(() => import("@/components/krishi/current-stage-protection"));
+const TaskDetailsView = lazy(() => import("@/components/krishi/task-details-view"));
 
 export const Route = createFileRoute("/crop-guide/plan/$planId")({
   component: PlanAdvisory,
@@ -571,6 +572,14 @@ function PlanAdvisory() {
                     </div>
 
                     <p className="text-sm text-gray-700 leading-relaxed">{activeTask.task.desc}</p>
+
+                    <Suspense fallback={null}>
+                      <TaskDetailsView
+                        cropType={plan.crop_type}
+                        stageId={activeTask.stage.id}
+                        title={activeTask.task.title}
+                      />
+                    </Suspense>
 
                     {isWarning && (
                       <div className="rounded-xl bg-amber-50 ring-1 ring-amber-200 p-3 flex gap-2">
