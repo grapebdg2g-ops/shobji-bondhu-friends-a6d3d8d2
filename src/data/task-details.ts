@@ -11,6 +11,7 @@
 //   master-crop-data.ts (titles are also the tick ids, so never rename a title here
 //   without renaming it there).
 import type { SourceRef } from "./stage-protection";
+import { MORE_TASK_DETAILS } from "./task-details-more";
 
 export interface TaskDetails {
   /** One or two sentences: why this step matters. */
@@ -825,6 +826,7 @@ export const TASK_DETAILS: Record<string, Record<string, TaskDetails>> = {
   পেঁয়াজ: ONION,
   শসা: CUCUMBER,
   ফুলকপি: CAULIFLOWER,
+  ...MORE_TASK_DETAILS,
 };
 
 export function taskDetails(
