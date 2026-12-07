@@ -4,7 +4,7 @@ import { TASK_DETAILS } from "./task-details";
 import { FARMING_STAGES } from "./farming-guide";
 
 const OFFICIAL =
-  /(krishokerjanala\.gov\.bd|baritechnology\.org|brri\.portal\.gov\.bd|knowledgebank-brri\.org|bamis\.gov\.bd|objectstorage\.ap-dcc-gazipur-1\.oraclecloud15\.com\/n\/axvjbnqprylg\/b\/V2Ministry)\//;
+  /(krishokerjanala\.gov\.bd|baritechnology\.org|brri\.portal\.gov\.bd|knowledgebank-brri\.org|bamis\.gov\.bd|agritech\.tnau\.ac\.in|objectstorage\.ap-dcc-gazipur-1\.oraclecloud15\.com\/n\/axvjbnqprylg\/b\/V2Ministry)\//;
 
 test("every detail belongs to a real task title in that stage", () => {
   for (const [crop, details] of Object.entries(TASK_DETAILS)) {
