@@ -14,6 +14,9 @@ import {
   Trophy,
   ImagePlus,
   Sparkles,
+  Users,
+  Medal,
+  Wheat,
 } from "lucide-react";
 import { toast } from "sonner";
 import { z } from "zod";
@@ -82,21 +85,21 @@ const TYPE_META: Record<
   },
   help: {
     label: "সাহায্য চাই",
-    badge: "❓ সাহায্য চাই",
+    badge: "সাহায্য চাই",
     border: "border-amber-300 bg-amber-50",
     icon: HelpCircle,
     iconColor: "text-amber-600",
   },
   success: {
     label: "সাফল্য",
-    badge: "🌟 সাফল্য",
+    badge: "সাফল্য",
     border: "border-emerald-300 bg-emerald-50",
     icon: Star,
     iconColor: "text-emerald-600",
   },
   weather: {
     label: "সতর্কতা",
-    badge: "🌧️ সতর্কতা",
+    badge: "সতর্কতা",
     border: "border-sky-300 bg-sky-50",
     icon: CloudRain,
     iconColor: "text-sky-600",
@@ -363,18 +366,18 @@ function FeedPage() {
         <div className="grid grid-cols-3 gap-1 rounded-2xl border border-border bg-card p-1 shadow-[var(--shadow-card)]">
           {(
             [
-              { value: "all", label: "সবার পোস্ট", icon: "🌾" },
-              { value: "help", label: "প্রশ্নোত্তর", icon: "❓" },
-              { value: "success", label: "সাফল্যের গল্প", icon: "🌟" },
+              { value: "all", label: "সবার পোস্ট", icon: Users },
+              { value: "help", label: "প্রশ্নোত্তর", icon: HelpCircle },
+              { value: "success", label: "সাফল্যের গল্প", icon: Star },
             ] as const
           ).map((tab) => (
             <button
               key={tab.value}
               type="button"
               onClick={() => navigate({ to: "/feed", search: { filter: tab.value } })}
-              className={`home-pressable min-h-11 rounded-xl px-1 text-xs font-bold transition ${filter === tab.value ? "bg-primary text-primary-foreground shadow-sm" : "text-muted-foreground hover:bg-muted"}`}
+              className={`home-pressable flex min-h-11 items-center justify-center gap-1 rounded-xl px-1 text-xs font-bold transition ${filter === tab.value ? "bg-primary text-primary-foreground shadow-sm" : "text-muted-foreground hover:bg-muted"}`}
             >
-              <span className="mr-1">{tab.icon}</span>
+              <tab.icon className="h-4 w-4 shrink-0" />
               {tab.label}
             </button>
           ))}
@@ -500,7 +503,12 @@ function FeedPage() {
             </div>
             <div className="grid grid-cols-3 gap-2">
               {leaderboard.map((u, i) => {
-                const medal = i === 0 ? "🥇" : i === 1 ? "🥈" : "🥉";
+                const medal =
+                  i === 0
+                    ? "bg-amber-400 text-amber-950"
+                    : i === 1
+                      ? "bg-slate-300 text-slate-800"
+                      : "bg-orange-300 text-orange-950";
                 return (
                   <Link
                     key={u.user_id}
@@ -508,7 +516,12 @@ function FeedPage() {
                     params={{ userId: u.user_id }}
                     className="flex flex-col items-center text-center bg-white/70 rounded-xl p-2 active:scale-95"
                   >
-                    <div className="text-2xl">{medal}</div>
+                    <div
+                      className={`flex h-7 w-7 items-center justify-center rounded-full ${medal}`}
+                      aria-label={`${i + 1} নম্বর`}
+                    >
+                      <Medal className="h-4 w-4" />
+                    </div>
                     <div className="h-9 w-9 rounded-full bg-primary/15 text-primary flex items-center justify-center text-sm font-bold mt-1">
                       {u.name.charAt(0) || "ক"}
                     </div>
@@ -733,6 +746,7 @@ function PostCard({
                 <span
                   className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold ${meta.iconColor} bg-white/80 border border-current/20`}
                 >
+                  {meta.icon && <meta.icon className="h-3 w-3" />}
                   {meta.badge}
                 </span>
               )}
@@ -742,8 +756,8 @@ function PostCard({
                 </span>
               )}
               {post.crop_tag && (
-                <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-primary/10 text-primary">
-                  🌾 {post.crop_tag}
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-primary/10 text-primary">
+                  <Wheat className="h-3 w-3" /> {post.crop_tag}
                 </span>
               )}
             </div>

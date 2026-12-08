@@ -14,6 +14,13 @@ import {
   X,
   History,
   Video,
+  Lightbulb,
+  ClipboardList,
+  Pill,
+  ShieldCheck,
+  Wallet,
+  SearchX,
+  type LucideIcon,
 } from "lucide-react";
 import { toast } from "sonner";
 import { BengaliButton } from "@/components/krishi/bengali-button";
@@ -399,7 +406,9 @@ function LandingScreen({
       </div>
 
       <div className="rounded-2xl bg-primary/5 border border-primary/20 p-4">
-        <p className="text-sm font-bold text-foreground mb-2">💡 ভালো ফলাফলের জন্য</p>
+        <p className="mb-2 flex items-center gap-1.5 text-sm font-bold text-foreground">
+          <Lightbulb className="h-4 w-4 text-primary" /> ভালো ফলাফলের জন্য
+        </p>
         <ul className="text-sm text-muted-foreground space-y-1">
           <li>• রোগাক্রান্ত অংশের কাছে থেকে তুলুন</li>
           <li>• ভালো আলোতে তুলুন</li>
@@ -521,9 +530,9 @@ function AnalyzingScreen({ imageUrl, onCancel }: { imageUrl: string; onCancel: (
 // ─── Result ────────────────────────────────────────────
 
 const SEVERITY = {
-  low: { label: "কম", color: "bg-green-100 text-green-800 border-green-300", dot: "🟢" },
-  medium: { label: "মাঝারি", color: "bg-yellow-100 text-yellow-800 border-yellow-300", dot: "🟡" },
-  high: { label: "বেশি", color: "bg-red-100 text-red-800 border-red-300", dot: "🔴" },
+  low: { label: "কম", color: "bg-green-100 text-green-800 border-green-300", dot: "bg-green-500" },
+  medium: { label: "মাঝারি", color: "bg-yellow-100 text-yellow-800 border-yellow-300", dot: "bg-yellow-500" },
+  high: { label: "বেশি", color: "bg-red-100 text-red-800 border-red-300", dot: "bg-red-500" },
 } as const;
 
 function ResultScreen({
@@ -556,7 +565,7 @@ function ResultScreen({
               sev.color,
             )}
           >
-            {sev.dot} তীব্রতা: {sev.label}
+            <span className={cn("inline-block h-2.5 w-2.5 rounded-full", sev.dot)} /> তীব্রতা: {sev.label}
           </span>
           {typeof result.confidence === "number" && (
             <span className="inline-flex items-center gap-1 mt-2 ml-2 px-2.5 py-1 rounded-full border border-gray-200 bg-gray-50 text-xs text-gray-600">
@@ -576,11 +585,11 @@ function ResultScreen({
         </div>
       </div>
 
-      <Section icon="📋" title="রোগের বিবরণ" defaultOpen>
+      <Section icon={ClipboardList} title="রোগের বিবরণ" defaultOpen>
         <p className="text-sm text-foreground leading-relaxed">{result.description}</p>
       </Section>
 
-      <Section icon="💊" title="চিকিৎসা পদ্ধতি" defaultOpen>
+      <Section icon={Pill} title="চিকিৎসা পদ্ধতি" defaultOpen>
         <ol className="text-sm text-foreground space-y-2 list-decimal pl-5">
           {result.treatments.map((t, i) => (
             <li key={i}>{t}</li>
@@ -588,7 +597,7 @@ function ResultScreen({
         </ol>
       </Section>
 
-      <Section icon="🛡️" title="প্রতিরোধ ব্যবস্থা">
+      <Section icon={ShieldCheck} title="প্রতিরোধ ব্যবস্থা">
         <ul className="text-sm text-foreground space-y-2">
           {result.prevention.map((p, i) => (
             <li key={i} className="flex gap-2">
@@ -599,7 +608,7 @@ function ResultScreen({
         </ul>
       </Section>
 
-      <Section icon="💰" title="আনুমানিক খরচ">
+      <Section icon={Wallet} title="আনুমানিক খরচ">
         {result.cost.length === 0 ? (
           <p className="text-sm text-muted-foreground">তথ্য নেই</p>
         ) : (
@@ -647,12 +656,12 @@ function resultSpeech(r: DiseaseResult, severityLabel: string): string {
 }
 
 function Section({
-  icon,
+  icon: Icon,
   title,
   children,
   defaultOpen = false,
 }: {
-  icon: string;
+  icon: LucideIcon;
   title: string;
   children: React.ReactNode;
   defaultOpen?: boolean;
@@ -665,7 +674,10 @@ function Section({
         className="w-full flex items-center justify-between px-4 py-3 active:bg-muted"
       >
         <span className="font-bold text-foreground text-base flex items-center gap-2">
-          <span>{icon}</span> {title}
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
+            <Icon className="h-4 w-4" />
+          </span>
+          {title}
         </span>
         <ChevronDown
           className={cn("h-5 w-5 text-muted-foreground transition-transform", open && "rotate-180")}
@@ -681,8 +693,8 @@ function Section({
 function ErrorScreen({ message, onRetry }: { message: string; onRetry: () => void }) {
   return (
     <div className="px-5 pt-10 text-center space-y-4">
-      <div className="mx-auto h-32 w-32 rounded-full bg-muted flex items-center justify-center text-6xl">
-        🥀
+      <div className="mx-auto h-32 w-32 rounded-full bg-muted flex items-center justify-center text-muted-foreground">
+        <SearchX className="h-14 w-14" />
       </div>
       <h2 className="text-xl font-bold text-foreground">শনাক্ত করা সম্ভব হয়নি</h2>
       <p className="text-sm text-muted-foreground max-w-xs mx-auto">{message}</p>

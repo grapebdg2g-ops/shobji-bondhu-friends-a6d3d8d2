@@ -18,6 +18,14 @@ import {
   RefreshCw,
   ScanSearch,
   X,
+  Bug,
+  Microscope,
+  Pill,
+  HardHat,
+  Wind,
+  Clock,
+  Droplets,
+  Baby,
 } from "lucide-react";
 import imageCompression from "browser-image-compression";
 import { toast } from "sonner";
@@ -369,11 +377,19 @@ function PesticidePage() {
             <button
               key={t}
               onClick={() => setTab(t)}
-              className={`flex-1 h-10 rounded-xl text-sm font-bold transition-colors ${
-                tab === t ? "bg-green-600 text-white" : "text-gray-600"
+              className={`flex flex-1 h-10 items-center justify-center gap-1.5 rounded-xl text-sm font-bold transition-colors ${
+                tab === t ? "bg-primary text-primary-foreground shadow-sm" : "text-gray-600"
               }`}
             >
-              {t === "insect" ? "🐛 পোকামাকড়" : "🦠 রোগবালাই"}
+              {t === "insect" ? (
+                <>
+                  <Bug className="h-4 w-4" /> পোকামাকড়
+                </>
+              ) : (
+                <>
+                  <Microscope className="h-4 w-4" /> রোগবালাই
+                </>
+              )}
             </button>
           ))}
         </div>
@@ -471,7 +487,7 @@ function AiResultCard({
           <ul className="mt-1.5 space-y-1 text-xs text-gray-700">
             {result.treatments.slice(0, 3).map((item, index) => (
               <li key={index} className="flex gap-2">
-                <span className="text-emerald-600">✓</span>
+                <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600" />
                 <span>{item}</span>
               </li>
             ))}
@@ -588,7 +604,7 @@ function SolutionDetail({
           <ul className="space-y-2">
             {problem.organic.map((o, i) => (
               <li key={i} className="flex gap-2 text-sm text-green-900">
-                <span>✅</span>
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-green-600" />
                 <span className="flex-1">{o}</span>
               </li>
             ))}
@@ -609,7 +625,9 @@ function SolutionDetail({
           <div className="space-y-3">
             {problem.chemicals.map((c, i) => (
               <div key={i} className="border border-gray-100 rounded-xl p-3 bg-gray-50">
-                <p className="font-bold text-sm text-gray-900">💊 {c.name}</p>
+                <p className="flex items-center gap-1.5 font-bold text-sm text-gray-900">
+                  <Pill className="h-4 w-4 shrink-0 text-primary" /> {c.name}
+                </p>
                 <div className="mt-1.5 grid grid-cols-2 gap-2 text-[12px]">
                   <div>
                     <p className="text-gray-500">মাত্রা</p>
@@ -633,14 +651,25 @@ function SolutionDetail({
             <h2 className="font-bold text-red-900">নিরাপত্তা সতর্কতা</h2>
           </div>
           <ul className="space-y-1.5 text-sm text-red-900">
-            <li>🧤 সুরক্ষা সরঞ্জাম (মাস্ক, গ্লাভস) পরুন</li>
-            <li>🐝 ফুলে মৌমাছি থাকলে এবং বাতাস বেশি হলে স্প্রে এড়িয়ে চলুন</li>
-            <li>
-              ⏰ ফসল তোলার অন্তত {problem.phi ?? "১৪ দিন"} আগে স্প্রে বন্ধ রাখুন; label-এর PHI
-              অগ্রাধিকার দিন
+            <li className="flex gap-2">
+              <HardHat className="mt-0.5 h-4 w-4 shrink-0" /> <span>সুরক্ষা সরঞ্জাম (মাস্ক, গ্লাভস) পরুন</span>
             </li>
-            <li>💧 ব্যবহারের পর হাত-মুখ ভালো করে ধুয়ে নিন এবং পাত্র নিরাপদে নষ্ট করুন</li>
-            <li>👶 শিশু ও পশু থেকে দূরে রাখুন</li>
+            <li className="flex gap-2">
+              <Wind className="mt-0.5 h-4 w-4 shrink-0" /> <span>ফুলে মৌমাছি থাকলে এবং বাতাস বেশি হলে স্প্রে এড়িয়ে চলুন</span>
+            </li>
+            <li className="flex gap-2">
+              <Clock className="mt-0.5 h-4 w-4 shrink-0" />
+              <span>
+                ফসল তোলার অন্তত {problem.phi ?? "১৪ দিন"} আগে স্প্রে বন্ধ রাখুন; label-এর PHI
+              অগ্রাধিকার দিন
+              </span>
+            </li>
+            <li className="flex gap-2">
+              <Droplets className="mt-0.5 h-4 w-4 shrink-0" /> <span>ব্যবহারের পর হাত-মুখ ভালো করে ধুয়ে নিন এবং পাত্র নিরাপদে নষ্ট করুন</span>
+            </li>
+            <li className="flex gap-2">
+              <Baby className="mt-0.5 h-4 w-4 shrink-0" /> <span>শিশু ও পশু থেকে দূরে রাখুন</span>
+            </li>
           </ul>
         </div>
         <p className="text-[11px] text-gray-500 leading-relaxed px-1 pt-3">

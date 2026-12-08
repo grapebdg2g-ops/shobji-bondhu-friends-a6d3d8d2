@@ -17,7 +17,28 @@ import {
   TANK_LITERS,
   LITERS_PER_SHOTOK,
 } from "@/lib/spray-tools";
-import { Bell, Check, SprayCan, ChevronDown, ChevronUp } from "lucide-react";
+import {
+  Bell,
+  Check,
+  SprayCan,
+  ChevronDown,
+  ChevronUp,
+  Droplets,
+  Leaf,
+  Bug,
+  Sprout,
+  FlaskConical,
+  Ban,
+  Repeat,
+  Calculator,
+  ListOrdered,
+  AlertTriangle,
+  CheckCircle2,
+  Ruler,
+  StickyNote,
+  ClipboardList,
+} from "lucide-react";
+
 import { toast } from "sonner";
 import {
   applyPhiSafety,
@@ -33,6 +54,8 @@ import { getAllChemicalInfo, getBioOptions } from "@/data/crop-knowledge";
 import { SprayLogDialog, FirstAidCard } from "@/components/krishi/spray-log-dialog";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
+
+const INLINE_ICON = "mr-1 inline h-4 w-4 align-[-3px]";
 
 type Props = {
   userId: string;
@@ -105,7 +128,10 @@ export function SprayScheduleSection({
     const d = doseFor(e)!;
     return (
       <label className="flex items-center gap-2">
-        <span className="font-semibold text-foreground">💧 ওষুধের মাত্রা</span>
+        <span className="font-semibold text-foreground">
+          <Droplets className={INLINE_ICON} />
+          ওষুধের মাত্রা
+        </span>
         <input
           inputMode="decimal"
           value={d.raw}
@@ -177,8 +203,14 @@ export function SprayScheduleSection({
           onClick={() => setOpen(isOpen ? null : e.id)}
           className="w-full p-3 flex items-center gap-3 text-left"
         >
-          <span className="text-xl">
-            {e.kind === "nutrient" ? "🌿" : e.kind === "disease" ? "🍂" : "🐛"}
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+            {e.kind === "nutrient" ? (
+              <Leaf className="h-4 w-4" />
+            ) : e.kind === "disease" ? (
+              <Sprout className="h-4 w-4" />
+            ) : (
+              <Bug className="h-4 w-4" />
+            )}
           </span>
           <div className="flex-1 min-w-0">
             <p
@@ -229,7 +261,8 @@ export function SprayScheduleSection({
                           </p>
                           <p className="text-[13px] text-foreground/80">
                             <span className="inline-block rounded bg-primary/10 text-primary font-semibold px-1.5 mr-1">
-                              🌱 জৈব
+                              <Leaf className="mr-0.5 inline h-3 w-3 align-[-2px]" />
+                              জৈব
                             </span>
                             {a.organic}
                           </p>
@@ -241,7 +274,8 @@ export function SprayScheduleSection({
                 {getBioOptions(`${e.title} ${e.desc} ${e.problem.name}`).length > 0 && (
                   <div className="rounded-lg bg-primary/5 p-2.5 space-y-1.5">
                     <p className="text-[13px] font-bold text-primary">
-                      🧪 জৈব রাসায়নিক (একই সমস্যায় জৈব অপশন)
+                      <FlaskConical className={INLINE_ICON} />
+                      জৈব রাসায়নিক (একই সমস্যায় জৈব অপশন)
                     </p>
                     {getBioOptions(`${e.title} ${e.desc} ${e.problem.name}`).map((b) => (
                       <div key={b.id} className="text-[13px] space-y-0.5">
@@ -282,21 +316,24 @@ export function SprayScheduleSection({
                   <div className="space-y-2">
                     {pc.conflict && (
                       <p className="rounded-lg bg-destructive/10 p-2 text-[13px] text-destructive font-semibold">
-                        ⛔ ফসল তোলার মাত্র {toBn(Math.max(0, pc.daysLeft))} দিন বাকি, কিন্তু এই
+                        <Ban className={INLINE_ICON} />
+                        ফসল তোলার মাত্র {toBn(Math.max(0, pc.daysLeft))} দিন বাকি, কিন্তু এই
                         ওষুধের বিষ কাটতে {toBn(phi)} দিন লাগে। এই স্প্রের পর {toBn(phi)} দিন ফসল
                         তুলবেন না/খাবেন না, অথবা জৈব বিকল্প ব্যবহার করুন।
                       </p>
                     )}
                     {rot && (
                       <p className="rounded-lg bg-accent/50 p-2 text-[13px] text-foreground">
-                        🔄 {rot}
+                        <Repeat className={INLINE_ICON} />
+                        {rot}
                       </p>
                     )}
                     {dose && (
                       <div className="rounded-lg bg-primary/5 p-2 text-[13px] space-y-1">
                         {doseInput(e)}
                         <p className="font-bold text-primary">
-                          🪣 ড্রাম হিসাব ({toBn(TANK_LITERS)} লিটার স্প্রেয়ার)
+                          <Calculator className={INLINE_ICON} />
+                          ড্রাম হিসাব ({toBn(TANK_LITERS)} লিটার স্প্রেয়ার)
                         </p>
                         <p>
                           প্রতি ড্রামে:{" "}
@@ -321,7 +358,9 @@ export function SprayScheduleSection({
                     )}
                     {names.length > 1 && (
                       <div className="rounded-lg bg-muted p-2 text-[13px] space-y-0.5">
-                        <p className="font-bold">🧴 একসাথে মেশালে এই ক্রমে দিন</p>
+                        <p className="font-bold">
+                          <ListOrdered className={INLINE_ICON} />
+                          একসাথে মেশালে এই ক্রমে দিন</p>
                         {mix.map((n, i) => (
                           <p key={n}>
                             {toBn(i + 1)}. {n}{" "}
@@ -332,7 +371,8 @@ export function SprayScheduleSection({
                         ))}
                         {mixW.map((w) => (
                           <p key={w} className="text-destructive font-semibold">
-                            ⚠️ {w}
+                            <AlertTriangle className={INLINE_ICON} />
+                            {w}
                           </p>
                         ))}
                       </div>
@@ -341,7 +381,8 @@ export function SprayScheduleSection({
                 );
               })()}
             <p className="text-[13px] text-muted-foreground">
-              ⚠️ লেবেলের নির্দেশনা মেনে, সকাল/বিকেলে বাতাসহীন সময়ে স্প্রে করুন।
+              <AlertTriangle className={INLINE_ICON} />
+              লেবেলের নির্দেশনা মেনে, সকাল/বিকেলে বাতাসহীন সময়ে স্প্রে করুন।
             </p>
             <button
               onClick={() => setLogFor(e)}
@@ -409,7 +450,12 @@ export function SprayScheduleSection({
               className={`rounded-xl p-3 text-[13px] ${sw.ok ? "bg-primary/10" : "bg-destructive/10"}`}
             >
               <p className={`font-bold text-sm ${sw.ok ? "text-primary" : "text-destructive"}`}>
-                {sw.ok ? "✅ আজ স্প্রে করার উপযোগী" : "⛔ আজ স্প্রে করবেন না"}
+                {sw.ok ? (
+                  <CheckCircle2 className={INLINE_ICON} />
+                ) : (
+                  <Ban className={INLINE_ICON} />
+                )}
+                {sw.ok ? "আজ স্প্রে করার উপযোগী" : "আজ স্প্রে করবেন না"}
               </p>
               {sw.reasons.map((r) => (
                 <p key={r} className="text-foreground">
@@ -430,7 +476,10 @@ export function SprayScheduleSection({
             </p>
           ) : null}
           <label className="rounded-xl bg-muted p-3 text-[13px] flex items-center gap-2">
-            <span className="font-semibold text-foreground">🌾 জমির পরিমাণ</span>
+            <span className="font-semibold text-foreground">
+              <Ruler className={INLINE_ICON} />
+              জমির পরিমাণ
+            </span>
             <input
               inputMode="decimal"
               value={shotok}
@@ -443,7 +492,9 @@ export function SprayScheduleSection({
           </label>
           {land > 0 && (
             <div className="rounded-xl bg-primary/5 ring-1 ring-primary/15 p-3 text-[13px] space-y-1">
-              <p className="font-bold text-primary">🪣 ড্রাম হিসাব — {toBn(land)} শতক</p>
+              <p className="font-bold text-primary">
+                <Calculator className={INLINE_ICON} />
+                ড্রাম হিসাব — {toBn(land)} শতক</p>
               <p className="text-foreground">
                 প্রতিটি স্প্রের জন্য পানি লাগবে ≈{" "}
                 <strong>{toBn(tankPlan(land, 0).waterLiters)} লিটার</strong> ={" "}
@@ -473,7 +524,10 @@ export function SprayScheduleSection({
 
         {cropType === "টমেটো" && (
           <div className="mx-4 mb-3 rounded-xl bg-accent/40 p-3 text-[13px] text-foreground space-y-1">
-            <p className="font-bold">📝 জরুরি নোট</p>
+            <p className="font-bold">
+              <StickyNote className={INLINE_ICON} />
+              জরুরি নোট
+            </p>
             {TOMATO_SPRAY_NOTES.map((n) => (
               <p key={n}>• {n}</p>
             ))}
@@ -485,7 +539,9 @@ export function SprayScheduleSection({
             onClick={() => setShowMain((v) => !v)}
             className="w-full flex items-center justify-between rounded-xl bg-muted px-3 py-2.5 text-sm font-bold text-foreground"
           >
-            <span>📋 পুরো স্প্রে শিডিউল ({toBn(displayMain.length)}টি)</span>
+            <span>
+              <ClipboardList className={INLINE_ICON} />
+              পুরো স্প্রে শিডিউল ({toBn(displayMain.length)}টি)</span>
             {showMain ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
           </button>
           {showMain && <ol className="mt-2 space-y-2">{displayMain.map(renderEvent)}</ol>}
@@ -497,7 +553,9 @@ export function SprayScheduleSection({
               onClick={() => setShowNutrients((v) => !v)}
               className="w-full flex items-center justify-between rounded-xl bg-primary/10 px-3 py-2.5 text-sm font-bold text-primary"
             >
-              <span>🌿 অন্যান্য পুষ্টিজনিত স্প্রে ({toBn(nutrients.length)}টি)</span>
+              <span>
+                <Leaf className={INLINE_ICON} />
+                অন্যান্য পুষ্টিজনিত স্প্রে ({toBn(nutrients.length)}টি)</span>
               {showNutrients ? (
                 <ChevronUp className="h-4 w-4" />
               ) : (

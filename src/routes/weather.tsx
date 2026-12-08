@@ -2,7 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import {
-  ArrowLeft,
+  MapPin,
   Cloud,
   Droplets,
   Wind,
@@ -14,6 +14,7 @@ import {
 import { BarChart, Bar, XAxis, YAxis, ResponsiveContainer, Tooltip as RTooltip } from "recharts";
 import { getWeatherForecast } from "@/lib/weather.functions";
 import { weatherCodeBn } from "@/lib/weather-rules";
+import { BackButton } from "@/components/krishi/back-button";
 import { useUser } from "@/contexts/user-context";
 import type { Forecast, DailyPoint } from "@/lib/weather-types";
 import { NotificationToggle } from "@/components/krishi/notification-toggle";
@@ -82,16 +83,11 @@ function WeatherPage() {
         className="px-5 pt-10 pb-12 rounded-b-3xl"
         style={{ background: "var(--gradient-brand)" }}
       >
-        <button
-          onClick={() => navigate({ to: "/dashboard" })}
-          className="-ml-2 mb-2 inline-flex min-h-11 items-center gap-1 rounded-full px-2 text-white/90"
-        >
-          <ArrowLeft className="h-5 w-5" />
-          <span className="text-sm font-medium">পেছনে</span>
-        </button>
+        <BackButton to="/dashboard" className="mb-4" />
         <h1 className="text-2xl font-bold text-white">আবহাওয়া</h1>
-        <p className="text-sm text-white/80 mt-0.5">
-          📍 {pos ? "আপনার লাইভ লোকেশন" : upazila ? `${upazila}, ${district}` : district}
+        <p className="mt-1 flex items-center gap-1 text-sm text-white/80">
+          <MapPin className="h-4 w-4 shrink-0" />
+          {pos ? "আপনার লাইভ লোকেশন" : upazila ? `${upazila}, ${district}` : district}
           {pos && (
             <span className="ml-2 text-[10px] font-bold bg-white/20 px-1.5 py-0.5 rounded">
               GPS

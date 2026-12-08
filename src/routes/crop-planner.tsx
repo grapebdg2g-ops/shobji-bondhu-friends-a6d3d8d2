@@ -22,6 +22,10 @@ import {
   AlertTriangle,
   ChevronDown,
   ChevronUp,
+  ClipboardList,
+  FlaskConical,
+  Wallet,
+  BookOpen,
 } from "lucide-react";
 import {
   getRecommendedCrops,
@@ -215,9 +219,10 @@ function CropPlannerPage() {
 
             <Link
               to="/crop-guide"
-              className="block text-center text-sm text-emerald-700 font-semibold py-3"
+              className="flex items-center justify-center gap-1.5 text-sm text-emerald-700 font-semibold py-3"
             >
-              📋 আমার সংরক্ষিত পরিকল্পনা দেখুন →
+              <ClipboardList className="h-4 w-4" /> আমার সংরক্ষিত পরিকল্পনা দেখুন
+              <ChevronRight className="h-4 w-4" />
             </Link>
           </section>
         </>
@@ -314,7 +319,9 @@ function CropPlannerPage() {
                 </button>
                 {showSoilHelp && (
                   <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 text-sm text-gray-700 space-y-2">
-                    <p className="font-bold">🧪 সহজ পরীক্ষা:</p>
+                    <p className="flex items-center gap-1.5 font-bold">
+                      <FlaskConical className="h-4 w-4 text-amber-700" /> সহজ পরীক্ষা:
+                    </p>
                     <p>এক মুঠো মাটি সামান্য ভেজা করে হাতে চাপুন:</p>
                     <ul className="space-y-1 ml-3">
                       <li>
@@ -429,7 +436,7 @@ function CropPlannerPage() {
             >
               <ArrowLeft className="h-5 w-5" />
             </button>
-            <h1 className="mt-4 text-2xl font-bold">🌱 আপনার সুপারিশ</h1>
+            <h1 className="mt-4 text-2xl font-bold">আপনার সুপারিশ</h1>
             <p className="text-sm text-white/85 mt-1">
               {toBn(areaShotok)} শতক • {soil} মাটি • সেচ: {water}
             </p>
@@ -656,7 +663,9 @@ function HeroCropCard({
           onClick={() => setShowBreakdown((x) => !x)}
           className="mt-4 w-full flex items-center justify-between text-sm font-bold text-emerald-700 py-2"
         >
-          💰 বিনিয়োগ ও আয়ের হিসাব
+          <span className="flex items-center gap-1.5">
+            <Wallet className="h-4 w-4" /> বিনিয়োগ ও আয়ের হিসাব
+          </span>
           {showBreakdown ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
         </button>
         {showBreakdown && (
@@ -694,9 +703,9 @@ function HeroCropCard({
           <div className="grid grid-cols-2 gap-2">
             <Link
               to="/crop-guide"
-              className="py-2.5 rounded-xl border border-emerald-300 text-emerald-700 font-semibold text-sm text-center"
+              className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl border border-emerald-300 text-emerald-700 font-semibold text-sm"
             >
-              📋 সম্পূর্ণ গাইড
+              <BookOpen className="h-4 w-4" /> সম্পূর্ণ গাইড
             </Link>
             <button
               onClick={onCompare}
@@ -1351,7 +1360,10 @@ function CompareModal({
               </tr>
             </tbody>
           </table>
-          <p className="text-[10px] text-gray-500 mt-2">🟢 সবুজ = সেই বিভাগে সেরা</p>
+          <p className="text-[10px] text-gray-500 mt-2">
+            <span className="mr-1 inline-block h-2 w-2 rounded-full bg-emerald-500 align-middle" />
+            সবুজ = সেই বিভাগে সেরা
+          </p>
         </div>
         <div className="p-4 border-t flex gap-2">
           <button

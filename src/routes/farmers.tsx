@@ -6,6 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useUser } from "@/contexts/user-context";
 import { FarmerCard, type FarmerProfile } from "@/components/krishi/farmer-card";
 import { Skeleton } from "@/components/ui/skeleton";
+import { BackButton } from "@/components/krishi/back-button";
 
 export const Route = createFileRoute("/farmers")({
   component: FarmersPage,
@@ -112,6 +113,7 @@ function FarmersPage() {
   return (
     <main className="min-h-screen bg-background pb-24">
       <header className="rounded-b-[30px] bg-primary px-4 pb-7 pt-8 text-primary-foreground sm:px-6">
+        <BackButton to="/dashboard" className="mb-4" />
         <div className="flex items-start justify-between gap-4">
           <div>
             <p className="text-[11px] font-extrabold uppercase">কৃষক নেটওয়ার্ক</p>
