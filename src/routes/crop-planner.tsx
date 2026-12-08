@@ -2,10 +2,8 @@ import { CropIcon } from "@/components/krishi/crop-icon";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import {
-  ArrowLeft,
   Sparkles,
   ChevronRight,
-  ChevronLeft,
   Zap,
   Target,
   Check,
@@ -36,6 +34,7 @@ import {
 } from "@/data/master-crop-data";
 import { toBn, fmtBdt } from "@/lib/bn";
 import { useUser } from "@/contexts/user-context";
+import { BackButton } from "@/components/krishi/back-button";
 
 export const Route = createFileRoute("/crop-planner")({
   component: CropPlannerPage,
@@ -62,11 +61,12 @@ type Unit = "শতক" | "বিঘা" | "একর";
 const UNIT_TO_SHOTOK: Record<Unit, number> = { শতক: 1, বিঘা: 33, একর: 100 };
 type Goal = "profit" | "safe" | "fast" | "food";
 
-const SOILS: { v: SoilType; label: string; icon: string; desc: string }[] = [
-  { v: "এঁটেল", label: "এঁটেল", icon: "🟤", desc: "ভারী, আঠালো" },
-  { v: "দোআঁশ", label: "দোআঁশ", icon: "🟡", desc: "সেরা, বেশিরভাগ" },
-  { v: "বালি", label: "বালি", icon: "⚪", desc: "হালকা, ঝরঝরে" },
-  { v: "পলি", label: "পলি", icon: "🔵", desc: "নদীর পাড়" },
+/** `swatch` is a rough colour of each soil, shown as a round chip. */
+const SOILS: { v: SoilType; label: string; swatch: string; desc: string }[] = [
+  { v: "এঁটেল", label: "এঁটেল", swatch: "#7B4A2E", desc: "ভারী, আঠালো" },
+  { v: "দোআঁশ", label: "দোআঁশ", swatch: "#A9784B", desc: "সেরা, বেশিরভাগ" },
+  { v: "বালি", label: "বালি", swatch: "#E3CC9A", desc: "হালকা, ঝরঝরে" },
+  { v: "পলি", label: "পলি", swatch: "#8C8577", desc: "নদীর পাড়" },
 ];
 
 const WATERS: { v: WaterNeed; icon: typeof Droplets; title: string; sub: string }[] = [
@@ -76,7 +76,7 @@ const WATERS: { v: WaterNeed; icon: typeof Droplets; title: string; sub: string 
 ];
 
 const GOALS: { v: Goal; label: string; sub: string; icon: typeof TrendingUp }[] = [
-  { v: "profit", label: "বেশি লাভ", sub: "ROI সর্বোচ্চ", icon: TrendingUp },
+  { v: "profit", label: "বেশি লাভ", sub: "সবচেয়ে বেশি লাভের হার", icon: TrendingUp },
   { v: "safe", label: "কম ঝুঁকি", sub: "নিরাপদ ফসল", icon: Shield },
   { v: "fast", label: "দ্রুত ফসল", sub: "৬০-৯০ দিনে", icon: Zap },
   { v: "food", label: "পরিবারের খাবার", sub: "নিজের ঘরের", icon: Home },
@@ -156,74 +156,78 @@ function CropPlannerPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#F0FFF4] md:max-w-[560px] md:mx-auto pb-28">
+    <main className="min-h-screen bg-background pb-28">
       {/* ===== SCREEN 1: ENTRY ===== */}
       {screen === "entry" && (
         <>
           <header
-            className="px-5 pt-8 pb-8 rounded-b-3xl text-white"
+            className="rounded-b-3xl px-4 pb-6 pt-6 text-white sm:px-6"
             style={{ background: "var(--gradient-brand)" }}
           >
-            <button
-              onClick={() => navigate({ to: "/dashboard" })}
-              aria-label="ফিরে যান"
-              className="h-11 w-11 rounded-full bg-white/15 flex items-center justify-center"
-            >
-              <ArrowLeft className="h-5 w-5" />
-            </button>
-            <h1 className="mt-5 text-3xl font-bold flex items-center gap-2">
-              <Sparkles className="h-7 w-7" /> ফসল পরিকল্পনা
-            </h1>
-            <p className="text-sm text-white/85 mt-2">আপনার জমির জন্য সেরা ফসল খুঁজুন</p>
+            <div className="mx-auto flex max-w-3xl items-center gap-3">
+              <BackButton to="/dashboard" />
+              <div className="min-w-0 flex-1">
+                <h1 className="text-xl font-bold leading-tight">ফসল পরিকল্পনা</h1>
+                <p className="text-xs text-white/80">আপনার জমির জন্য সেরা ফসল খুঁজুন</p>
+              </div>
+            </div>
           </header>
 
-          <section className="px-5 mt-6 space-y-4">
-            {/* Option A — Quick */}
-            <button
-              onClick={startQuick}
-              className="w-full text-left rounded-2xl p-5 text-white shadow-lg active:scale-[0.99] transition"
-              style={{ background: "linear-gradient(135deg,#2D6A4F 0%,#40916C 100%)" }}
-            >
-              <div className="flex items-center gap-2 text-sm font-semibold opacity-90">
-                <Zap className="h-5 w-5" /> এখনই সুপারিশ দেখুন
-              </div>
-              <h2 className="text-lg font-bold mt-2">তাৎক্ষণিক ফলাফল</h2>
-              <p className="text-sm text-white/85 mt-1">
-                {user?.district ? `${user.district} জেলার জন্য ` : "প্রোফাইল থেকে তথ্য নিয়ে "}
-                সাধারণ সুপারিশ
-              </p>
-              <span className="mt-3 inline-flex items-center gap-1 bg-white/20 px-3 py-1.5 rounded-full text-sm font-semibold">
-                দেখুন <ChevronRight className="h-4 w-4" />
-              </span>
-            </button>
-
-            {/* Option B — Custom */}
+          <section className="mx-auto mt-6 max-w-3xl space-y-3 px-4 sm:px-6">
             <button
               onClick={() => {
                 setScreen("step");
                 setStep(1);
               }}
-              className="w-full text-left rounded-2xl p-5 border-2 border-emerald-300 bg-white active:scale-[0.99] transition"
+              className="w-full rounded-2xl bg-card p-5 text-left shadow-[var(--shadow-card)] ring-2 ring-primary/30 transition active:scale-[0.99]"
             >
-              <div className="flex items-center gap-2 text-sm font-semibold text-emerald-700">
-                <Target className="h-5 w-5" /> বিস্তারিত পরিকল্পনা
-              </div>
-              <h2 className="text-lg font-bold text-gray-900 mt-2">আরো সঠিক পরামর্শ</h2>
-              <p className="text-sm text-gray-600 mt-1">
-                জমি, মাটি, পানি — সব দিয়ে নিখুঁত সুপারিশ
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                <Target className="h-6 w-6" />
+              </span>
+              <h2 className="mt-3 text-lg font-bold text-gray-900">৪টা প্রশ্নের উত্তর দিন</h2>
+              <p className="mt-1 text-sm text-gray-600">
+                জমি, মাটি, সেচ আর আপনার লক্ষ্য জেনে সঠিক ফসল সুপারিশ করব
               </p>
-              <span className="mt-3 inline-flex items-center gap-1 bg-emerald-50 text-emerald-700 px-3 py-1.5 rounded-full text-sm font-semibold">
-                শুরু করি <ChevronRight className="h-4 w-4" />
+              <ol className="mt-3 grid grid-cols-2 gap-x-3 gap-y-1 text-xs text-gray-600 sm:grid-cols-4">
+                {["জমির মাপ", "মাটির ধরন", "সেচের সুবিধা", "লক্ষ্য"].map((t, i) => (
+                  <li key={t} className="flex items-center gap-1.5">
+                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">
+                      {toBn(i + 1)}
+                    </span>
+                    {t}
+                  </li>
+                ))}
+              </ol>
+              <span className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-3 font-bold text-primary-foreground">
+                শুরু করুন <ChevronRight className="h-5 w-5" />
               </span>
             </button>
 
-            <Link
-              to="/crop-guide"
-              className="flex items-center justify-center gap-1.5 text-sm text-emerald-700 font-semibold py-3"
-            >
-              <ClipboardList className="h-4 w-4" /> আমার সংরক্ষিত পরিকল্পনা দেখুন
-              <ChevronRight className="h-4 w-4" />
-            </Link>
+            <div className="divide-y divide-border/70 overflow-hidden rounded-2xl border border-border/70 bg-card">
+              <button
+                onClick={startQuick}
+                className="flex w-full items-center gap-3 px-4 py-3 text-left transition hover:bg-muted/50"
+              >
+                <Zap className="h-5 w-5 shrink-0 text-primary" />
+                <span className="min-w-0 flex-1">
+                  <span className="block text-sm font-semibold text-gray-900">এখনই সুপারিশ দেখুন</span>
+                  <span className="block text-xs text-gray-600">
+                    {user?.district ? `${user.district} জেলার জন্য ` : ""}সাধারণ হিসাবে (৫০ শতক, দোআঁশ মাটি)
+                  </span>
+                </span>
+                <ChevronRight className="h-4 w-4 shrink-0 text-gray-400" />
+              </button>
+              <Link
+                to="/crop-guide"
+                className="flex items-center gap-3 px-4 py-3 transition hover:bg-muted/50"
+              >
+                <ClipboardList className="h-5 w-5 shrink-0 text-primary" />
+                <span className="min-w-0 flex-1 text-sm font-semibold text-gray-900">
+                  আমার সংরক্ষিত পরিকল্পনা
+                </span>
+                <ChevronRight className="h-4 w-4 shrink-0 text-gray-400" />
+              </Link>
+            </div>
           </section>
         </>
       )}
@@ -232,16 +236,14 @@ function CropPlannerPage() {
       {screen === "step" && (
         <>
           <header
-            className="px-5 pt-8 pb-5 rounded-b-3xl text-white"
+            className="rounded-b-3xl px-4 pb-5 pt-6 text-white sm:px-6"
             style={{ background: "var(--gradient-brand)" }}
           >
-            <button
-              onClick={prev}
-              aria-label="পিছনে"
-              className="h-11 w-11 rounded-full bg-white/15 flex items-center justify-center"
-            >
-              <ChevronLeft className="h-5 w-5" />
-            </button>
+            <div className="mx-auto max-w-3xl">
+            <div className="flex items-center gap-3">
+              <BackButton onClick={prev} label="পিছনে" />
+              <p className="text-sm font-semibold">ধাপ {toBn(step)}/৪</p>
+            </div>
             <div className="mt-4 flex items-center gap-2">
               {[1, 2, 3, 4].map((n) => (
                 <div
@@ -250,10 +252,10 @@ function CropPlannerPage() {
                 />
               ))}
             </div>
-            <p className="text-xs text-white/80 mt-2">ধাপ {toBn(step)}/৪</p>
+            </div>
           </header>
 
-          <section className="px-5 mt-6">
+          <section className="mx-auto mt-6 max-w-3xl px-4 sm:px-6">
             {/* Step 1: Area */}
             {step === 1 && (
               <div className="space-y-4">
@@ -298,7 +300,11 @@ function CropPlannerPage() {
                         onClick={() => setSoil(s.v)}
                         className={`p-4 rounded-2xl border-2 text-left transition ${active ? "border-emerald-500 bg-emerald-50" : "border-gray-200 bg-white"}`}
                       >
-                        <div className="text-3xl">{s.icon}</div>
+                        <span
+                          aria-hidden
+                          className="block h-8 w-8 rounded-full ring-2 ring-white shadow"
+                          style={{ background: s.swatch }}
+                        />
                         <div className="font-bold text-gray-900 mt-1">{s.label}</div>
                         <div className="text-xs text-gray-500">{s.desc}</div>
                         {active && <Check className="h-4 w-4 text-emerald-600 mt-1" />}
@@ -399,7 +405,7 @@ function CropPlannerPage() {
             )}
           </section>
 
-          <div className="fixed bottom-[calc(4rem+env(safe-area-inset-bottom))] left-0 right-0 z-30 border-t border-gray-100 bg-white/95 p-3 shadow-[0_-4px_14px_rgba(0,0,0,0.08)] backdrop-blur md:bottom-0 md:mx-auto md:max-w-[560px] md:p-4">
+          <div className="fixed bottom-[calc(4rem+env(safe-area-inset-bottom))] left-0 right-0 z-30 border-t border-gray-100 bg-white/95 p-3 shadow-[0_-4px_14px_rgba(0,0,0,0.08)] backdrop-blur md:bottom-0 md:mx-auto md:max-w-3xl md:p-4">
             <button
               onClick={next}
               disabled={(step === 1 && areaShotok <= 0) || (step === 4 && goals.length === 0)}
@@ -426,24 +432,22 @@ function CropPlannerPage() {
       {screen === "results" && (
         <>
           <header
-            className="px-5 pt-8 pb-6 rounded-b-3xl text-white"
+            className="rounded-b-3xl px-4 pb-5 pt-6 text-white sm:px-6"
             style={{ background: "var(--gradient-brand)" }}
           >
-            <button
-              onClick={() => setScreen("entry")}
-              aria-label="পুনরায়"
-              className="h-11 w-11 rounded-full bg-white/15 flex items-center justify-center"
-            >
-              <ArrowLeft className="h-5 w-5" />
-            </button>
-            <h1 className="mt-4 text-2xl font-bold">আপনার সুপারিশ</h1>
-            <p className="text-sm text-white/85 mt-1">
-              {toBn(areaShotok)} শতক • {soil} মাটি • সেচ: {water}
-            </p>
+            <div className="mx-auto flex max-w-3xl items-center gap-3">
+              <BackButton onClick={() => setScreen("entry")} label="আবার শুরু করুন" />
+              <div className="min-w-0 flex-1">
+                <h1 className="text-xl font-bold leading-tight">আপনার সুপারিশ</h1>
+                <p className="text-xs text-white/80">
+                  {toBn(areaShotok)} শতক • {soil} মাটি • সেচ: {water}
+                </p>
+              </div>
+            </div>
           </header>
 
           {recs.length === 0 && (
-            <div className="px-5 mt-6">
+            <div className="mx-auto mt-6 max-w-3xl px-4 sm:px-6">
               <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 text-sm text-gray-700">
                 আপনার শর্তে এই মাসে রোপণযোগ্য ফসল পাওয়া যায়নি। মাটি বা সেচের ব্যবস্থা পরিবর্তন করে
                 আবার চেষ্টা করুন।
@@ -458,7 +462,7 @@ function CropPlannerPage() {
           )}
 
           {top && (
-            <section className="px-5 mt-6">
+            <section className="mx-auto mt-6 max-w-3xl px-4 sm:px-6">
               <HeroCropCard
                 crop={top}
                 soil={soil}
@@ -472,9 +476,14 @@ function CropPlannerPage() {
           )}
 
           {others.length > 0 && (
-            <section className="mt-6">
-              <h3 className="px-5 font-bold text-gray-900 mb-3">আরো বিকল্প</h3>
-              <div className="flex gap-3 overflow-x-auto px-5 pb-2 snap-x snap-mandatory scrollbar-hide">
+            <section className="mx-auto mt-6 max-w-3xl">
+              <div className="mb-3 flex items-center justify-between px-4 sm:px-6">
+                <h3 className="font-bold text-gray-900">আরো বিকল্প</h3>
+                <span className="flex items-center text-xs text-gray-500 md:hidden">
+                  পাশে সরিয়ে দেখুন <ChevronRight className="h-3.5 w-3.5" />
+                </span>
+              </div>
+              <div className="flex gap-3 overflow-x-auto px-4 pb-2 snap-x snap-mandatory scrollbar-hide sm:px-6 md:grid md:grid-cols-3 md:overflow-visible">
                 {others.map((c) => (
                   <AltCropCard
                     key={c.id}
@@ -505,7 +514,7 @@ function CropPlannerPage() {
           {compareIds.length >= 2 && (
             <button
               onClick={() => setCompareOpen(true)}
-              className="fixed bottom-6 left-1/2 -translate-x-1/2 z-30 bg-emerald-600 text-white px-5 py-3 rounded-full shadow-lg font-bold inline-flex items-center gap-2"
+              className="fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-30 md:bottom-6 bg-emerald-600 text-white px-5 py-3 rounded-full shadow-lg font-bold inline-flex items-center gap-2"
             >
               <Scale className="h-5 w-5" /> তুলনা করুন ({toBn(compareIds.length)})
             </button>
@@ -601,7 +610,7 @@ function HeroCropCard({
     crop.soilTypes.includes(soil) && `${soil} মাটিতে আদর্শ`,
     inSeason && `এখন ${crop.seasons[0]} মৌসুম — সঠিক সময়`,
     crop.demandLevel === "বেশি" && (district ? `${district} জেলায় ভালো দাম` : "ভালো বাজার চাহিদা"),
-    `ROI ${toBn(crop.roi)}% — ${goalLabel}`,
+    `লাভের হার ${toBn(crop.roi)}% — ${goalLabel}`,
   ].filter(Boolean) as string[];
 
   return (
@@ -633,7 +642,7 @@ function HeroCropCard({
           </ul>
         </div>
 
-        <div className="mt-4 grid grid-cols-3 gap-2">
+        <div className="mt-4 divide-y divide-gray-100 rounded-xl bg-gray-50 px-3">
           <Stat label="খরচ" value={fmtBdt(cost)} tone="gray" />
           <Stat
             label="আয়"
@@ -730,14 +739,14 @@ function Stat({
   tone: "gray" | "blue" | "emerald";
 }) {
   const cls = {
-    gray: "bg-gray-50 text-gray-900",
-    blue: "bg-blue-50 text-blue-900",
-    emerald: "bg-emerald-50 text-emerald-800",
+    gray: "text-gray-900",
+    blue: "text-blue-800",
+    emerald: "text-emerald-700",
   }[tone];
   return (
-    <div className={`rounded-lg p-2 ${cls}`}>
-      <div className="text-[10px] opacity-70">{label}</div>
-      <div className="text-xs font-bold leading-tight">{value}</div>
+    <div className="flex items-center justify-between gap-3 py-2">
+      <span className="text-sm text-gray-600">{label}</span>
+      <span className={`whitespace-nowrap text-sm font-bold ${cls}`}>{value}</span>
     </div>
   );
 }
@@ -776,14 +785,14 @@ function AltCropCard({
   onCompare: () => void;
 }) {
   return (
-    <div className="snap-start shrink-0 w-[180px] bg-white rounded-2xl shadow-sm ring-1 ring-gray-100 p-3">
+    <div className="snap-start shrink-0 w-[190px] md:w-auto bg-white rounded-2xl shadow-sm ring-1 ring-gray-100 p-3">
       <div className="text-3xl">
         <CropIcon crop={crop.id} />
       </div>
       <h4 className="font-bold text-gray-900 mt-1">{crop.name}</h4>
-      <div className="mt-2 space-y-0.5 text-[11px] text-gray-600">
+      <div className="mt-2 space-y-0.5 text-xs text-gray-600">
         <div>
-          ROI: <b className="text-emerald-700">{toBn(crop.roi)}%</b>
+          লাভের হার: <b className="text-emerald-700">{toBn(crop.roi)}%</b>
         </div>
         <div>
           ঝুঁকি:{" "}
@@ -812,11 +821,11 @@ function AltCropCard({
         params={{ crop: crop.name }}
         className="mt-2 block text-center py-1.5 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold"
       >
-        দেখুন →
+        বিস্তারিত দেখুন
       </Link>
       <button
         onClick={onCompare}
-        className={`mt-1 w-full text-[11px] font-semibold py-1 rounded-lg ${inCompare ? "bg-emerald-600 text-white" : "text-gray-500 hover:bg-gray-50"}`}
+        className={`mt-1 w-full text-xs font-semibold py-1.5 rounded-lg ${inCompare ? "bg-emerald-600 text-white" : "text-gray-500 hover:bg-gray-50"}`}
       >
         {inCompare ? "✓ তুলনায়" : "+ তুলনা"}
       </button>
@@ -851,7 +860,7 @@ function UnsuitableSection({
   }
   if (bad.length === 0) return null;
   return (
-    <section className="px-5 mt-6">
+    <section className="mx-auto mt-6 max-w-3xl px-4 sm:px-6">
       <h3 className="font-bold text-gray-900 mb-3 flex items-center gap-1.5">
         <AlertTriangle className="h-5 w-5 text-amber-600" /> এড়িয়ে চলুন
       </h3>
@@ -883,6 +892,8 @@ type LakhpotiPlanRow = {
   saplings: number;
   productivePlants: number;
   yieldPerPlant: number;
+  /** Total harvest as shown to the farmer, in the unit the revenue was computed from. */
+  yieldText: string;
   cost: number;
   revenue: number;
   profit: number;
@@ -1035,6 +1046,7 @@ function LakhpotiPlanSection({
             saplings,
             productivePlants,
             yieldPerPlant: pc.yieldPerPlant,
+            yieldText: `${toBn(Math.round(totalYield))} কেজি`,
             cost,
             revenue,
             profit: revenue - cost,
@@ -1062,6 +1074,8 @@ function LakhpotiPlanSection({
         saplings,
         productivePlants,
         yieldPerPlant: Math.round(yieldPerPlant * 10) / 10,
+        // Master data yields are মণ per বিঘা and prices are per মণ, so show the same মণ total.
+        yieldText: `${toBn(Math.round(crop.yieldMax * areaBigha))} মণ`,
         cost,
         revenue,
         profit: revenue - cost,
@@ -1080,7 +1094,7 @@ function LakhpotiPlanSection({
   const targetReached = expectedProfit >= 100000;
 
   return (
-    <section className="px-5 mt-7">
+    <section className="mx-auto mt-7 max-w-3xl px-4 sm:px-6">
       <div className="overflow-hidden rounded-3xl bg-gradient-to-br from-[#075E3D] via-[#0B7A4D] to-[#159A61] text-white shadow-lg">
         <div className="px-5 pt-5 pb-4">
           <div className="flex items-start justify-between gap-3">
@@ -1096,7 +1110,7 @@ function LakhpotiPlanSection({
               </p>
             </div>
             <div className="rounded-2xl bg-white/15 px-3 py-2 text-right backdrop-blur">
-              <div className="text-[10px] text-emerald-50/80">লাভের লক্ষ্য</div>
+              <div className="text-xs text-emerald-50/80">লাভের লক্ষ্য</div>
               <div className="text-lg font-extrabold">৳১,০০,০০০</div>
             </div>
           </div>
@@ -1104,7 +1118,7 @@ function LakhpotiPlanSection({
           <div className="mt-5 flex gap-2 overflow-x-auto no-scrollbar pb-1">
             <button
               onClick={() => setSelectedPreset(null)}
-              className={`shrink-0 rounded-xl px-3 py-2 text-[10px] font-bold transition ${selectedPreset === null ? "bg-white text-emerald-800 shadow-sm" : "bg-white/15 text-white ring-1 ring-white/25"}`}
+              className={`shrink-0 rounded-xl px-3 py-2 text-xs font-bold transition ${selectedPreset === null ? "bg-white text-emerald-800 shadow-sm" : "bg-white/15 text-white ring-1 ring-white/25"}`}
             >
               স্বয়ংক্রিয় প্ল্যান
             </button>
@@ -1112,24 +1126,24 @@ function LakhpotiPlanSection({
               <button
                 key={p.id}
                 onClick={() => setSelectedPreset(p.id)}
-                className={`shrink-0 rounded-xl px-3 py-2 text-[10px] font-bold transition ${selectedPreset === p.id ? "bg-white text-emerald-800 shadow-sm" : "bg-white/15 text-white ring-1 ring-white/25"}`}
+                className={`shrink-0 rounded-xl px-3 py-2 text-xs font-bold transition ${selectedPreset === p.id ? "bg-white text-emerald-800 shadow-sm" : "bg-white/15 text-white ring-1 ring-white/25"}`}
               >
-                প্রজেক্ট প্ল্যান-{p.id}
+                প্রজেক্ট প্ল্যান-{toBn(p.id)}
               </button>
             ))}
           </div>
 
           <div className="mt-4 grid grid-cols-3 gap-2">
             <div className="rounded-2xl bg-white/12 p-3">
-              <div className="text-[10px] text-emerald-50/75">মোট জমি</div>
+              <div className="text-xs text-emerald-50/75">মোট জমি</div>
               <div className="mt-1 text-sm font-bold">{toBn(areaShotok)} শতক</div>
             </div>
             <div className="rounded-2xl bg-white/12 p-3">
-              <div className="text-[10px] text-emerald-50/75">সম্ভাব্য লাভ</div>
+              <div className="text-xs text-emerald-50/75">সম্ভাব্য লাভ</div>
               <div className="mt-1 text-sm font-bold">{fmtBdt(expectedProfit)}</div>
             </div>
             <div className="rounded-2xl bg-white/12 p-3">
-              <div className="text-[10px] text-emerald-50/75">মাসিক গড়</div>
+              <div className="text-xs text-emerald-50/75">মাসিক গড়</div>
               <div className="mt-1 text-sm font-bold">{fmtBdt(monthlyProfit)}</div>
             </div>
           </div>
@@ -1145,7 +1159,7 @@ function LakhpotiPlanSection({
                 style={{ width: `${targetProgress}%` }}
               />
             </div>
-            <p className="mt-2 text-[11px] text-emerald-50/80">
+            <p className="mt-2 text-xs text-emerald-50/80">
               {targetReached
                 ? "লক্ষ্য অতিক্রমের সম্ভাবনা আছে—বাজারদর ও খরচ নিয়মিত যাচাই করুন।"
                 : `লক্ষ্য পূরণে আনুমানিক আরও ${fmtBdt(targetGap)} লাভ দরকার।`}
@@ -1170,15 +1184,62 @@ function LakhpotiPlanSection({
             </div>
           </div>
 
-          <div className="mt-4 overflow-x-auto rounded-2xl border border-emerald-100 bg-white shadow-sm">
-            <table className="min-w-[1000px] w-full text-[11px]">
+          <div className="mt-4 space-y-3 md:hidden">
+            {rows.map((row) => (
+              <div
+                key={row.crop.id}
+                className="rounded-2xl border border-emerald-100 bg-white p-4 shadow-sm"
+              >
+                <div className="flex items-center gap-2">
+                  <span className="text-2xl">
+                    <CropIcon crop={row.crop.id} />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <div className="font-bold text-gray-900">{row.crop.name}</div>
+                    <div className="text-xs text-emerald-700">
+                      {toBn(Math.round(row.share * 100))}% জমি •{" "}
+                      {toBn(Math.round(row.areaBigha * 100) / 100)} বিঘা
+                    </div>
+                  </div>
+                  <div className="text-right">
+                    <div className="text-xs text-gray-500">মুনাফা</div>
+                    <div className="font-bold text-emerald-700">{fmtBdt(row.profit)}</div>
+                  </div>
+                </div>
+                <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1.5 text-sm">
+                  <dt className="text-gray-500">চারা</dt>
+                  <dd className="text-right text-gray-800">{toBn(row.saplings)}</dd>
+                  <dt className="text-gray-500">ফলন গাছ</dt>
+                  <dd className="text-right text-gray-800">{toBn(row.productivePlants)}</dd>
+                  <dt className="text-gray-500">ফলন</dt>
+                  <dd className="text-right text-gray-800">{row.yieldText}</dd>
+                  <dt className="text-gray-500">ব্যয়</dt>
+                  <dd className="text-right text-gray-800">{fmtBdt(row.cost)}</dd>
+                  <dt className="text-gray-500">বিক্রয়</dt>
+                  <dd className="text-right font-semibold text-blue-700">{fmtBdt(row.revenue)}</dd>
+                </dl>
+              </div>
+            ))}
+            <div className="flex items-center justify-between rounded-2xl bg-emerald-50 px-4 py-3 text-sm font-bold">
+              <span>মোট</span>
+              <span className="text-right">
+                <span className="block text-xs font-semibold text-gray-600">
+                  ব্যয় {fmtBdt(totalCost)} • বিক্রয় {fmtBdt(totalRevenue)}
+                </span>
+                <span className="text-emerald-700">মুনাফা {fmtBdt(totalProfit)}</span>
+              </span>
+            </div>
+          </div>
+
+          <div className="mt-4 hidden overflow-x-auto rounded-2xl border border-emerald-100 bg-white shadow-sm md:block">
+            <table className="w-full text-sm">
               <thead className="bg-emerald-50 text-emerald-900">
                 <tr>
                   <th className="px-3 py-3 text-left font-bold">ফসল ও জমির ভাগ</th>
                   <th className="px-3 py-3 text-right font-bold">চারা</th>
                   <th className="px-3 py-3 text-right font-bold">ফলন গাছ</th>
                   <th className="px-3 py-3 text-right font-bold">ব্যয় (৳)</th>
-                  <th className="px-3 py-3 text-right font-bold">ফলন (কেজি)</th>
+                  <th className="px-3 py-3 text-right font-bold">ফলন</th>
                   <th className="px-3 py-3 text-right font-bold">বিক্রয় (৳)</th>
                   <th className="px-3 py-3 text-right font-bold">মুনাফা (৳)</th>
                 </tr>
@@ -1190,7 +1251,7 @@ function LakhpotiPlanSection({
                       <div className="font-bold text-gray-900">
                         <CropIcon crop={row.crop.id} /> {row.crop.name}
                       </div>
-                      <div className="mt-1 text-[9px] text-emerald-700">
+                      <div className="mt-1 text-xs text-emerald-700">
                         {toBn(Math.round(row.share * 100))}% জমি •{" "}
                         {toBn(Math.round(row.areaBigha * 100) / 100)} বিঘা
                       </div>
@@ -1202,9 +1263,7 @@ function LakhpotiPlanSection({
                     <td className="px-3 py-3 text-right text-gray-700">
                       {fmtBdt(row.cost).replace("৳", "")}
                     </td>
-                    <td className="px-3 py-3 text-right text-gray-700">
-                      {toBn(Math.round(row.productivePlants * row.yieldPerPlant))}
-                    </td>
+                    <td className="px-3 py-3 text-right text-gray-700">{row.yieldText}</td>
                     <td className="px-3 py-3 text-right font-semibold text-blue-700">
                       {fmtBdt(row.revenue).replace("৳", "")}
                     </td>
@@ -1212,7 +1271,7 @@ function LakhpotiPlanSection({
                       <div className="font-bold text-emerald-700">
                         {fmtBdt(row.profit).replace("৳", "")}
                       </div>
-                      <div className="text-[8px] text-gray-400">
+                      <div className="text-xs text-gray-400">
                         বিঘায়: {fmtBdt(Math.round(row.profit / row.areaBigha)).replace("৳", "")}
                       </div>
                     </td>
@@ -1222,10 +1281,10 @@ function LakhpotiPlanSection({
                   <td className="px-3 py-3">মোট পরিকল্পনা</td>
                   <td className="px-3 py-3 text-right">—</td>
                   <td className="px-3 py-3 text-right">—</td>
-                  <td className="px-3 py-3 text-right">{toBn(totalCost)}</td>
+                  <td className="px-3 py-3 text-right">{fmtBdt(totalCost).replace("৳", "")}</td>
                   <td className="px-3 py-3 text-right">—</td>
-                  <td className="px-3 py-3 text-right text-blue-700">{toBn(totalRevenue)}</td>
-                  <td className="px-3 py-3 text-right text-emerald-700">{toBn(totalProfit)}</td>
+                  <td className="px-3 py-3 text-right text-blue-700">{fmtBdt(totalRevenue).replace("৳", "")}</td>
+                  <td className="px-3 py-3 text-right text-emerald-700">{fmtBdt(totalProfit).replace("৳", "")}</td>
                 </tr>
               </tbody>
             </table>
@@ -1246,7 +1305,7 @@ function LakhpotiPlanSection({
                 পুরো জমিতে এক ফসল না করে ভাগ করে চাষ করুন।
               </li>
             </ol>
-            <p className="mt-3 text-[11px] text-amber-800">
+            <p className="mt-3 text-xs text-amber-800">
               এটি পরিকল্পনা তৈরির আনুমানিক হিসাব—আবহাওয়া, রোগ-পোকা, ফলন, বাজারদর ও বাস্তব খরচের
               কারণে ফলাফল কম-বেশি হতে পারে।
             </p>
@@ -1299,7 +1358,7 @@ function CompareModal({
       val: (c) =>
         `${toBn(Math.round(c.profitMin / 1000))}-${toBn(Math.round(c.profitMax / 1000))}হাজার`,
     },
-    { label: "ROI", key: "roi", val: (c) => `${toBn(c.roi)}%` },
+    { label: "লাভের হার", key: "roi", val: (c) => `${toBn(c.roi)}%` },
     { label: "সময়", key: "days", val: (c) => `${toBn(c.totalDays)} দিন` },
     { label: "ঝুঁকি", key: "risk", val: (c) => c.riskLevel },
   ];
@@ -1360,7 +1419,7 @@ function CompareModal({
               </tr>
             </tbody>
           </table>
-          <p className="text-[10px] text-gray-500 mt-2">
+          <p className="text-xs text-gray-500 mt-2">
             <span className="mr-1 inline-block h-2 w-2 rounded-full bg-emerald-500 align-middle" />
             সবুজ = সেই বিভাগে সেরা
           </p>
