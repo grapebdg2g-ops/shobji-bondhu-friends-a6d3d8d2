@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import {
   ArrowLeft,
   SlidersHorizontal,
-  Plus,
+  RotateCw,
   HelpCircle,
   Star,
   CloudRain,
@@ -55,9 +55,9 @@ export const Route = createFileRoute("/feed")({
   component: FeedPage,
   head: () => ({
     meta: [
-      { title: "সংবাদ ফিড — কৃষক বন্ধু" },
+      { title: "কমিউনিটি — কৃষক বন্ধু" },
       { name: "description", content: "কৃষকদের সাম্প্রতিক পোস্ট, সাহায্য ও সাফল্যের গল্প।" },
-      { property: "og:title", content: "সংবাদ ফিড — কৃষক বন্ধু" },
+      { property: "og:title", content: "কমিউনিটি — কৃষক বন্ধু" },
       { property: "og:description", content: "কৃষকদের সাম্প্রতিক পোস্ট, সাহায্য ও সাফল্যের গল্প।" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -110,7 +110,7 @@ const FILTER_HEADER: Record<
   "all" | "help" | "success",
   { title: string; subtitle: string | null }
 > = {
-  all: { title: "সংবাদ ফিড", subtitle: null },
+  all: { title: "কমিউনিটি", subtitle: "কৃষকদের পোস্ট, প্রশ্ন ও অভিজ্ঞতা" },
   help: { title: "কৃষকদের প্রশ্নোত্তর", subtitle: "প্রশ্ন করুন, উত্তর পান" },
   success: { title: "সফল কৃষকের গল্প", subtitle: "অনুপ্রেরণার উৎস" },
 };
@@ -138,6 +138,8 @@ function FeedPage() {
     types: filter === "help" ? ["help"] : filter === "success" ? ["success"] : [],
   });
   const [filterOpen, setFilterOpen] = useState(false);
+  const activeFilterCount =
+    (filters.crop ? 1 : 0) + (filters.districtMode === "specific" ? 1 : 0);
   const [createOpen, setCreateOpen] = useState(false);
   const [savedIds, setSavedIds] = useState<string[]>([]);
 
@@ -169,6 +171,15 @@ function FeedPage() {
     updateById,
     refresh,
   } = useFeed(filters, user?.district ?? null, user?.upazila ?? null, mutedIds);
+  const [slow, setSlow] = useState(false);
+  useEffect(() => {
+    if (!loading) {
+      setSlow(false);
+      return;
+    }
+    const t = setTimeout(() => setSlow(true), 15000);
+    return () => clearTimeout(t);
+  }, [loading]);
 
   // Sort posts based on active filter mode
   const displayPosts = useMemo(() => {
@@ -332,7 +343,7 @@ function FeedPage() {
     <main className="min-h-screen min-w-0 max-w-full overflow-x-hidden bg-background pb-20">
       {/* Header */}
       <header
-        className="relative overflow-hidden rounded-b-[28px] px-4 pb-6 pt-8 sm:px-6"
+        className="relative overflow-hidden rounded-b-[28px] px-4 pb-10 pt-6 sm:px-6"
         style={{ background: "var(--gradient-brand)" }}
       >
         <div className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-[#74C69D]/20 blur-3xl" />
@@ -348,34 +359,39 @@ function FeedPage() {
             <div>
               <h1 className="text-xl font-bold text-white leading-tight">{headerMeta.title}</h1>
               {headerMeta.subtitle && (
-                <p className="text-[11px] text-white/80 mt-0.5">{headerMeta.subtitle}</p>
+                <p className="mt-0.5 text-xs text-white/80">{headerMeta.subtitle}</p>
               )}
             </div>
           </div>
           <button
             onClick={() => setFilterOpen(true)}
-            aria-label="ফিল্টার"
-            className="home-pressable flex h-11 w-11 items-center justify-center rounded-full bg-white/15 ring-2 ring-white/20"
+            className="home-pressable relative flex h-10 shrink-0 items-center gap-1.5 rounded-full bg-white/15 px-3 text-sm font-semibold text-white ring-1 ring-white/25 transition hover:bg-white/25"
           >
-            <SlidersHorizontal className="h-5 w-5 text-white" />
+            <SlidersHorizontal className="h-4 w-4" />
+            ফিল্টার
+            {activeFilterCount > 0 && (
+              <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-white px-1 text-xs font-bold text-primary">
+                {activeFilterCount}
+              </span>
+            )}
           </button>
         </div>
       </header>
 
-      <nav className="relative z-10 mx-auto -mt-4 max-w-3xl px-4" aria-label="ফিডের ধরন">
+      <nav className="relative z-10 mx-auto -mt-6 max-w-3xl px-4" aria-label="ফিডের ধরন">
         <div className="grid grid-cols-3 gap-1 rounded-2xl border border-border bg-card p-1 shadow-[var(--shadow-card)]">
           {(
             [
-              { value: "all", label: "সবার পোস্ট", icon: Users },
-              { value: "help", label: "প্রশ্নোত্তর", icon: HelpCircle },
-              { value: "success", label: "সাফল্যের গল্প", icon: Star },
+              { value: "all", label: "সব", icon: Users },
+              { value: "help", label: "প্রশ্ন", icon: HelpCircle },
+              { value: "success", label: "সাফল্য", icon: Star },
             ] as const
           ).map((tab) => (
             <button
               key={tab.value}
               type="button"
               onClick={() => navigate({ to: "/feed", search: { filter: tab.value } })}
-              className={`home-pressable flex min-h-11 items-center justify-center gap-1 rounded-xl px-1 text-xs font-bold transition ${filter === tab.value ? "bg-primary text-primary-foreground shadow-sm" : "text-muted-foreground hover:bg-muted"}`}
+              className={`home-pressable flex min-h-11 items-center justify-center gap-1.5 rounded-xl px-1 text-sm font-semibold transition ${filter === tab.value ? "bg-primary text-primary-foreground shadow-sm" : "text-muted-foreground hover:bg-muted"}`}
             >
               <tab.icon className="h-4 w-4 shrink-0" />
               {tab.label}
@@ -385,7 +401,7 @@ function FeedPage() {
       </nav>
 
       <section className="mx-auto mt-3 max-w-3xl px-4">
-        <div className="rounded-2xl border border-border bg-card p-3 shadow-sm">
+        <div className="rounded-2xl border border-border bg-card p-3 shadow-[var(--shadow-card)]">
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/15 font-bold text-primary">
               {user?.name?.charAt(0) || "ক"}
@@ -402,9 +418,9 @@ function FeedPage() {
             <button
               type="button"
               onClick={() => setCreateOpen(true)}
-              className="home-pressable flex min-h-10 items-center justify-center gap-1.5 rounded-lg text-xs font-semibold text-muted-foreground hover:bg-muted"
+              className="home-pressable flex min-h-10 items-center justify-center gap-1.5 rounded-lg text-sm font-semibold text-gray-700 hover:bg-muted"
             >
-              <ImagePlus className="h-4 w-4 text-emerald-600" /> ছবি
+              <ImagePlus className="h-4 w-4 text-primary" /> ছবি
             </button>
             <button
               type="button"
@@ -412,9 +428,9 @@ function FeedPage() {
                 setCreateOpen(true);
                 toast.info("পোস্টের ধরনে ‘সাহায্য চাই’ বেছে নিন");
               }}
-              className="home-pressable flex min-h-10 items-center justify-center gap-1.5 rounded-lg text-xs font-semibold text-muted-foreground hover:bg-muted"
+              className="home-pressable flex min-h-10 items-center justify-center gap-1.5 rounded-lg text-sm font-semibold text-gray-700 hover:bg-muted"
             >
-              <HelpCircle className="h-4 w-4 text-amber-600" /> প্রশ্ন
+              <HelpCircle className="h-4 w-4 text-primary" /> প্রশ্ন
             </button>
             <button
               type="button"
@@ -422,59 +438,45 @@ function FeedPage() {
                 setCreateOpen(true);
                 toast.info("পোস্টের ধরনে ‘সাফল্য’ বেছে নিন");
               }}
-              className="home-pressable flex min-h-10 items-center justify-center gap-1.5 rounded-lg text-xs font-semibold text-muted-foreground hover:bg-muted"
+              className="home-pressable flex min-h-10 items-center justify-center gap-1.5 rounded-lg text-sm font-semibold text-gray-700 hover:bg-muted"
             >
-              <Sparkles className="h-4 w-4 text-sky-600" /> সাফল্য
+              <Sparkles className="h-4 w-4 text-primary" /> সাফল্য
             </button>
           </div>
         </div>
       </section>
 
-      {/* Stories row */}
-      <section className="mx-auto mt-4 mb-4 min-w-0 max-w-3xl px-4">
-        <div className="mb-2 flex items-center justify-between px-1">
-          <p className="text-xs font-extrabold tracking-tight text-foreground">এখন সক্রিয় কৃষক</p>
-          <span className="text-[10px] font-semibold text-muted-foreground">
-            আপনার এলাকার আপডেট
-          </span>
-        </div>
-        <div className="home-gradient-border min-w-0 max-w-full overflow-x-auto overscroll-x-contain rounded-2xl border border-border bg-card px-3 py-3 shadow-[var(--shadow-card)]">
-          <div className="flex items-start gap-3 w-max">
-            <button
-              onClick={() => setCreateOpen(true)}
-              className="flex flex-col items-center w-16 shrink-0"
-            >
-              <div className="h-14 w-14 rounded-full bg-primary text-primary-foreground flex items-center justify-center ring-2 ring-primary/30">
-                <Plus className="h-6 w-6" />
-              </div>
-              <span className="mt-1 text-[10px] font-semibold text-foreground text-center leading-tight">
-                পোস্ট করুন
-              </span>
-            </button>
-            {activeUsers.map((u) => (
-              <Link
-                key={u.id}
-                to="/u/$userId"
-                params={{ userId: u.id }}
-                className="home-pressable flex w-16 min-w-[4rem] shrink-0 flex-col items-center rounded-xl px-1 py-1"
-              >
-                <div className="relative h-14 w-14 rounded-full bg-gradient-to-br from-emerald-200 to-emerald-400 p-[2px]">
-                  <div className="h-full w-full rounded-full bg-card flex items-center justify-center text-base font-bold text-primary">
-                    {u.name.charAt(0)}
-                  </div>
-                  <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-card bg-emerald-500" />
-                </div>
-                <span
-                  className="mt-1 w-full truncate text-center text-[10px] text-muted-foreground"
-                  title={u.district ?? ""}
+      {/* Active farmers (hidden when nobody is active) */}
+      {activeUsers.length > 0 && (
+        <section className="mx-auto mt-4 min-w-0 max-w-3xl px-4">
+          <h2 className="mb-2 px-1 text-sm font-bold text-foreground">এখন সক্রিয় কৃষক</h2>
+          <div className="min-w-0 max-w-full overflow-x-auto overscroll-x-contain no-scrollbar rounded-2xl border border-border bg-card px-3 py-3 shadow-[var(--shadow-card)]">
+            <div className="flex w-max items-start gap-3">
+              {activeUsers.map((u) => (
+                <Link
+                  key={u.id}
+                  to="/u/$userId"
+                  params={{ userId: u.id }}
+                  className="home-pressable flex w-16 min-w-[4rem] shrink-0 flex-col items-center rounded-xl px-1 py-1"
                 >
-                  {u.name}
-                </span>
-              </Link>
-            ))}
+                  <div className="relative h-14 w-14 rounded-full bg-gradient-to-br from-emerald-200 to-emerald-400 p-[2px]">
+                    <div className="flex h-full w-full items-center justify-center rounded-full bg-card text-base font-bold text-primary">
+                      {u.name.charAt(0)}
+                    </div>
+                    <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-card bg-emerald-500" />
+                  </div>
+                  <span
+                    className="mt-1 w-full truncate text-center text-xs text-gray-700"
+                    title={u.district ?? ""}
+                  >
+                    {u.name}
+                  </span>
+                </Link>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* New posts banner */}
       {newCount > 0 && (
@@ -525,10 +527,10 @@ function FeedPage() {
                     <div className="h-9 w-9 rounded-full bg-primary/15 text-primary flex items-center justify-center text-sm font-bold mt-1">
                       {u.name.charAt(0) || "ক"}
                     </div>
-                    <p className="mt-1 text-[11px] font-bold text-foreground truncate w-full">
+                    <p className="mt-1 text-xs font-bold text-foreground truncate w-full">
                       {u.name}
                     </p>
-                    <p className="text-[10px] text-muted-foreground">{u.posts} পোস্ট</p>
+                    <p className="text-xs text-muted-foreground">{u.posts} পোস্ট</p>
                   </Link>
                 );
               })}
@@ -539,9 +541,24 @@ function FeedPage() {
 
       {/* Posts */}
       <section className="home-stagger mx-auto mt-4 min-w-0 max-w-3xl space-y-3 px-4">
-        {loading ? (
+        {loading && slow ? (
+          <div className="rounded-2xl border border-border bg-card p-6 text-center shadow-[var(--shadow-card)]">
+            <p className="text-sm font-semibold text-foreground">পোস্ট আনতে দেরি হচ্ছে</p>
+            <p className="mt-1 text-sm text-muted-foreground">ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।</p>
+            <button
+              type="button"
+              onClick={() => {
+                setSlow(false);
+                refresh();
+              }}
+              className="mt-4 inline-flex h-10 items-center gap-2 rounded-full border border-border px-4 text-sm font-semibold text-primary hover:bg-primary/5"
+            >
+              <RotateCw className="h-4 w-4" /> আবার চেষ্টা করুন
+            </button>
+          </div>
+        ) : loading ? (
           <div className="space-y-4">
-            {Array.from({ length: 3 }).map((_, i) => (
+            {Array.from({ length: 2 }).map((_, i) => (
               <PostSkeleton key={i} />
             ))}
           </div>
@@ -694,7 +711,7 @@ function PostCard({
       className={`home-pressable relative min-w-0 rounded-2xl border-2 ${isSuccessHighlight ? "border-amber-400 bg-gradient-to-br from-amber-50 to-white" : meta.border} shadow-sm`}
     >
       {isSuccessHighlight && (
-        <div className="absolute top-2 right-2 flex items-center gap-1 bg-amber-400 text-white px-2 py-0.5 rounded-full text-[10px] font-bold shadow z-10">
+        <div className="absolute top-2 right-2 flex items-center gap-1 bg-amber-400 text-white px-2 py-0.5 rounded-full text-xs font-bold shadow z-10">
           <Star className="h-3 w-3 fill-current" /> সাফল্যের গল্প
         </div>
       )}
@@ -726,7 +743,7 @@ function PostCard({
                 {post.user_name}
               </Link>
               <div className="flex items-center gap-1 shrink-0">
-                <span className="text-[10px] text-muted-foreground">
+                <span className="text-xs text-muted-foreground">
                   {timeAgo(post.created_at)}
                 </span>
                 <ContentMenu
@@ -744,19 +761,19 @@ function PostCard({
             <div className="flex items-center gap-2 mt-2 flex-wrap">
               {meta.badge && (
                 <span
-                  className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold ${meta.iconColor} bg-white/80 border border-current/20`}
+                  className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold ${meta.iconColor} bg-white/80 border border-current/20`}
                 >
                   {meta.icon && <meta.icon className="h-3 w-3" />}
                   {meta.badge}
                 </span>
               )}
               {isAnswered && (
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold text-emerald-700 bg-emerald-100 border border-emerald-300">
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold text-emerald-700 bg-emerald-100 border border-emerald-300">
                   <CheckCircle2 className="h-3 w-3" /> উত্তর পেয়েছি
                 </span>
               )}
               {post.crop_tag && (
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-primary/10 text-primary">
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-primary/10 text-primary">
                   <Wheat className="h-3 w-3" /> {post.crop_tag}
                 </span>
               )}
@@ -945,7 +962,7 @@ function FilterSheet({
               </button>
             ))}
           </div>
-          <p className="text-[10px] text-muted-foreground mt-1">কিছু না বাছলে সব ধরনই দেখানো হবে</p>
+          <p className="text-xs text-muted-foreground mt-1">কিছু না বাছলে সব ধরনই দেখানো হবে</p>
         </div>
 
         <button
