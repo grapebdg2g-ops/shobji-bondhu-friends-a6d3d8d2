@@ -6,6 +6,7 @@
 - [x] Quiet news days (no fresh news or no relevant AI pick) record the reason without pausing; real failures still pause.
 - [x] 08:00 publish callbacks (#13 and #14) prepare today's draft first when no 07:00 preparation ran, so one existing schedule is enough; lease and per-day guard keep it to one AI call and one post.
 - [x] Add pg_cron job krishok-barta-prepare-daily (0 1 * * *, 07:00 Dhaka) calling hooks/krishok-barta?stage=prepare via invoke_cron_hook; publication stays at 08:00.
+- [x] Fix 07:00 preparation timeout (pg_net default timeout cut the ~8 s callback, stale lease paused the job from Dec 7): 2-minute timeout, an interrupted run skips only that day, and the resulting pause is cleared.
 - [ ] Test real preparation, image rendering and duplicate-free publication.
 - [ ] Publish new preparation callback and activate 07:00/08:00 Dhaka schedules; retire the legacy schedule after successful publication. User approved publishing and activation.
 
