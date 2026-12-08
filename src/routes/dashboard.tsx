@@ -461,20 +461,20 @@ function AiSolutionsSection() {
 /* ──────────────────────────── SECTION 4 ──────────────────────────── */
 
 const TOOLS = [
-  { href: "/prices", Icon: ShoppingBasket, label: "বাজারদর" },
-  { href: "/price-prediction", Icon: TrendingUp, label: "দামের পূর্বাভাস" },
-  { href: "/vegetable-guide", Icon: Carrot, label: "চাষ গাইড" },
-  { href: "/crop-planner", Icon: Sprout, label: "ফসল পরিকল্পনা" },
-  { href: "/ai-bondhu/pesticide", Icon: Bug, label: "কীটনাশক গাইড" },
-  { href: "/ai-bondhu/calculator", Icon: FlaskConical, label: "সার হিসাব" },
-  { href: "/ai-bondhu/soil", Icon: Activity, label: "মাটি পরীক্ষা" },
-  { href: "/ask-officer", Icon: MessageSquareText, label: "কর্মকর্তাকে প্রশ্ন" },
-  { href: "/ai-bondhu/calendar", Icon: CalendarDays, label: "চাষের ক্যালেন্ডার" },
-  { href: "/organic-fertilizer", Icon: Recycle, label: "জৈব কর্নার" },
-  { href: "/govt-support", Icon: Landmark, label: "সরকারি সহায়তা" },
-  { href: "/agri-shops", Icon: Store, label: "কাছের দোকান" },
-  { href: "/krishok-barta", Icon: Newspaper, label: "কৃষক বার্তা" },
-  { href: "/exchange", Icon: ArrowLeftRight, label: "বিনিময়" },
+  { href: "/prices", Icon: ShoppingBasket, label: "বাজারদর", desc: "আজকের দাম দেখুন", tone: "bg-orange-50 text-orange-700" },
+  { href: "/price-prediction", Icon: TrendingUp, label: "দামের পূর্বাভাস", desc: "সামনে দাম কেমন হবে", tone: "bg-indigo-50 text-indigo-700" },
+  { href: "/vegetable-guide", Icon: Carrot, label: "চাষ গাইড", desc: "৩১টি ফসলের পূর্ণ তথ্য", tone: "bg-green-50 text-green-700" },
+  { href: "/crop-planner", Icon: Sprout, label: "ফসল পরিকল্পনা", desc: "চাষের ধাপ সাজান", tone: "bg-violet-50 text-violet-700" },
+  { href: "/ai-bondhu/pesticide", Icon: Bug, label: "কীটনাশক গাইড", desc: "নিরাপদে পোকা দমন", tone: "bg-red-50 text-red-700" },
+  { href: "/ai-bondhu/calculator", Icon: FlaskConical, label: "সার হিসাব", desc: "সারের পরিমাণ হিসাব", tone: "bg-teal-50 text-teal-700" },
+  { href: "/ai-bondhu/soil", Icon: Activity, label: "মাটি পরীক্ষা", desc: "মাটির পুষ্টি বিশ্লেষণ", tone: "bg-sky-50 text-sky-700" },
+  { href: "/ask-officer", Icon: MessageSquareText, label: "কর্মকর্তাকে প্রশ্ন", desc: "বিশেষজ্ঞের পরামর্শ নিন", tone: "bg-emerald-50 text-emerald-700" },
+  { href: "/ai-bondhu/calendar", Icon: CalendarDays, label: "চাষের ক্যালেন্ডার", desc: "এলাকার চাষের সময়সূচি", tone: "bg-amber-50 text-amber-700" },
+  { href: "/organic-fertilizer", Icon: Recycle, label: "জৈব কর্নার", desc: "নিজেই জৈব সার বানান", tone: "bg-lime-50 text-lime-700" },
+  { href: "/govt-support", Icon: Landmark, label: "সরকারি সহায়তা", desc: "কার্ড, প্রণোদনা, ঋণ", tone: "bg-yellow-50 text-yellow-700" },
+  { href: "/agri-shops", Icon: Store, label: "কাছের দোকান", desc: "সার, বীজ, কীটনাশক", tone: "bg-orange-50 text-orange-700" },
+  { href: "/krishok-barta", Icon: Newspaper, label: "কৃষক বার্তা", desc: "পুরনো সব সংবাদ", tone: "bg-blue-50 text-blue-700" },
+  { href: "/exchange", Icon: ArrowLeftRight, label: "বিনিময়", desc: "বীজ ও পণ্য অদলবদল", tone: "bg-cyan-50 text-cyan-700" },
 ] as const;
 
 function QuickActionsSection() {
@@ -482,32 +482,33 @@ function QuickActionsSection() {
   return (
     <section className="mt-6 px-4 sm:px-6">
       <SectionHeader title="সব সেবা" />
-      <div className="rounded-3xl border border-gray-100 bg-white p-3 shadow-[var(--shadow-card)] sm:p-4">
-        <div className="grid grid-cols-4 gap-x-1 gap-y-3 md:grid-cols-7">
-          {TOOLS.map((t, i) => (
-            <Link
-              key={t.href}
-              to={t.href as never}
-              className={`home-pressable group flex-col items-center gap-1.5 ${i >= 8 && !showAll ? "hidden md:flex" : "flex"} rounded-2xl px-1 py-2 text-center transition hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring`}
-            >
-              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary transition group-hover:bg-primary group-hover:text-primary-foreground">
-                <t.Icon className="h-6 w-6" strokeWidth={2} />
-              </span>
-              <span className="text-xs font-semibold leading-tight text-gray-800">{t.label}</span>
-            </Link>
-          ))}
-        </div>
-        <button
-          type="button"
-          data-guest-allow
-          onClick={() => setShowAll((v) => !v)}
-          aria-expanded={showAll}
-          className="mt-2 flex h-10 w-full items-center justify-center gap-1 rounded-xl text-sm font-semibold text-primary hover:bg-primary/5 md:hidden"
-        >
-          {showAll ? "কম দেখুন" : `আরও ${TOOLS.length - 8}টি সেবা`}
-          <ChevronDown className={`h-4 w-4 transition ${showAll ? "rotate-180" : ""}`} />
-        </button>
+      <div className="grid grid-cols-2 gap-2.5 md:grid-cols-3">
+        {TOOLS.map((t, i) => (
+          <Link
+            key={t.href}
+            to={t.href as never}
+            className={`home-pressable group items-start gap-2.5 rounded-2xl border border-gray-100 bg-white p-3 shadow-[var(--shadow-card)] transition hover:border-primary/30 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${i >= 8 && !showAll ? "hidden md:flex" : "flex"}`}
+          >
+            <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${t.tone}`}>
+              <t.Icon className="h-4 w-4" strokeWidth={2.2} />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-sm font-bold leading-tight text-gray-900">{t.label}</span>
+              <span className="mt-0.5 block text-xs leading-snug text-gray-600">{t.desc}</span>
+            </span>
+          </Link>
+        ))}
       </div>
+      <button
+        type="button"
+        data-guest-allow
+        onClick={() => setShowAll((v) => !v)}
+        aria-expanded={showAll}
+        className="mt-2.5 flex h-11 w-full items-center justify-center gap-1 rounded-2xl border border-gray-100 bg-white text-sm font-semibold text-primary shadow-[var(--shadow-card)] hover:bg-primary/5 md:hidden"
+      >
+        {showAll ? "কম দেখুন" : `আরও ${TOOLS.length - 8}টি সেবা`}
+        <ChevronDown className={`h-4 w-4 transition ${showAll ? "rotate-180" : ""}`} />
+      </button>
     </section>
   );
 }
