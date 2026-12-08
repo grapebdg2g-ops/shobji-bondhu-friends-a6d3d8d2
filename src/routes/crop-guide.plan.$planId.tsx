@@ -33,7 +33,7 @@ import { CropKnowledgePanel } from "@/components/krishi/crop-knowledge-panel";
 import { useCropCompletions } from "@/hooks/use-crop-completions";
 import { CropFinanceSection } from "@/components/krishi/crop-finance-section";
 import { GapProtocolSection } from "@/components/krishi/gap-protocol-section";
-import { isTaskDone, legacyUpgrades, stableTaskId } from "@/lib/task-id";
+import { isTaskDone, legacyUpgrades, resolveLegacyTicks, stableTaskId } from "@/lib/task-id";
 const CurrentStageProtection = lazy(() => import("@/components/krishi/current-stage-protection"));
 const TaskDetailsView = lazy(() => import("@/components/krishi/task-details-view"));
 
@@ -134,7 +134,8 @@ function PlanAdvisory() {
     const g = plan ? FARMING_STAGES[plan.crop_type] : null;
     return g && plan ? scaleGuide(g, varietyDays(plan.crop_type, plan.variety)) : g;
   }, [plan]);
-  const completions = useMemo(
+  // Raw rows as saved, then the same set with old index ticks translated to today's IDs.
+  const savedCompletions = useMemo(
     () =>
       new Set(
         [...allCompletions]
@@ -143,20 +144,25 @@ function PlanAdvisory() {
       ),
     [allCompletions, planId],
   );
+  const completions = useMemo(
+    () => (plan ? resolveLegacyTicks(savedCompletions, plan.crop_type) : savedCompletions),
+    [savedCompletions, plan],
+  );
   const days = plan ? Math.max(0, daysSince(plan.planting_date)) : 0;
   const currentStage = useMemo(() => {
     if (!guide) return null;
     return stageAtDay(guide.stages, days);
   }, [guide, days]);
 
-  // One-time upgrade of old index-based ticks to stable task IDs (old rows kept).
+  // One-time re-save of old index-based ticks under today's IDs (old rows kept; they are
+  // read through a frozen snapshot, so inserting tasks never moves them).
   const upgraded = useRef(false);
   useEffect(() => {
-    if (!guide || !user || upgraded.current || !allCompletions.size) return;
+    if (!plan || !user || upgraded.current || !allCompletions.size) return;
     upgraded.current = true;
-    for (const tid of legacyUpgrades(completions, guide.stages))
+    for (const tid of legacyUpgrades(savedCompletions, plan.crop_type))
       complete.mutate({ planId, taskId: tid });
-  }, [guide, user, completions, allCompletions, complete, planId]);
+  }, [plan, user, savedCompletions, allCompletions, complete, planId]);
 
   // Auto-expand current stage
   useEffect(() => {
@@ -190,7 +196,7 @@ function PlanAdvisory() {
     return stableTaskId(stageId, taskTitle(stageId, idx));
   }
   function taskDone(stageId: string, idx: number) {
-    return isTaskDone(completions, stageId, taskTitle(stageId, idx), idx);
+    return isTaskDone(completions, stageId, taskTitle(stageId, idx));
   }
 
   function toggleStage(id: string) {

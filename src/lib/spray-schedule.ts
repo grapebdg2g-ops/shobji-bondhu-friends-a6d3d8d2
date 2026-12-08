@@ -204,6 +204,69 @@ export function applyGapSchedule(events: SprayEvent[], cropType: string): SprayE
   return applyPhiSafety(events, cropType, true);
 }
 
+function expectedSprayReminders(
+  cropType: string,
+  plantingDate: string,
+  isGap: boolean,
+): { title: string; reminder_date: string; e: SprayEvent }[] {
+  const events = applyPhiSafety(buildSpraySchedule(cropType, plantingDate), cropType, isGap);
+  return events.map((e) => ({
+    title: `${SPRAY_REMINDER_PREFIX}${e.title}`,
+    reminder_date: toIsoDate(addDays(plantingDate, e.day)),
+    e,
+  }));
+}
+
+/**
+ * Removes upcoming, not-done spray reminders that no longer match the plan's schedule
+ * (for example, titles from before the schedule moved to the sourced pest/disease guides).
+ * Past and done reminders are kept as history. Returns how many were removed.
+ */
+export async function pruneStaleSprayReminders(
+  planId: string,
+  cropType: string,
+  plantingDate: string,
+  isGap = false,
+): Promise<number> {
+  const today = toIsoDate(new Date());
+  const want = new Set(
+    expectedSprayReminders(cropType, plantingDate, isGap).map(
+      (r) => `${r.title}|${r.reminder_date}`,
+    ),
+  );
+  const { data, error } = await supabase
+    .from("crop_reminders")
+    .select("id, title, reminder_date")
+    .eq("plan_id", planId)
+    .eq("is_done", false)
+    .gte("reminder_date", today)
+    .like("title", `${SPRAY_REMINDER_PREFIX}%`);
+  if (error) throw error;
+  const stale = (data ?? [])
+    .filter((r) => !want.has(`${r.title}|${r.reminder_date}`))
+    .map((r) => r.id);
+  if (stale.length === 0) return 0;
+  const { error: delError } = await supabase.from("crop_reminders").delete().in("id", stale);
+  if (delError) throw delError;
+  return stale.length;
+}
+
+/**
+ * For plans whose farmer already set spray reminders: if any upcoming ones are stale,
+ * replace them with the current schedule. Does nothing for plans without stale reminders.
+ */
+export async function repairSprayReminders(
+  userId: string,
+  planId: string,
+  cropType: string,
+  plantingDate: string,
+  isGap = false,
+): Promise<number> {
+  const removed = await pruneStaleSprayReminders(planId, cropType, plantingDate, isGap);
+  if (removed === 0) return 0;
+  return syncSprayReminders(userId, planId, cropType, plantingDate, isGap);
+}
+
 /** Creates reminders for all upcoming spray dates of a plan (skips existing ones). */
 export async function syncSprayReminders(
   userId: string,
@@ -213,24 +276,24 @@ export async function syncSprayReminders(
   isGap = false,
 ) {
   const today = toIsoDate(new Date());
-  const base = buildSpraySchedule(cropType, plantingDate);
-  const events = applyPhiSafety(base, cropType, isGap);
+  await pruneStaleSprayReminders(planId, cropType, plantingDate, isGap);
+  const expected = expectedSprayReminders(cropType, plantingDate, isGap);
   const { data: existing } = await supabase
     .from("crop_reminders")
     .select("title, reminder_date")
     .eq("plan_id", planId)
     .like("title", `${SPRAY_REMINDER_PREFIX}%`);
   const have = new Set((existing ?? []).map((r) => `${r.title}|${r.reminder_date}`));
-  const rows = events
-    .map((e) => ({
+  const rows = expected
+    .map(({ title, reminder_date, e }) => ({
       user_id: userId,
       plan_id: planId,
       crop_type: cropType,
-      title: `${SPRAY_REMINDER_PREFIX}${e.title}`,
+      title,
       note: e.problem?.chemicals[0]
         ? `${e.problem.chemicals[0].name} · ${e.problem.chemicals[0].dose}`
         : e.desc.slice(0, 120),
-      reminder_date: toIsoDate(addDays(plantingDate, e.day)),
+      reminder_date,
     }))
     .filter((r) => r.reminder_date >= today && !have.has(`${r.title}|${r.reminder_date}`));
   if (rows.length === 0) return 0;
