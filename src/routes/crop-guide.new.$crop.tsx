@@ -127,7 +127,7 @@ function NewCropPlan() {
         className="px-5 pt-8 pb-6 rounded-b-3xl text-white"
         style={{ background: "var(--gradient-brand)" }}
       >
-        <div className="flex items-center gap-3 mb-3">
+        <div className="flex items-center gap-4 mb-3">
           <Link
             to="/crop-guide"
             aria-label="ফিরে যান"

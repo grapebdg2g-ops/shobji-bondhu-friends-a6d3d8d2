@@ -190,7 +190,7 @@ function AiBondhuHub() {
               <ArrowLeft />
             </Link>
           </Button>
-          <span className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-primary-foreground/15 px-3 py-1 text-xs font-semibold backdrop-blur">
+          <span className="mt-5 flex w-fit items-center gap-1.5 rounded-full bg-primary-foreground/15 px-3 py-1 text-xs font-semibold backdrop-blur">
             <Sparkles className="size-3.5" />
             AI চালিত কৃষি সহকারী
           </span>

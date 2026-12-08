@@ -43,7 +43,7 @@ function ExchangePage() {
         className="px-4 pt-10 pb-4 rounded-b-3xl"
         style={{ background: "var(--gradient-brand)" }}
       >
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-4">
           <button
             onClick={() => navigate({ to: "/dashboard" })}
             aria-label="ফিরে যান"

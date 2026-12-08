@@ -119,7 +119,7 @@ function AgriShopsPage() {
         <Link
           to="/dashboard"
           aria-label="ফিরে যান"
-          className="h-11 w-11 rounded-full bg-white/15 inline-flex items-center justify-center mb-3"
+          className="h-11 w-11 rounded-full bg-white/15 flex items-center justify-center mb-4"
         >
           <ArrowLeft className="h-5 w-5" />
         </Link>
