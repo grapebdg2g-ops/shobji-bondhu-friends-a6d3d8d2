@@ -42,52 +42,6 @@ export type Database = {
         }
         Relationships: []
       }
-      agri_shops: {
-        Row: {
-          added_by: string
-          address: string | null
-          categories: string[]
-          created_at: string
-          district: string
-          id: string
-          is_verified: boolean
-          lat: number | null
-          lng: number | null
-          name: string
-          phone: string | null
-          upazila: string | null
-        }
-        ComputedFields: never
-        Insert: {
-          added_by?: string
-          address?: string | null
-          categories?: string[]
-          created_at?: string
-          district: string
-          id?: string
-          is_verified?: boolean
-          lat?: number | null
-          lng?: number | null
-          name: string
-          phone?: string | null
-          upazila?: string | null
-        }
-        Update: {
-          added_by?: string
-          address?: string | null
-          categories?: string[]
-          created_at?: string
-          district?: string
-          id?: string
-          is_verified?: boolean
-          lat?: number | null
-          lng?: number | null
-          name?: string
-          phone?: string | null
-          upazila?: string | null
-        }
-        Relationships: []
-      }
       ai_chat_cache: {
         Row: {
           answer: string
@@ -549,88 +503,6 @@ export type Database = {
           user_id?: string
           user_name?: string
           user_phone?: string | null
-        }
-        Relationships: []
-      }
-      expert_answers: {
-        Row: {
-          answerer_name: string
-          answerer_title: string | null
-          body: string
-          created_at: string
-          id: string
-          question_id: string
-          user_id: string
-        }
-        ComputedFields: never
-        Insert: {
-          answerer_name?: string
-          answerer_title?: string | null
-          body: string
-          created_at?: string
-          id?: string
-          question_id: string
-          user_id?: string
-        }
-        Update: {
-          answerer_name?: string
-          answerer_title?: string | null
-          body?: string
-          created_at?: string
-          id?: string
-          question_id?: string
-          user_id?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "expert_answers_question_id_fkey"
-            columns: ["question_id"]
-            isOneToOne: false
-            referencedRelation: "expert_questions"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      expert_questions: {
-        Row: {
-          answers_count: number
-          asker_name: string
-          body: string
-          created_at: string
-          crop: string | null
-          district: string | null
-          id: string
-          image_url: string | null
-          status: string
-          title: string
-          user_id: string
-        }
-        ComputedFields: never
-        Insert: {
-          answers_count?: number
-          asker_name?: string
-          body?: string
-          created_at?: string
-          crop?: string | null
-          district?: string | null
-          id?: string
-          image_url?: string | null
-          status?: string
-          title: string
-          user_id?: string
-        }
-        Update: {
-          answers_count?: number
-          asker_name?: string
-          body?: string
-          created_at?: string
-          crop?: string | null
-          district?: string | null
-          id?: string
-          image_url?: string | null
-          status?: string
-          title?: string
-          user_id?: string
         }
         Relationships: []
       }
@@ -1254,12 +1126,8 @@ export type Database = {
           district: string
           id: string
           is_active: boolean
-          last_price: number | null
           last_triggered: string | null
           product_name: string
-          sms_enabled: boolean
-          target_price: number | null
-          unit: string
           user_id: string
         }
         ComputedFields: never
@@ -1270,12 +1138,8 @@ export type Database = {
           district: string
           id?: string
           is_active?: boolean
-          last_price?: number | null
           last_triggered?: string | null
           product_name: string
-          sms_enabled?: boolean
-          target_price?: number | null
-          unit?: string
           user_id: string
         }
         Update: {
@@ -1285,12 +1149,8 @@ export type Database = {
           district?: string
           id?: string
           is_active?: boolean
-          last_price?: number | null
           last_triggered?: string | null
           product_name?: string
-          sms_enabled?: boolean
-          target_price?: number | null
-          unit?: string
           user_id?: string
         }
         Relationships: []
@@ -1680,52 +1540,6 @@ export type Database = {
         }
         Relationships: []
       }
-      sms_outbox: {
-        Row: {
-          attempts: number
-          body: string
-          created_at: string
-          error: string | null
-          id: string
-          kind: string
-          provider: string | null
-          provider_ref: string | null
-          ref_id: string | null
-          sent_at: string | null
-          status: string
-          user_id: string
-        }
-        ComputedFields: never
-        Insert: {
-          attempts?: number
-          body: string
-          created_at?: string
-          error?: string | null
-          id?: string
-          kind?: string
-          provider?: string | null
-          provider_ref?: string | null
-          ref_id?: string | null
-          sent_at?: string | null
-          status?: string
-          user_id: string
-        }
-        Update: {
-          attempts?: number
-          body?: string
-          created_at?: string
-          error?: string | null
-          id?: string
-          kind?: string
-          provider?: string | null
-          provider_ref?: string | null
-          ref_id?: string | null
-          sent_at?: string | null
-          status?: string
-          user_id?: string
-        }
-        Relationships: []
-      }
       soil_reports: {
         Row: {
           area_label: string | null
@@ -2025,19 +1839,6 @@ export type Database = {
         }[]
       }
       get_my_phone: { Args: Record<PropertyKey, never>; Returns: string }
-      get_krishok_barta_archive: {
-        Args: { p_before?: string; p_limit?: number; p_search?: string }
-        Returns: {
-          content: string
-          image_url: string | null
-          post_id: string
-          published_at: string
-          source_name: string | null
-          source_url: string
-          tag: string | null
-          title: string
-        }[]
-      }
       get_price_history: {
         Args: { p_days?: number; p_district: string; p_product: string }
         Returns: {
