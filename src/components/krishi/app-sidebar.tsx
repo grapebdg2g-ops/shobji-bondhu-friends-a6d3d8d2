@@ -265,7 +265,7 @@ export function AppSidebar({
               >
                 CC BY-SA 4.0
               </a>
-              , কেটে ছোট করা); কিছু আইকন: Microsoft Fluent Emoji (MIT)
+              , কেটে ছোট করা)
             </p>
           </div>
         )}

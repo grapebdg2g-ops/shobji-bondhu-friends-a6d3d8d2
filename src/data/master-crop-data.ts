@@ -29,6 +29,8 @@ import garlicIcon from "@/assets/crops/roshun.webp";
 import watermelonIcon from "@/assets/crops/watermelon.webp";
 import capsicumIcon from "@/assets/crops/capsicum.webp";
 import broccoliIcon from "@/assets/crops/broccoli.webp";
+import riceIcon from "@/assets/crops/dhan.webp";
+import pumpkinIcon from "@/assets/crops/mishtikumra.webp";
 
 // ══════════════════════════════════════
 // TYPE DEFINITIONS
@@ -149,6 +151,7 @@ export const CROPS: Record<string, CropData> = {
     name: "বোরো ধান",
     nameEn: "Boro Rice",
     icon: "🌾",
+    iconImage: riceIcon,
     category: "ধান্য",
     seasons: ["রবি"],
     plantingMonths: [12, 1],
@@ -437,6 +440,7 @@ export const CROPS: Record<string, CropData> = {
     name: "আমন ধান",
     nameEn: "Aman Rice",
     icon: "🌾",
+    iconImage: riceIcon,
     category: "ধান্য",
     seasons: ["খরিফ-২"],
     plantingMonths: [7, 8],
@@ -619,6 +623,7 @@ export const CROPS: Record<string, CropData> = {
     name: "আউশ ধান",
     nameEn: "Aus Rice",
     icon: "🌾",
+    iconImage: riceIcon,
     category: "ধান্য",
     seasons: ["খরিফ-১"],
     plantingMonths: [4, 5],
@@ -2830,6 +2835,7 @@ export const CROPS: Record<string, CropData> = {
     name: "মিষ্টি কুমড়া",
     nameEn: "Pumpkin",
     icon: "🎃",
+    iconImage: pumpkinIcon,
     category: "সবজি",
     seasons: ["খরিফ-১", "রবি"],
     plantingMonths: [1, 2, 7, 8],
