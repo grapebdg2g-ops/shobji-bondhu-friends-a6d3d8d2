@@ -113,7 +113,7 @@ function CropGuideIndex() {
         className="px-5 pt-8 pb-6 rounded-b-3xl text-white"
         style={{ background: "var(--gradient-brand)" }}
       >
-        <div className="flex items-center gap-3 mb-4">
+        <div className="flex items-center gap-4 mb-4">
           <Link
             to="/dashboard"
             aria-label="ফিরে যান"

@@ -183,7 +183,7 @@ function PricePredictionPage() {
   return (
     <div className="min-h-screen bg-gray-50 pb-24">
       <header className="bg-gradient-to-r from-emerald-600 to-green-700 text-white px-4 py-4 sticky top-0 z-10 shadow">
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-4">
           <button
             onClick={() => (result ? handleReset() : navigate({ to: "/prices" }))}
             className="p-1 -ml-1"
