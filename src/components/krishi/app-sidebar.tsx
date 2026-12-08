@@ -110,7 +110,7 @@ export function AppSidebar({
     { label: "বাজার দর", to: "/prices", icon: TrendingUp },
     { label: "বিনিময়", to: "/exchange", icon: Repeat2 },
     { label: "রোগ শনাক্ত", to: "/disease-detection", icon: Bug },
-    { label: "সংবাদ ফিড", to: "/feed", icon: Newspaper },
+    { label: "কমিউনিটি", to: "/feed", icon: Newspaper },
     { label: "সকল কৃষক", to: "/farmers", icon: Users },
     { label: "ফসল ডায়েরি", to: "/crop-diary", icon: CalendarDays },
   ];
