@@ -136,7 +136,7 @@ export function DashboardWeatherWidget({
 
   if (isLoading) {
     return (
-      <section className="w-full px-4 pt-4 sm:px-5 sm:pt-5">
+      <section className="w-full">
         <div role="status" aria-label="আবহাওয়া লোড হচ্ছে" className="overflow-hidden rounded-[24px] border border-border bg-card shadow-[var(--shadow-card)]">
           <div className="flex items-center gap-2 border-b border-border bg-muted/40 px-4 py-3">
             <MapPin className="h-4 w-4 animate-bounce text-primary" />
@@ -168,7 +168,7 @@ export function DashboardWeatherWidget({
 
   if (error || !data || !data.forecast) {
     return (
-      <section className="w-full px-4 pt-4 sm:px-5 sm:pt-5">
+      <section className="w-full">
         <div className="rounded-2xl border border-border bg-card p-4 shadow-[var(--shadow-card)]">
           <div className="flex items-center gap-3">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-muted text-muted-foreground">
@@ -203,7 +203,7 @@ export function DashboardWeatherWidget({
   const { usingGps, label: loc } = location;
 
   return (
-    <section className="w-full space-y-4 px-4 pt-4 sm:space-y-5 sm:px-5 sm:pt-5">
+    <section className="w-full space-y-4 sm:space-y-5">
       {geoStatus === "prompt" && (
         <Button data-guest-allow
           onClick={() => requestGeo()}
