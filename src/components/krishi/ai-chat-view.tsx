@@ -20,6 +20,14 @@ import {
   Trash2,
   Search,
   Check,
+  Bug,
+  FlaskConical,
+  Coins,
+  CloudSun,
+  Sprout,
+  Leaf,
+  AlertTriangle,
+  type LucideIcon,
 } from "lucide-react";
 import { chatWithAI, suggestFollowUps, recordCacheFeedback } from "@/lib/chat.functions";
 import { transcribeAudio } from "@/lib/transcribe.functions";
@@ -52,13 +60,13 @@ const WELCOME: Msg = {
   content: "আসসালামু আলাইকুম! 👋\nআমি আপনার কৃষি বন্ধু।\nআজ কী জানতে চান?",
 };
 
-const CATEGORY_ICON: Record<string, string> = {
-  disease: "🔴",
-  fertilizer: "💊",
-  market: "💰",
-  weather: "🌤️",
-  planting: "🌱",
-  general: "🌿",
+const CATEGORY_ICON: Record<string, LucideIcon> = {
+  disease: Bug,
+  fertilizer: FlaskConical,
+  market: Coins,
+  weather: CloudSun,
+  planting: Sprout,
+  general: Leaf,
 };
 
 function detectCategory(q: string): string {
@@ -479,7 +487,9 @@ export function AiChatView({ sessionId: initialSessionId }: { sessionId?: string
   const Sidebar = (
     <aside className="h-full w-64 bg-white border-r border-gray-200 flex flex-col">
       <div className="p-3 border-b border-gray-100 flex items-center gap-2">
-        <span className="text-xl">🌿</span>
+        <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
+          <Leaf className="h-4 w-4" />
+        </span>
         <span className="font-bold text-sm flex-1">কৃষি বন্ধু</span>
         <button
           onClick={() => setSidebarOpen(false)}
@@ -522,7 +532,7 @@ export function AiChatView({ sessionId: initialSessionId }: { sessionId?: string
               </div>
               {grouped[label].map((s) => {
                 const active = s.id === sessionId;
-                const icon = CATEGORY_ICON[s.category ?? "general"] ?? "🌿";
+                const CatIcon = CATEGORY_ICON[s.category ?? "general"] ?? Leaf;
                 return (
                   <div
                     key={s.id}
@@ -552,7 +562,7 @@ export function AiChatView({ sessionId: initialSessionId }: { sessionId?: string
                         onClick={() => openSession(s.id)}
                         className="w-full text-left px-2 py-2 flex items-center gap-2 text-xs text-gray-700"
                       >
-                        <span className="text-sm shrink-0">{icon}</span>
+                        <CatIcon className="h-4 w-4 shrink-0 text-primary/80" />
                         <span className="truncate flex-1">{s.title}</span>
                         <span
                           role="button"
@@ -799,7 +809,9 @@ export function AiChatView({ sessionId: initialSessionId }: { sessionId?: string
             className="bg-white rounded-2xl p-5 max-w-sm w-full"
             onClick={(e) => e.stopPropagation()}
           >
-            <h3 className="font-bold text-base mb-2">⚠️ চ্যাট সেভ হয়নি</h3>
+            <h3 className="font-bold text-base mb-2 flex items-center gap-2">
+              <AlertTriangle className="h-5 w-5 text-amber-600" /> চ্যাট সেভ হয়নি
+            </h3>
             <p className="text-sm text-gray-600 mb-4">এই কথোপকথন সেভ না করলে হারিয়ে যাবে।</p>
             <div className="flex gap-2 justify-end">
               <button

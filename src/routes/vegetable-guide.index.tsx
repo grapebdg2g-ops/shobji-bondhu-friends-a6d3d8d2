@@ -1,7 +1,7 @@
 import { CropIcon } from "@/components/krishi/crop-icon";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState, useMemo } from "react";
-import { ArrowLeft, Search, Flame, TrendingUp } from "lucide-react";
+import { ArrowLeft, Search, Flame, TrendingUp, BookOpenCheck, ChevronRight } from "lucide-react";
 import { getAllCrops, type Category, type RiskLevel } from "@/data/master-crop-data";
 import { toBn } from "@/lib/bn";
 import { CropAdvisoryWidget } from "@/components/krishi/crop-advisory-widget";
@@ -35,9 +35,9 @@ const FILTERS: { id: Filter; label: string }[] = [
 ];
 
 const RISK_STYLE: Record<RiskLevel, { bg: string; text: string; icon: string }> = {
-  কম: { bg: "bg-emerald-50", text: "text-emerald-700", icon: "🟢" },
-  মাঝারি: { bg: "bg-amber-50", text: "text-amber-700", icon: "🟡" },
-  বেশি: { bg: "bg-red-50", text: "text-red-700", icon: "🔴" },
+  কম: { bg: "bg-emerald-50", text: "text-emerald-700", icon: "bg-emerald-500" },
+  মাঝারি: { bg: "bg-amber-50", text: "text-amber-700", icon: "bg-amber-500" },
+  বেশি: { bg: "bg-red-50", text: "text-red-700", icon: "bg-red-500" },
 };
 
 function fmtTk(n: number) {
@@ -110,14 +110,18 @@ function VegetableGuidePage() {
           className="block bg-white rounded-2xl p-4 border border-emerald-200 active:scale-[0.99] transition"
         >
           <div className="flex items-center gap-3">
-            <span className="text-3xl">📋</span>
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
+              <BookOpenCheck className="h-5 w-5" />
+            </span>
             <div className="flex-1">
               <p className="font-bold text-gray-900 text-sm">ফসল পরামর্শ</p>
               <p className="text-[11px] text-gray-500 mt-0.5">
                 রোপণ থেকে বিক্রি পর্যন্ত সম্পূর্ণ গাইড
               </p>
             </div>
-            <span className="text-emerald-600 text-sm font-semibold">দেখুন →</span>
+            <span className="flex items-center text-emerald-600 text-sm font-semibold">
+              দেখুন <ChevronRight className="h-4 w-4" />
+            </span>
           </div>
         </Link>
       </div>
@@ -186,7 +190,7 @@ function VegetableGuidePage() {
                     <div
                       className={`flex items-center gap-1 ${risk.bg} ${risk.text} px-2 py-1 rounded-full text-[11px] font-semibold`}
                     >
-                      {risk.icon} ঝুঁকি: {c.riskLevel}
+                      <span className={`h-2 w-2 rounded-full ${risk.icon}`} /> ঝুঁকি: {c.riskLevel}
                     </div>
                   </div>
                 </div>

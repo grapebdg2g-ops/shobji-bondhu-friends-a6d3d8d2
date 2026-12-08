@@ -4,6 +4,7 @@ import { CropIcon } from "@/components/krishi/crop-icon";
 import { getAllCrops } from "@/data/master-crop-data";
 import { STAGE_PROTECTION } from "@/data/stage-protection";
 import { toBn } from "@/lib/bn";
+import { BackButton } from "@/components/krishi/back-button";
 
 export const Route = createFileRoute("/crop-protection/")({
   component: CropProtectionIndex,
@@ -26,6 +27,7 @@ function CropProtectionIndex() {
         className="px-5 pt-8 pb-6 rounded-b-3xl text-white"
         style={{ background: "var(--gradient-brand)" }}
       >
+        <BackButton to="/dashboard" className="mb-4" />
         <h1 className="text-2xl font-bold">রোগ-পোকা ও স্প্রে শিডিউল</h1>
         <p className="text-sm text-white/90 mt-1">
           ফসলের প্রতিটি পর্যায়ে কী দেখবেন, কখন কোন ওষুধ — সরকারি সূত্রসহ। এখন {toBn(crops.length)}টি ফসল,

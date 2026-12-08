@@ -17,6 +17,8 @@ import {
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useUser } from "@/contexts/user-context";
+import { BackButton } from "@/components/krishi/back-button";
+import { GuestPrompt } from "@/components/krishi/guest-prompt";
 import { NotificationToggle } from "@/components/krishi/notification-toggle";
 import { MASTER_CROP_LABELS } from "@/lib/crop-options";
 import { FARMING_STAGES, type FarmingTask } from "@/data/farming-guide";
@@ -263,7 +265,26 @@ function CropDiaryPage() {
     toast.success("ডায়েরি মুছে ফেলা হয়েছে");
   }
 
-  if (!user) return <main className="min-h-screen bg-background" />;
+  if (!user)
+    return (
+      <main className="min-h-screen bg-[#F6FBF7] pb-24">
+        <header
+          className="rounded-b-[32px] px-4 pb-7 pt-6 text-white"
+          style={{ background: "var(--gradient-brand)" }}
+        >
+          <div className="mx-auto max-w-3xl">
+            <BackButton to="/dashboard" label="হোমে ফিরে যান" />
+            <h1 className="mt-5 text-2xl font-black">ফসল ডায়েরি</h1>
+            <p className="mt-1 text-sm text-white/75">
+              আজকের কাজ, রিমাইন্ডার ও গাছের অবস্থা এক জায়গায় রাখুন।
+            </p>
+          </div>
+        </header>
+        <section className="mx-auto mt-5 max-w-3xl px-4">
+          <GuestPrompt text="আপনার ফসল ডায়েরি দেখতে লগইন করুন।" />
+        </section>
+      </main>
+    );
 
   return (
     <main className="min-h-screen bg-[#F6FBF7] pb-24">
@@ -272,13 +293,7 @@ function CropDiaryPage() {
         style={{ background: "var(--gradient-brand)" }}
       >
         <div className="mx-auto max-w-3xl">
-          <Link
-            to="/dashboard"
-            className="home-pressable inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/15 ring-1 ring-white/20"
-            aria-label="হোমে ফিরে যান"
-          >
-            ←
-          </Link>
+          <BackButton to="/dashboard" label="হোমে ফিরে যান" />
           <div className="mt-5 flex items-end justify-between gap-3">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.15em] text-white/70">

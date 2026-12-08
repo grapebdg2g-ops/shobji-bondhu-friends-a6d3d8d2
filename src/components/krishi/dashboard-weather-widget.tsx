@@ -10,6 +10,7 @@ import {
   Navigation,
   RefreshCw,
   ShieldAlert,
+  CloudOff,
 } from "lucide-react";
 import { getWeatherForecast } from "@/lib/weather.functions";
 import { weatherCodeBn } from "@/lib/weather-rules";
@@ -168,12 +169,28 @@ export function DashboardWeatherWidget({
   if (error || !data || !data.forecast) {
     return (
       <section className="w-full px-4 pt-4 sm:px-5 sm:pt-5">
-        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-2xl border border-border bg-card p-4 text-sm text-muted-foreground shadow-[var(--shadow-card)]">
-          <span className="flex-1">আবহাওয়া তথ্য আনা যায়নি।</span>
-          <Button data-guest-allow variant="link" onClick={() => refetch()} className="px-1 font-semibold text-primary">
-            আবার চেষ্টা করুন
-          </Button>
-          {geoButton}
+        <div className="rounded-2xl border border-border bg-card p-4 shadow-[var(--shadow-card)]">
+          <div className="flex items-center gap-3">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-muted text-muted-foreground">
+              <CloudOff className="h-5 w-5" />
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="text-sm font-semibold text-foreground">আবহাওয়ার তথ্য আনা যায়নি</p>
+              <p className="text-xs text-muted-foreground">ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।</p>
+            </div>
+          </div>
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            <Button
+              data-guest-allow
+              size="sm"
+              variant="outline"
+              onClick={() => refetch()}
+              className="rounded-full font-semibold text-primary"
+            >
+              <RefreshCw className="h-4 w-4" /> আবার চেষ্টা করুন
+            </Button>
+            {geoButton}
+          </div>
         </div>
       </section>
     );

@@ -23,6 +23,11 @@ import {
   CheckCircle2,
   XCircle,
   BarChart3,
+  ShieldCheck,
+  ChevronRight,
+  ClipboardList,
+  Layers,
+  type LucideIcon,
 } from "lucide-react";
 import { getCrop, type CropData, type Variety, type SoilType } from "@/data/master-crop-data";
 import { toBn, fmtBdt } from "@/lib/bn";
@@ -173,10 +178,10 @@ function CropDetailPage() {
 
         {/* Quick stats */}
         <div className="mt-5 grid grid-cols-4 gap-2 text-center">
-          <Stat icon="🕐" top={`${toBn(crop.totalDays)} দিন`} bottom="মোট সময়" />
-          <Stat icon="📏" top={`বিঘা = ${toBn(33)} শতক`} bottom="পরিমাপ" />
-          <Stat icon="💧" top={crop.waterRequirement} bottom="পানি" />
-          <Stat icon="⚡" top={crop.riskLevel} bottom="ঝুঁকি" />
+          <Stat icon={Clock} top={`${toBn(crop.totalDays)} দিন`} bottom="মোট সময়" />
+          <Stat icon={Maximize2} top={`বিঘা = ${toBn(33)} শতক`} bottom="পরিমাপ" />
+          <Stat icon={Droplets} top={crop.waterRequirement} bottom="পানি" />
+          <Stat icon={AlertTriangle} top={crop.riskLevel} bottom="ঝুঁকি" />
         </div>
       </header>
 
@@ -192,7 +197,7 @@ function CropDetailPage() {
             params={{ crop: crop.id }}
             className="flex items-center gap-3 rounded-2xl bg-white p-4 border border-emerald-200"
           >
-            <span className="text-2xl">🛡️</span>
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700"><ShieldCheck className="h-5 w-5" /></span>
             <span className="flex-1">
               <span className="block font-bold text-gray-900">
                 পর্যায়ভিত্তিক রোগ-পোকা ও স্প্রে শিডিউল
@@ -201,7 +206,7 @@ function CropDetailPage() {
                 প্রতিটি পর্যায়ে কী দেখবেন, কখন কোন ওষুধ — সরকারি সূত্রসহ
               </span>
             </span>
-            <span className="text-emerald-700 font-bold">→</span>
+            <ChevronRight className="h-5 w-5 text-emerald-700" />
           </Link>
         )}
         <FertilizerSummary crop={crop} />
@@ -216,20 +221,23 @@ function CropDetailPage() {
           to="/crop-guide"
           className="flex-1 flex flex-col items-center bg-emerald-600 text-white rounded-xl py-2 text-[11px] font-semibold"
         >
-          📋 চাষের গাইড
+          <ClipboardList className="mb-0.5 h-4 w-4" />
+          চাষের গাইড
         </Link>
         <Link
           to="/ai-bondhu/calculator"
           search={{ crop: crop.id } as never}
           className="flex-1 flex flex-col items-center bg-amber-500 text-white rounded-xl py-2 text-[11px] font-semibold"
         >
-          🧪 সার হিসাব
+          <FlaskConical className="mb-0.5 h-4 w-4" />
+          সার হিসাব
         </Link>
         <Link
           to="/prices"
-          className="flex-1 flex flex-col items-center bg-blue-600 text-white rounded-xl py-2 text-[11px] font-semibold"
+          className="flex-1 flex flex-col items-center bg-white text-emerald-800 ring-1 ring-emerald-200 rounded-xl py-2 text-[11px] font-semibold"
         >
-          📊 বাজার দর
+          <BarChart3 className="mb-0.5 h-4 w-4" />
+          বাজার দর
         </Link>
       </div>
     </main>
@@ -247,13 +255,22 @@ function cropSpeech(crop: CropData): string {
   return parts.join("\n");
 }
 
-function Stat({ icon, top, bottom }: { icon: string; top: string; bottom: string }) {
+function Stat({ icon: Icon, top, bottom }: { icon: LucideIcon; top: string; bottom: string }) {
   return (
-    <div className="bg-white/15 rounded-xl py-2 px-1">
-      <div className="text-lg">{icon}</div>
+    <div className="bg-white/15 rounded-xl py-2 px-1 ring-1 ring-white/15">
+      <Icon className="mx-auto h-5 w-5" strokeWidth={2} />
       <div className="text-[11px] font-bold mt-0.5 leading-tight">{top}</div>
       <div className="text-[9px] text-white/80 leading-tight">{bottom}</div>
     </div>
+  );
+}
+
+function Legend({ dot, children }: { dot: string; children: React.ReactNode }) {
+  return (
+    <span className="inline-flex items-center gap-1">
+      <span className={`h-2.5 w-2.5 rounded-full ${dot}`} />
+      {children}
+    </span>
   );
 }
 
@@ -263,13 +280,17 @@ function SectionCard({
   children,
 }: {
   title: string;
-  icon: string;
+  icon: LucideIcon;
   children: React.ReactNode;
 }) {
+  const Icon = icon;
   return (
-    <div className="bg-white rounded-2xl p-4 border border-gray-100">
-      <h2 className="font-bold text-gray-900 flex items-center gap-2 mb-3">
-        <span>{icon}</span> {title}
+    <div className="bg-white rounded-2xl p-4 border border-gray-100 shadow-sm">
+      <h2 className="font-bold text-gray-900 flex items-center gap-2.5 mb-3">
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700">
+          <Icon className="h-[18px] w-[18px]" strokeWidth={2.1} />
+        </span>
+        {title}
       </h2>
       {children}
     </div>
@@ -297,7 +318,7 @@ function FinancialSection({ crop }: { crop: CropData }) {
         : "bg-gray-400";
 
   return (
-    <SectionCard title="বাজার ও লাভের তথ্য" icon="💰">
+    <SectionCard title="বাজার ও লাভের তথ্য" icon={TrendingUp}>
       {/* Profit card */}
       <div className="bg-gradient-to-br from-emerald-500 to-teal-600 rounded-2xl p-4 text-white">
         <p className="text-xs font-semibold text-white/90">বিঘা প্রতি আনুমানিক লাভ</p>
@@ -370,7 +391,11 @@ function FinancialSection({ crop }: { crop: CropData }) {
         </div>
         <div className="flex items-center justify-between text-sm">
           <span className="text-gray-600">রপ্তানি সম্ভাবনা</span>
-          <span className="font-semibold">{crop.exportPotential ? "✅ আছে" : "❌ নেই"}</span>
+          <span className="font-semibold">{crop.exportPotential ? (
+              <span className="inline-flex items-center gap-1 text-emerald-700"><CheckCircle2 className="h-4 w-4" /> আছে</span>
+            ) : (
+              <span className="inline-flex items-center gap-1 text-gray-500"><XCircle className="h-4 w-4" /> নেই</span>
+            )}</span>
         </div>
 
         {/* Best selling months */}
@@ -382,19 +407,19 @@ function FinancialSection({ crop }: { crop: CropData }) {
               const best = crop.bestSellingMonths.includes(month);
               const harvest = crop.harvestMonths.includes(month);
               const planting = crop.plantingMonths.includes(month);
-              const dot = best ? "🟢" : harvest ? "🟡" : planting ? "🟣" : "⚪";
+              const dot = best ? "bg-emerald-500" : harvest ? "bg-amber-400" : planting ? "bg-violet-500" : "bg-gray-200";
               return (
                 <div key={i} className="text-center">
                   <div className="text-[9px] text-gray-500">{m}</div>
-                  <div className="text-xs leading-none mt-0.5">{dot}</div>
+                  <div className={`mx-auto mt-1 h-2.5 w-2.5 rounded-full ${dot}`} />
                 </div>
               );
             })}
           </div>
           <div className="flex gap-3 mt-2 text-[10px] text-gray-600">
-            <span>🟢 ভালো দাম</span>
-            <span>🟡 সংগ্রহ</span>
-            <span>🟣 রোপণ</span>
+            <Legend dot="bg-emerald-500">ভালো দাম</Legend>
+            <Legend dot="bg-amber-400">সংগ্রহ</Legend>
+            <Legend dot="bg-violet-500">রোপণ</Legend>
           </div>
         </div>
 
@@ -424,7 +449,7 @@ function SeasonSection({ crop }: { crop: CropData }) {
   const harvestEnd = crop.harvestMonths[crop.harvestMonths.length - 1];
 
   return (
-    <SectionCard title="চাষের সময়সূচি" icon="📅">
+    <SectionCard title="চাষের সময়সূচি" icon={Calendar}>
       <div className="bg-emerald-50 rounded-xl p-3 border border-emerald-100">
         <p className="text-xs font-bold text-emerald-700">মূল মৌসুম: {crop.seasons.join(", ")}</p>
         <div className="mt-2 space-y-1.5 text-sm">
@@ -472,9 +497,9 @@ function SeasonSection({ crop }: { crop: CropData }) {
           })}
         </div>
         <div className="flex gap-3 mt-2 text-[10px] text-gray-600">
-          <span>🟩 রোপণ</span>
-          <span>🟧 সংগ্রহ</span>
-          <span>🟢 বৃদ্ধি</span>
+          <Legend dot="bg-emerald-500">রোপণ</Legend>
+          <Legend dot="bg-amber-500">সংগ্রহ</Legend>
+          <Legend dot="bg-emerald-100 ring-1 ring-emerald-300">বৃদ্ধি</Legend>
         </div>
       </div>
     </SectionCard>
@@ -511,7 +536,7 @@ function VarietiesSection({ crop }: { crop: CropData }) {
     filter === "সব" ? crop.varieties : crop.varieties.filter((v) => categorize(v) === filter);
 
   return (
-    <SectionCard title="বাংলাদেশে প্রচলিত জাত" icon="🌱">
+    <SectionCard title="বাংলাদেশে প্রচলিত জাত" icon={Sprout}>
       <button
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
@@ -620,7 +645,7 @@ function SoilSection({ crop }: { crop: CropData }) {
   const pct = (((crop.phRange.min + crop.phRange.max) / 2 - 4) / 6) * 100;
 
   return (
-    <SectionCard title="উপযুক্ত জমি ও মাটি" icon="🌍">
+    <SectionCard title="উপযুক্ত জমি ও মাটি" icon={Layers}>
       <div className="space-y-1.5">
         {allSoils.map((s) => {
           const ok = crop.soilTypes.includes(s);
@@ -664,18 +689,18 @@ function SoilSection({ crop }: { crop: CropData }) {
         <div className="bg-blue-50 rounded-xl p-3">
           <p className="text-[10px] font-semibold text-blue-700">পানির প্রয়োজন</p>
           <p className="text-sm font-bold text-blue-900 mt-1">
-            {crop.waterRequirement === "বেশি"
-              ? "💧💧💧"
-              : crop.waterRequirement === "মাঝারি"
-                ? "💧💧"
-                : "💧"}{" "}
-            {crop.waterRequirement}
+            <span className="inline-flex items-center gap-1">
+              {Array.from({ length: crop.waterRequirement === "বেশি" ? 3 : crop.waterRequirement === "মাঝারি" ? 2 : 1 }).map((_, i) => (
+                <Droplets key={i} className="h-4 w-4 text-blue-500" />
+              ))}
+              {crop.waterRequirement}
+            </span>
           </p>
         </div>
         <div className="bg-emerald-50 rounded-xl p-3">
           <p className="text-[10px] font-semibold text-emerald-700">সেচ প্রয়োজন</p>
           <p className="text-sm font-bold text-emerald-900 mt-1">
-            {crop.irrigationNeeded ? "হ্যাঁ ✅" : "প্রয়োজন নেই"}
+            {crop.irrigationNeeded ? "হ্যাঁ, লাগবে" : "প্রয়োজন নেই"}
           </p>
         </div>
       </div>
@@ -687,7 +712,7 @@ function SoilSection({ crop }: { crop: CropData }) {
 function StagesSection({ crop }: { crop: CropData }) {
   const [open, setOpen] = useState<string | null>(crop.stages[0]?.id ?? null);
   return (
-    <SectionCard title="সংক্ষিপ্ত চাষ পদ্ধতি" icon="📋">
+    <SectionCard title="সংক্ষিপ্ত চাষ পদ্ধতি" icon={ClipboardList}>
       <div className="space-y-2">
         {crop.stages.map((s, i) => {
           const isOpen = open === s.id;
@@ -736,7 +761,7 @@ function FertilizerSummary({ crop }: { crop: CropData }) {
   const max = Math.max(...entries.map(([, v]) => Number(v)));
 
   return (
-    <SectionCard title="সার ব্যবস্থাপনা (সংক্ষেপ)" icon="💊">
+    <SectionCard title="সার ব্যবস্থাপনা (সংক্ষেপ)" icon={FlaskConical}>
       <p className="text-xs text-gray-600 mb-2">প্রধান সার (প্রতি বিঘা)</p>
       <div className="space-y-2">
         {entries.map(([name, kg]) => {
@@ -759,7 +784,7 @@ function FertilizerSummary({ crop }: { crop: CropData }) {
         search={{ crop: crop.id } as never}
         className="mt-3 block text-center bg-amber-500 text-white font-semibold rounded-xl py-2.5 text-sm"
       >
-        🧪 সার ক্যালকুলেটর খুলুন
+        <span className="inline-flex items-center justify-center gap-1.5"><FlaskConical className="h-4 w-4" /> সার ক্যালকুলেটর খুলুন</span>
       </Link>
     </SectionCard>
   );
@@ -769,7 +794,7 @@ function FertilizerSummary({ crop }: { crop: CropData }) {
 function TipsSection({ crop }: { crop: CropData }) {
   if (crop.tips.length === 0 && crop.riskFactors.length === 0) return null;
   return (
-    <SectionCard title="অভিজ্ঞ কৃষকের পরামর্শ" icon="💡">
+    <SectionCard title="অভিজ্ঞ কৃষকের পরামর্শ" icon={Lightbulb}>
       <div className="space-y-2">
         {crop.tips.map((t, i) => (
           <div
@@ -802,10 +827,10 @@ function TipsSection({ crop }: { crop: CropData }) {
 function CompanionsSection({ crop }: { crop: CropData }) {
   if (crop.goodCompanions.length === 0 && crop.badCompanions.length === 0) return null;
   return (
-    <SectionCard title="একসাথে চাষ করুন" icon="🌿">
+    <SectionCard title="একসাথে চাষ করুন" icon={Leaf}>
       {crop.goodCompanions.length > 0 && (
         <div>
-          <p className="text-xs font-bold text-emerald-700 mb-2">✅ ভালো সঙ্গী</p>
+          <p className="text-xs font-bold text-emerald-700 mb-2 inline-flex items-center gap-1"><CheckCircle2 className="h-4 w-4" /> ভালো সঙ্গী</p>
           <div className="flex flex-wrap gap-2">
             {crop.goodCompanions.map((c, i) => (
               <span
@@ -820,7 +845,7 @@ function CompanionsSection({ crop }: { crop: CropData }) {
       )}
       {crop.badCompanions.length > 0 && (
         <div className="mt-3">
-          <p className="text-xs font-bold text-red-700 mb-2">❌ এড়িয়ে চলুন</p>
+          <p className="text-xs font-bold text-red-700 mb-2 inline-flex items-center gap-1"><XCircle className="h-4 w-4" /> এড়িয়ে চলুন</p>
           <div className="flex flex-wrap gap-2">
             {crop.badCompanions.map((c, i) => (
               <span
@@ -840,7 +865,7 @@ function CompanionsSection({ crop }: { crop: CropData }) {
 // ════════ SECTION 9: Govt support ════════
 function GovtSection({ crop }: { crop: CropData }) {
   return (
-    <SectionCard title="সরকারি সুবিধা" icon="🏛️">
+    <SectionCard title="সরকারি সুবিধা" icon={Landmark}>
       <ul className="space-y-2">
         {crop.govtSupport.map((g, i) => (
           <li key={i} className="flex items-start gap-2 text-sm text-gray-800">

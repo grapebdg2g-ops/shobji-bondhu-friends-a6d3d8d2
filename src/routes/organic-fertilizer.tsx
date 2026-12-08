@@ -1,6 +1,21 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
-import { ArrowLeft, ExternalLink, ChevronDown } from "lucide-react";
+import {
+  ArrowLeft,
+  ExternalLink,
+  ChevronDown,
+  Sprout,
+  Wheat,
+  Coins,
+  PlayCircle,
+  Lightbulb,
+  CheckCircle2,
+  AlertTriangle,
+  PiggyBank,
+  ClipboardList,
+  Scale,
+  type LucideIcon,
+} from "lucide-react";
 import {
   ORGANIC_FERTILIZER_GUIDE,
   ORGANIC_APPLICATION_RATES,
@@ -86,7 +101,7 @@ function OrganicFertilizerPage() {
         >
           <ArrowLeft className="h-5 w-5" />
         </button>
-        <h1 className="mt-4 text-2xl font-bold text-white">🌿 জৈব কর্নার</h1>
+        <h1 className="mt-4 text-2xl font-bold text-white">জৈব কর্নার</h1>
         <p className="text-sm text-white/85 mt-1">নিজে জমির জৈব সার নিজেই উৎপাদন করুন</p>
       </header>
 
@@ -129,7 +144,7 @@ function OrganicFertilizerPage() {
 
         {/* Green manure extras */}
         {item.nitrogenProvided && (
-          <Card title="🌱 নাইট্রোজেন সরবরাহ">
+          <Card icon={Sprout} title="নাইট্রোজেন সরবরাহ">
             <div className="grid gap-2">
               <Stat label="প্রতি বিঘায়" value={item.nitrogenProvided.perBigha} tone="emerald" />
               <Stat
@@ -142,7 +157,7 @@ function OrganicFertilizerPage() {
         )}
 
         {item.suitableCrops && (
-          <Card title="🌾 উপযুক্ত ফসল">
+          <Card icon={Wheat} title="উপযুক্ত ফসল">
             <ul className="space-y-1.5">
               {item.suitableCrops.map((c: string) => (
                 <li key={c} className="text-sm text-gray-800">
@@ -159,7 +174,9 @@ function OrganicFertilizerPage() {
         {/* Business potential — vermicompost only */}
         {item.businessPotential && (
           <div className="bg-gradient-to-br from-amber-100 to-yellow-50 rounded-2xl border border-amber-200 p-4">
-            <h3 className="font-bold text-amber-900 mb-3">💰 আয়ের সুযোগ!</h3>
+            <h3 className="mb-3 flex items-center gap-2 font-bold text-amber-900">
+              <Coins className="h-5 w-5" /> আয়ের সুযোগ
+            </h3>
             <div className="space-y-2 text-sm">
               <Row k="মাসিক উৎপাদন" v={item.businessPotential.productionPerMonth} />
               <Row k="বিক্রয় মূল্য" v={item.businessPotential.sellingPrice} />
@@ -173,7 +190,7 @@ function OrganicFertilizerPage() {
 
         {/* SECTION 5 — Videos */}
         {videos.length > 0 && (
-          <Card title="ভিডিও গাইড 📹">
+          <Card icon={PlayCircle} title="ভিডিও গাইড">
             <ul className="space-y-2">
               {videos.map((v: any) => (
                 <li key={v.url}>
@@ -181,7 +198,9 @@ function OrganicFertilizerPage() {
                     onClick={() => window.open(v.url, "_blank", "noopener,noreferrer")}
                     className="w-full flex items-center gap-3 p-2.5 rounded-xl bg-gray-50 hover:bg-gray-100 text-left"
                   >
-                    <span className="text-2xl">📹</span>
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-red-50 text-red-600">
+                      <PlayCircle className="h-5 w-5" />
+                    </span>
                     <div className="flex-1 min-w-0">
                       <div className="text-sm font-semibold text-gray-900 truncate">{v.title}</div>
                       <div className="text-[11px] text-gray-500">
@@ -201,7 +220,7 @@ function OrganicFertilizerPage() {
 
         {/* Biopesticide general tips */}
         {item.generalTips && (
-          <Card title="💡 সাধারণ নিয়ম">
+          <Card icon={Lightbulb} title="সাধারণ নিয়ম">
             <ul className="space-y-2">
               {item.generalTips.map((t: string) => (
                 <li key={t} className="text-sm text-gray-800 leading-relaxed">
@@ -214,7 +233,7 @@ function OrganicFertilizerPage() {
 
         {/* Per-item tips */}
         {item.tips && (
-          <Card title="💡 পরামর্শ">
+          <Card icon={Lightbulb} title="পরামর্শ">
             <ul className="space-y-2">
               {item.tips.map((t: string) => (
                 <li key={t} className="text-sm text-gray-800 leading-relaxed">
@@ -235,7 +254,7 @@ function OrganicFertilizerPage() {
               "মাটির স্বাস্থ্য ভালো রাখতে প্রতি বছর জৈব সার দিন",
             ].map((t) => (
               <li key={t} className="flex gap-2 text-sm text-yellow-900">
-                <span>💡</span>
+                <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-yellow-600" />
                 <span className="leading-relaxed">{t}</span>
               </li>
             ))}
@@ -289,7 +308,7 @@ function InfoCard({ item }: { item: any }) {
           <ul className="space-y-1.5">
             {item.benefits.map((b: string) => (
               <li key={b} className="flex gap-2 text-sm text-gray-800">
-                <span className="text-emerald-600">✅</span>
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
                 <span>{b}</span>
               </li>
             ))}
@@ -316,7 +335,7 @@ function InfoCard({ item }: { item: any }) {
 
 function StepsCard({ steps, color }: { steps: any[]; color: string }) {
   return (
-    <Card title="তৈরির পদ্ধতি">
+    <Card icon={ClipboardList} title="তৈরির পদ্ধতি">
       <ol className="space-y-4">
         {steps.map((s, i) => (
           <li key={s.step} className="flex gap-3">
@@ -418,8 +437,9 @@ function Recipes({ recipes, color }: { recipes: any[]; color: string }) {
                 </div>
 
                 {r.caution && (
-                  <div className="text-xs text-red-800 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
-                    ⚠️ {r.caution}
+                  <div className="flex gap-1.5 text-xs text-red-800 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
+                    <AlertTriangle className="h-4 w-4 shrink-0" />
+                    {r.caution}
                   </div>
                 )}
               </div>
@@ -480,7 +500,7 @@ function Calculator({ activeKey }: { activeKey: OrganicFertilizerKey }) {
     shotok > 0 ? `= ${bn1(shotok)} শতক = ${bn1(shotok / 33)} বিঘা = ${bn1(shotok / 100)} একর` : "";
 
   return (
-    <Card title="কতটুকু দেবেন?">
+    <Card icon={Scale} title="কতটুকু দেবেন?">
       <div className="space-y-3">
         <div>
           <label className="text-xs font-semibold text-gray-600">ফসল বাছাই করুন</label>
@@ -552,8 +572,8 @@ function Calculator({ activeKey }: { activeKey: OrganicFertilizerKey }) {
                   <SaveRow label="TSP" pct={reduction!.tsp} kg={savings.tsp} />
                   <SaveRow label="MOP" pct={reduction!.mop} kg={savings.mop} />
                 </ul>
-                <div className="bg-amber-100 rounded-xl px-3 py-2.5 text-sm font-bold text-amber-900">
-                  💰 আনুমানিক সাশ্রয়: ৳{moneySaved.toLocaleString("bn-BD")}
+                <div className="flex items-center gap-2 bg-amber-100 rounded-xl px-3 py-2.5 text-sm font-bold text-amber-900">
+                  <PiggyBank className="h-5 w-5 shrink-0" /> আনুমানিক সাশ্রয়: ৳{moneySaved.toLocaleString("bn-BD")}
                 </div>
               </>
             )}
@@ -583,10 +603,25 @@ function SaveRow({ label, pct, kg }: { label: string; pct: number; kg: number })
 
 /* ─── small atoms ─── */
 
-function Card({ title, children }: { title: string; children: React.ReactNode }) {
+function Card({
+  title,
+  icon: Icon,
+  children,
+}: {
+  title: string;
+  icon?: LucideIcon;
+  children: React.ReactNode;
+}) {
   return (
     <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-4">
-      <h3 className="font-bold text-gray-900 mb-3">{title}</h3>
+      <h3 className="mb-3 flex items-center gap-2 font-bold text-gray-900">
+        {Icon && (
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700">
+            <Icon className="h-4 w-4" />
+          </span>
+        )}
+        {title}
+      </h3>
       {children}
     </div>
   );
