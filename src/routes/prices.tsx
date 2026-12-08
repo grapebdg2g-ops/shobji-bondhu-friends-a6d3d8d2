@@ -1,6 +1,19 @@
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { ArrowLeft, Plus, MapPin, TrendingUp, TrendingDown, Sprout, BarChart3, Bell } from "lucide-react";
+import {
+  ArrowLeft,
+  Plus,
+  MapPin,
+  TrendingUp,
+  TrendingDown,
+  Sprout,
+  BarChart3,
+  Bell,
+  ChevronDown,
+  Search,
+  SlidersHorizontal,
+  X,
+} from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { DISTRICTS, getUpazilas } from "@/lib/bd-data";
 import { toast } from "sonner";
@@ -110,6 +123,8 @@ function PricesPage() {
   const [officialWarning, setOfficialWarning] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
   const [focusProduct, setFocusProduct] = useState<string | null>(null);
+  const [query, setQuery] = useState("");
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   useEffect(() => {
     if (userLoading) return;
@@ -125,7 +140,10 @@ function PricesPage() {
     setLoading(true);
     setError(null);
     setOfficialWarning(null);
-    const [communityResult, officialResult] = await Promise.all([
+    // A slow or dropped connection must not leave the skeleton spinning forever.
+    const timeout = new Promise<"timeout">((resolve) => setTimeout(() => resolve("timeout"), 15000));
+    const race = await Promise.race([
+      Promise.all([
       supabase
         .from("prices")
         .select("*")
@@ -138,7 +156,15 @@ function PricesPage() {
         .eq("district", d)
         .order("price_date", { ascending: false })
         .limit(100),
+      ]),
+      timeout,
     ]);
+    if (race === "timeout") {
+      setError("দাম আনতে দেরি হচ্ছে। ইন্টারনেট দেখে আবার চেষ্টা করুন।");
+      setLoading(false);
+      return;
+    }
+    const [communityResult, officialResult] = race;
 
     if (communityResult.error) {
       setError("সংযোগ সমস্যা, আবার চেষ্টা করুন");
@@ -199,16 +225,21 @@ function PricesPage() {
     if (upazila !== "all") r = r.filter((p) => p.upazila === upazila);
     if (category !== "সব") r = r.filter((p) => p.category === category);
     if (focusProduct) r = r.filter((p) => p.product_name === focusProduct);
+    const q = query.trim();
+    if (q) r = r.filter((p) => p.product_name.includes(q));
     if (mutedSet.size > 0) r = r.filter((p) => !mutedSet.has(p.user_id));
     return r;
-  }, [prices, category, focusProduct, upazila, mutedSet]);
+  }, [prices, category, focusProduct, upazila, mutedSet, query]);
 
   const filteredGovt = useMemo(() => {
     if (sourceFilter === "কৃষক রিপোর্ট" || category !== "সব") return [];
     let rows = govtPrices;
     if (focusProduct) rows = rows.filter((p) => p.product_name === focusProduct);
+    const q = query.trim();
+    if (q) rows = rows.filter((p) => p.product_name.includes(q));
     return rows;
-  }, [govtPrices, sourceFilter, category, focusProduct]);
+  }, [govtPrices, sourceFilter, category, focusProduct, query]);
+  const activeFilters = (upazila !== "all" ? 1 : 0) + (sourceFilter !== "সব উৎস" ? 1 : 0);
 
   const showCommunity = sourceFilter !== "সরকারি DAM";
   const showOfficial = sourceFilter !== "কৃষক রিপোর্ট";
@@ -217,102 +248,104 @@ function PricesPage() {
     <main className="min-h-screen bg-background pb-28">
       {/* Header */}
       <header
-        className="px-5 pt-10 pb-5 rounded-b-3xl"
+        className="rounded-b-3xl px-4 pt-6 pb-5 sm:px-6"
         style={{ background: "var(--gradient-brand)" }}
       >
-        <div className="flex items-center gap-4 text-white">
-          <Link
-            to={user ? "/dashboard" : "/"}
-            aria-label="ফিরে যান"
-            className="h-11 w-11 rounded-full bg-white/15 flex items-center justify-center"
-          >
-            <ArrowLeft className="h-5 w-5" />
-          </Link>
-          <h1 className="text-xl font-bold flex-1">বাজার দর</h1>
-          <Link
-            to="/price-prediction"
-            className="px-3 py-2 rounded-full bg-white/20 hover:bg-white/30 text-white text-sm font-semibold flex items-center gap-1.5 active:scale-95 transition"
-          >
-            <BarChart3 className="h-4 w-4" />
-            পূর্বাভাস
-          </Link>
-          {user && (
+        <div className="mx-auto max-w-3xl">
+          <div className="flex items-center gap-3 text-white">
             <Link
-              to="/price-alerts"
-              aria-label="দামের অ্যালার্ট"
-              className="h-10 w-10 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center active:scale-95 transition"
+              to={user ? "/dashboard" : "/"}
+              aria-label="ফিরে যান"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/15 ring-1 ring-white/20 transition hover:bg-white/25"
             >
-              <Bell className="h-4 w-4" />
+              <ArrowLeft className="h-5 w-5" />
             </Link>
-          )}
-        </div>
-
-        <div className="mt-4 flex items-center gap-2">
-          <div className="flex-1 relative" data-guest-allow>
-            <MapPin className="h-4 w-4 absolute left-3 top-1/2 -translate-y-1/2 text-primary" />
-            <select
-              aria-label="জেলা"
-              value={district}
-              onChange={(e) => {
-                setDistrict(e.target.value);
-                setUpazila("all");
-              }}
-              className="w-full appearance-none bg-white text-foreground font-semibold rounded-xl pl-9 pr-4 py-3 text-sm shadow-[var(--shadow-card)]"
+            <div className="min-w-0 flex-1">
+              <h1 className="text-xl font-bold leading-tight">বাজার দর</h1>
+              <p className="text-xs text-white/80">আজ, {bnDate()}</p>
+            </div>
+            <Link
+              to="/price-prediction"
+              className="flex h-10 items-center gap-1.5 rounded-full bg-white/15 px-3 text-sm font-semibold text-white ring-1 ring-white/20 transition hover:bg-white/25"
             >
-              {DISTRICTS.map((d) => (
-                <option key={d} value={d}>
-                  {d}
-                </option>
-              ))}
-            </select>
+              <BarChart3 className="h-4 w-4" />
+              পূর্বাভাস
+            </Link>
+            {user && (
+              <Link
+                to="/price-alerts"
+                aria-label="দামের অ্যালার্ট"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white ring-1 ring-white/20 transition hover:bg-white/25"
+              >
+                <Bell className="h-4 w-4" />
+              </Link>
+            )}
           </div>
-          <div className="text-white/90 text-xs text-right leading-tight">
-            <div className="opacity-80">আজ</div>
-            <div className="font-semibold">{bnDate()}</div>
+
+          <div className="mt-4 grid gap-2 sm:grid-cols-[minmax(0,14rem)_1fr]">
+            <div className="relative" data-guest-allow>
+              <MapPin className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-primary" />
+              <select
+                aria-label="জেলা"
+                value={district}
+                onChange={(e) => {
+                  setDistrict(e.target.value);
+                  setUpazila("all");
+                }}
+                className="h-12 w-full appearance-none rounded-xl bg-white pl-9 pr-9 text-sm font-semibold text-foreground shadow-[var(--shadow-card)] focus:outline-none focus:ring-2 focus:ring-white/70"
+              >
+                {DISTRICTS.map((d) => (
+                  <option key={d} value={d}>
+                    {d}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-500" />
+            </div>
+            <div className="relative" data-guest-allow>
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="পণ্য খুঁজুন (যেমন আলু, পেঁয়াজ)"
+                aria-label="পণ্য খুঁজুন"
+                className="h-12 w-full rounded-xl bg-white pl-9 pr-9 text-sm text-foreground shadow-[var(--shadow-card)] placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-white/70"
+              />
+              {query && (
+                <button
+                  type="button"
+                  aria-label="খোঁজা মুছুন"
+                  onClick={() => setQuery("")}
+                  className="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-gray-500 hover:bg-gray-100"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              )}
+            </div>
           </div>
         </div>
       </header>
 
-      {/* Upazila chips */}
-      {upazilaOptions.length > 0 && (
-        <div className="px-5 mt-3 overflow-x-auto" data-guest-allow>
-          <div className="flex gap-2 min-w-max pb-1">
-            <button
-              onClick={() => setUpazila("all")}
-              className={`min-h-9 px-3 py-1.5 rounded-full text-xs font-semibold transition ${upazila === "all" ? "bg-primary text-primary-foreground" : "bg-card text-foreground border border-border"}`}
-            >
-              সব উপজেলা
-            </button>
-            {upazilaOptions.map((u) => (
-              <button
-                key={u}
-                onClick={() => setUpazila(u)}
-                className={`min-h-9 px-3 py-1.5 rounded-full text-xs font-semibold transition ${upazila === u ? "bg-primary text-primary-foreground" : "bg-card text-foreground border border-border"}`}
-              >
-                {u}
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
+      <div className="mx-auto max-w-3xl">
 
       {showCommunity && (
         <PricePulse prices={prices} selected={focusProduct} onSelect={setFocusProduct} />
       )}
 
-      {/* Filter chips */}
-      <div className="px-5 mt-4 -mb-1 overflow-x-auto" data-guest-allow>
-        <div className="flex gap-2 min-w-max pb-1">
+      {/* Category chips + filter toggle */}
+      <div className="mt-4 flex items-center gap-2 px-4 sm:px-6" data-guest-allow>
+        <div className="flex min-w-0 flex-1 gap-2 overflow-x-auto no-scrollbar pb-1">
           {CATEGORIES.map((c) => {
             const active = c === category;
             return (
               <button
                 key={c}
                 onClick={() => setCategory(c)}
-                className={`px-4 py-2 rounded-full text-sm font-semibold transition ${
+                className={`h-10 shrink-0 rounded-full px-4 text-sm font-semibold transition ${
                   active
-                    ? "bg-primary text-primary-foreground shadow-[var(--shadow-card)]"
-                    : "bg-card text-foreground border border-border"
+                    ? "bg-primary text-primary-foreground shadow-sm"
+                    : "bg-card text-foreground ring-1 ring-border hover:ring-primary/40"
                 }`}
               >
                 {c}
@@ -320,24 +353,67 @@ function PricesPage() {
             );
           })}
         </div>
+        <button
+          type="button"
+          onClick={() => setFiltersOpen((v) => !v)}
+          aria-expanded={filtersOpen}
+          className={`relative mb-1 flex h-10 shrink-0 items-center gap-1.5 rounded-full px-3 text-sm font-semibold ring-1 transition ${
+            filtersOpen || activeFilters
+              ? "bg-primary/10 text-primary ring-primary/30"
+              : "bg-card text-foreground ring-border"
+          }`}
+        >
+          <SlidersHorizontal className="h-4 w-4" />
+          ফিল্টার
+          {activeFilters > 0 && (
+            <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-xs font-bold text-primary-foreground">
+              {toBn(activeFilters)}
+            </span>
+          )}
+        </button>
       </div>
 
-      <div className="px-5 mt-3 overflow-x-auto" data-guest-allow>
-        <div className="flex min-w-max gap-2 pb-1">
-          {SOURCE_FILTERS.map((source) => (
-            <button
-              key={source}
-              type="button"
-              onClick={() => setSourceFilter(source)}
-              className={`min-h-9 rounded-full px-3 py-1.5 text-xs font-bold transition ${sourceFilter === source ? "bg-primary/10 text-primary ring-1 ring-primary/20" : "bg-card text-muted-foreground ring-1 ring-border"}`}
-            >
-              {source}
-            </button>
-          ))}
+      {filtersOpen && (
+        <div
+          className="mx-4 mt-2 space-y-3 rounded-2xl border border-border bg-card p-3 shadow-[var(--shadow-card)] sm:mx-6"
+          data-guest-allow
+        >
+          <div>
+            <p className="mb-2 text-xs font-semibold text-muted-foreground">দামের উৎস</p>
+            <div className="flex flex-wrap gap-2">
+              {SOURCE_FILTERS.map((source) => (
+                <button
+                  key={source}
+                  type="button"
+                  onClick={() => setSourceFilter(source)}
+                  className={`h-9 rounded-full px-3 text-sm font-semibold transition ${sourceFilter === source ? "bg-primary text-primary-foreground" : "bg-muted text-foreground hover:bg-muted/70"}`}
+                >
+                  {source}
+                </button>
+              ))}
+            </div>
+          </div>
+          {upazilaOptions.length > 0 && (
+            <div>
+              <p className="mb-2 text-xs font-semibold text-muted-foreground">উপজেলা</p>
+              <div className="flex max-h-40 flex-wrap gap-2 overflow-y-auto">
+                {["all", ...upazilaOptions].map((u) => (
+                  <button
+                    key={u}
+                    type="button"
+                    onClick={() => setUpazila(u)}
+                    className={`h-9 rounded-full px-3 text-sm font-semibold transition ${upazila === u ? "bg-primary text-primary-foreground" : "bg-muted text-foreground hover:bg-muted/70"}`}
+                  >
+                    {u === "all" ? "সব উপজেলা" : u}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
-      </div>
+      )}
       {officialWarning && sourceFilter !== "কৃষক রিপোর্ট" && (
-        <p className="mx-5 mt-2 rounded-xl bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-800">
+        <p className="mx-4 mt-2 rounded-xl bg-amber-50 sm:mx-6 px-3 py-2 text-xs font-semibold text-amber-800">
           {officialWarning}
         </p>
       )}
@@ -345,7 +421,7 @@ function PricesPage() {
 
       {/* Community price list */}
       {showCommunity && (
-        <section className="px-5 mt-4 space-y-3">
+        <section className="mt-4 space-y-3 px-4 sm:px-6">
           {loading ? (
             <>
               <PriceCardSkeleton />
@@ -385,7 +461,7 @@ function PricesPage() {
                         <h3 className="min-w-0 truncate text-lg font-bold text-foreground">
                           {p.product_name}
                         </h3>
-                        <span className="shrink-0 rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-bold text-primary">
+                        <span className="shrink-0 rounded-full bg-primary/10 px-2 py-0.5 text-xs font-semibold text-primary">
                           কৃষক রিপোর্ট
                         </span>
                       </div>
@@ -400,9 +476,19 @@ function PricesPage() {
                           <span className="text-2xl font-extrabold text-primary leading-none">
                             ৳{toBn(p.price)}
                           </span>
-                          {diff > 0 && <TrendingUp className="h-5 w-5 text-red-500" />}
-                          {diff < 0 && <TrendingDown className="h-5 w-5 text-green-600" />}
                         </div>
+                        {diff !== 0 && (
+                          <p
+                            className={`mt-1 flex items-center justify-end gap-0.5 text-xs font-semibold ${diff > 0 ? "text-emerald-700" : "text-red-600"}`}
+                          >
+                            {diff > 0 ? (
+                              <TrendingUp className="h-3.5 w-3.5" />
+                            ) : (
+                              <TrendingDown className="h-3.5 w-3.5" />
+                            )}
+                            ৳{toBn(Math.abs(diff))} {diff > 0 ? "বেড়েছে" : "কমেছে"}
+                          </p>
+                        )}
                         <p className="text-xs text-muted-foreground mt-1">
                           প্রতি {p.unit} ·{" "}
                           {p.price_type === "wholesale"
@@ -445,11 +531,11 @@ function PricesPage() {
                       <Link
                         to="/price-prediction"
                         search={{ product: p.product_name, district: p.district }}
-                        className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-semibold text-[11px] hover:bg-emerald-100"
+                        className="inline-flex min-h-8 items-center gap-1 rounded-full bg-emerald-50 px-2.5 text-xs font-semibold text-emerald-700 hover:bg-emerald-100"
                       >
-                        📊 পূর্বাভাস
+                        <BarChart3 className="h-3.5 w-3.5" /> পূর্বাভাস
                       </Link>
-                      <span>{timeAgo(p.created_at)} · কৃষক রিপোর্ট</span>
+                      <span>{timeAgo(p.created_at)}</span>
                     </div>
                   </div>
                 </article>
@@ -459,13 +545,16 @@ function PricesPage() {
         </section>
       )}
 
+      </div>
+
       {/* FAB */}
       <button
         onClick={() => user ? setOpen(true) : navigate({ to: "/login" })}
-        className="fixed bottom-24 right-5 h-14 w-14 rounded-full bg-[#E07A2C] text-white shadow-lg flex items-center justify-center active:scale-95 transition"
+        className="fixed bottom-24 right-4 z-20 flex h-12 items-center gap-2 rounded-full bg-primary px-5 text-sm font-bold text-primary-foreground shadow-lg shadow-primary/30 transition hover:brightness-110 active:scale-95 md:bottom-8"
         aria-label="দাম যোগ করুন"
       >
-        <Plus className="h-7 w-7" strokeWidth={2.5} />
+        <Plus className="h-5 w-5" strokeWidth={2.5} />
+        দাম যোগ করুন
       </button>
 
       {/* Add price sheet */}
@@ -488,18 +577,18 @@ function PricesPage() {
 
 function OfficialPriceList({ prices }: { prices: GovtPrice[] }) {
   return (
-    <section className="mt-4 px-5">
+    <section className="mt-4 px-4 sm:px-6">
       <div className="rounded-2xl border border-[#B7E4C7] bg-[#F3FBF5] p-4 shadow-[var(--shadow-card)]">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <p className="text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#2D6A4F]">
+            <p className="text-xs font-extrabold uppercase tracking-[0.12em] text-[#2D6A4F]">
               সরকারি উৎস
             </p>
             <h2 className="mt-1 text-base font-extrabold text-foreground">
               কৃষি বিপণন অধিদপ্তরের দর
             </h2>
           </div>
-          <span className="rounded-full bg-[#D8F3DC] px-2 py-1 text-[10px] font-bold text-[#2D6A4F]">
+          <span className="rounded-full bg-[#D8F3DC] px-2 py-1 text-xs font-bold text-[#2D6A4F]">
             DAM রিপোর্ট
           </span>
         </div>
@@ -515,7 +604,7 @@ function OfficialPriceList({ prices }: { prices: GovtPrice[] }) {
             >
               <div className="min-w-0">
                 <p className="truncate text-sm font-bold text-foreground">{price.product_name}</p>
-                <p className="mt-0.5 truncate text-[10px] text-muted-foreground">
+                <p className="mt-0.5 truncate text-xs text-muted-foreground">
                   {price.market_name || "ঢাকা সরকারি রিপোর্ট"} · {price.unit || "কেজি"} ·{" "}
                   {dateLabel(price.price_date)}
                 </p>
@@ -529,7 +618,7 @@ function OfficialPriceList({ prices }: { prices: GovtPrice[] }) {
                       : price.price_avg,
                   )}
                 </p>
-                <p className="text-[10px] text-muted-foreground">গড় ৳{toBn(price.price_avg)}</p>
+                <p className="text-xs text-muted-foreground">গড় ৳{toBn(price.price_avg)}</p>
               </div>
             </div>
           ))}
@@ -580,7 +669,7 @@ function PricePulse({
   if (products.length === 0) return null;
 
   return (
-    <section className="px-5 mt-4">
+    <section className="mt-4 px-4 sm:px-6">
       <div className="rounded-2xl bg-card border border-border p-4 shadow-[var(--shadow-card)]">
         <div className="flex items-center justify-between gap-3">
           <div>
@@ -614,7 +703,7 @@ function PricePulse({
                 <div className="flex items-center justify-between gap-2">
                   <span className="truncate text-xs font-bold">{product.name}</span>
                   <span
-                    className={`text-[10px] font-bold ${isSelected ? "text-primary-foreground/80" : product.delta > 0 ? "text-red-600" : product.delta < 0 ? "text-emerald-700" : "text-muted-foreground"}`}
+                    className={`text-xs font-bold ${isSelected ? "text-primary-foreground/80" : product.delta > 0 ? "text-red-600" : product.delta < 0 ? "text-emerald-700" : "text-muted-foreground"}`}
                   >
                     {product.delta > 0 ? "↑" : product.delta < 0 ? "↓" : "—"}{" "}
                     {toBn(Math.abs(product.delta))}
@@ -632,7 +721,7 @@ function PricePulse({
                   ))}
                 </div>
                 <p
-                  className={`mt-2 text-[10px] ${isSelected ? "text-primary-foreground/80" : "text-muted-foreground"}`}
+                  className={`mt-2 text-xs ${isSelected ? "text-primary-foreground/80" : "text-muted-foreground"}`}
                 >
                   সর্বশেষ ৳{toBn(product.latest?.price ?? 0)}
                 </p>
