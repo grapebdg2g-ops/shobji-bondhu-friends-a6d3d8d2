@@ -122,6 +122,26 @@ function VegetableGuidePage() {
       <div className="mx-auto max-w-3xl">
         <CropAdvisoryWidget />
 
+        <div className="mt-4 px-4 sm:px-6">
+          <Link
+            to="/crop-guide"
+            className="flex items-center gap-3 rounded-2xl border border-emerald-200 bg-white p-4 transition active:scale-[0.99]"
+          >
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
+              <BookOpenCheck className="h-5 w-5" />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-sm font-bold text-gray-900">ফসল পরামর্শ</span>
+              <span className="mt-0.5 block text-xs text-gray-500">
+                রোপণ থেকে বিক্রি পর্যন্ত সম্পূর্ণ গাইড
+              </span>
+            </span>
+            <span className="flex items-center text-sm font-semibold text-emerald-600">
+              দেখুন <ChevronRight className="h-4 w-4" />
+            </span>
+          </Link>
+        </div>
+
         <div className="mt-4 flex gap-2 overflow-x-auto px-4 pb-1 no-scrollbar sm:px-6" data-guest-allow>
           {FILTERS.map((f) => (
             <button
@@ -139,7 +159,7 @@ function VegetableGuidePage() {
           ))}
         </div>
 
-        <section className="mt-4 grid gap-3 px-4 sm:px-6 md:grid-cols-2">
+        <section className="mt-4 grid grid-cols-1 gap-3 px-4 sm:px-6 md:grid-cols-2">
           {filtered.map((c) => {
             const risk = RISK_STYLE[c.riskLevel];
             const highProfit = c.roi >= 150;
@@ -149,7 +169,7 @@ function VegetableGuidePage() {
                 key={c.id}
                 to="/vegetable-guide/$slug"
                 params={{ slug: c.id }}
-                className="flex items-center gap-3 rounded-2xl border border-border/70 bg-card p-3 shadow-[var(--shadow-card)] transition hover:border-primary/30 active:scale-[0.98]"
+                className="flex min-w-0 items-center gap-3 rounded-2xl border border-border/70 bg-card p-3 shadow-[var(--shadow-card)] transition hover:border-primary/30 active:scale-[0.98]"
               >
                 <span className="shrink-0 text-4xl">
                   <CropIcon crop={c.id} />
@@ -192,23 +212,6 @@ function VegetableGuidePage() {
           )}
         </section>
 
-        <div className="mt-6 px-4 sm:px-6">
-          <Link
-            to="/crop-guide"
-            className="flex items-center gap-3 rounded-2xl border border-primary/20 bg-primary/5 p-4 transition active:scale-[0.99]"
-          >
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-              <BookOpenCheck className="h-5 w-5" />
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block text-sm font-bold text-gray-900">ফসল পরামর্শ</span>
-              <span className="mt-0.5 block text-xs text-gray-600">
-                আপনার জমির ফসলের ধাপে ধাপে কাজ দেখুন
-              </span>
-            </span>
-            <ChevronRight className="h-5 w-5 shrink-0 text-primary" />
-          </Link>
-        </div>
       </div>
     </main>
   );
