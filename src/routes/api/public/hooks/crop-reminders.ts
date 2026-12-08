@@ -1,4 +1,4 @@
-import { stableTaskId } from "@/lib/task-id";
+import { isTaskDone, resolveLegacyTicks } from "@/lib/task-id";
 import { stageAtDay } from "@/lib/crop-stage";
 import { createFileRoute } from "@tanstack/react-router";
 import { isAuthorizedCronRequest, unauthorizedCronResponse } from "@/lib/cron-auth.server";
@@ -67,6 +67,20 @@ export const Route = createFileRoute("/api/public/hooks/crop-reminders")({
             (r) => `${r.plan_id}::${r.task_id}`,
           ),
         );
+        // Per-plan completion set with old index ticks translated (frozen snapshot).
+        const planDoneCache = new Map<string, Set<string>>();
+        const planDone = (planId: string, cropType: string) => {
+          let set = planDoneCache.get(planId);
+          if (!set) {
+            const prefix = `${planId}::`;
+            set = resolveLegacyTicks(
+              new Set([...done].filter((k) => k.startsWith(prefix)).map((k) => k.slice(prefix.length))),
+              cropType,
+            );
+            planDoneCache.set(planId, set);
+          }
+          return set;
+        };
         const startOfDhakaDay = new Date(`${today}T00:00:00+06:00`).toISOString();
         const { data: sentRows } = plans.length
           ? await supabaseAdmin
@@ -96,11 +110,7 @@ export const Route = createFileRoute("/api/public/hooks/crop-reminders")({
           if (!stage) continue;
           const titles = stage.tasks
             .slice(0, 2)
-            .filter(
-              (t, i) =>
-                !done.has(`${plan.id}::${stage.id}::${i}`) &&
-                !done.has(`${plan.id}::${stableTaskId(stage.id, t.title)}`),
-            )
+            .filter((t) => !isTaskDone(planDone(plan.id, plan.crop_type), stage.id, t.title))
             .map((t) => t.title);
           if (titles.length)
             planTasks.push({

@@ -45,6 +45,7 @@ import {
   harvestStartFor,
   buildSpraySchedule,
   syncSprayReminders,
+  repairSprayReminders,
   type SprayEvent,
 } from "@/lib/spray-schedule";
 import { TOMATO_SPRAY_NOTES } from "@/lib/tomato-spray-schedule";
@@ -84,6 +85,11 @@ export function SprayScheduleSection({
     () => buildSpraySchedule(cropType, plantingDate),
     [cropType, plantingDate],
   );
+  // Old spray reminders (from before the sourced guides) would otherwise keep notifying
+  // with titles the schedule no longer has; replace them once per visit if any exist.
+  useEffect(() => {
+    void repairSprayReminders(userId, planId, cropType, plantingDate, !!isGap).catch(() => {});
+  }, [userId, planId, cropType, plantingDate, isGap]);
   const main = events.filter((e) => e.kind !== "nutrient");
   const nutrients = events.filter((e) => e.kind === "nutrient");
   const [showNutrients, setShowNutrients] = useState(false);
