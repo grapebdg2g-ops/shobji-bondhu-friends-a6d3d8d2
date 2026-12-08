@@ -95,7 +95,13 @@ function groupByDate(items: SessionRow[]) {
   return groups;
 }
 
-export function AiChatView({ sessionId: initialSessionId }: { sessionId?: string }) {
+export function AiChatView({
+  sessionId: initialSessionId,
+  initialInput,
+}: {
+  sessionId?: string;
+  initialInput?: string;
+}) {
   const navigate = useNavigate();
   const { user } = useUser();
   const chat = useServerFn(chatWithAI);
@@ -110,7 +116,7 @@ export function AiChatView({ sessionId: initialSessionId }: { sessionId?: string
   const [saving, setSaving] = useState(false);
 
   const [messages, setMessages] = useState<Msg[]>([WELCOME]);
-  const [input, setInput] = useState("");
+  const [input, setInput] = useState(initialInput ?? "");
   const [loading, setLoading] = useState(false);
   const [suggestions, setSuggestions] = useState<string[]>([]);
 

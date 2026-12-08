@@ -1,8 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { AiChatView } from "@/components/krishi/ai-chat-view";
 
+type ChatSearch = { q?: string };
+
 export const Route = createFileRoute("/ai-bondhu/chat/")({
-  component: () => <AiChatView />,
+  // `q` pre-fills the question box (from the AI hub and home prompt chips); it is never auto-sent.
+  validateSearch: (s: Record<string, unknown>): ChatSearch => {
+    const q = typeof s.q === "string" ? s.q.trim().slice(0, 300) : "";
+    return q ? { q } : {};
+  },
+  component: NewChat,
   head: () => ({
     meta: [
       { title: "নতুন AI চ্যাট — কৃষক বন্ধু" },
@@ -20,3 +27,8 @@ export const Route = createFileRoute("/ai-bondhu/chat/")({
     ],
   }),
 });
+
+function NewChat() {
+  const { q } = Route.useSearch();
+  return <AiChatView initialInput={q} />;
+}

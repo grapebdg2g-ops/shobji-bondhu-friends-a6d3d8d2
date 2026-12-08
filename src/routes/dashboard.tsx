@@ -445,7 +445,7 @@ function AiSolutionsSection() {
               <button
                 key={prompt}
                 type="button"
-                onClick={() => navigate({ to: "/ai-bondhu/chat" })}
+                onClick={() => navigate({ to: "/ai-bondhu/chat", search: { q: prompt } })}
                 className="home-pressable shrink-0 rounded-full bg-white/15 px-3 py-2 text-xs font-semibold text-white ring-1 ring-white/25"
               >
                 {prompt}
