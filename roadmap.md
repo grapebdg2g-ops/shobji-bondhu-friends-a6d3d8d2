@@ -58,6 +58,10 @@
 - [x] Feed one-tap reaction; larger dose/money text; max-w-6xl page width + back button
 - [x] Dec 6 pass: Bangla 404/error pages, hidden-sidebar shadow + focus fix, brand green instead of Facebook blue (messages, friends, profile), weather retry + overlap fix, guest/error states on ask-officer & agri-shops, 44px back buttons, bigger filter chips, missing Bangla labels
 
+## Crop icon replacement (uploaded brief)
+- [ ] Generate 12 replacements and add mishtikumra.webp and dhan.webp in the existing realistic white-background style.
+- [ ] Convert every listed icon to exactly 128×128 WebP, inspect the results, and change no application code.
+
 ## Current request
 - [x] Highlight market prices and farmer social connections; remove planning promotion from introduction
 - [x] Show up to 10 real social posts safely and add contact number (currently 7 real posts)
