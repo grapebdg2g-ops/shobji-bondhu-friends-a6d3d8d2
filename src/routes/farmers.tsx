@@ -116,7 +116,7 @@ function FarmersPage() {
         <BackButton to="/dashboard" className="mb-4" />
         <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="text-[11px] font-extrabold uppercase">কৃষক নেটওয়ার্ক</p>
+            <p className="text-xs font-extrabold uppercase">কৃষক নেটওয়ার্ক</p>
             <h1 className="mt-1 text-2xl font-black">সকল কৃষক</h1>
             <p className="mt-2 max-w-sm text-sm leading-relaxed">
               বাংলাদেশের কৃষকদের খুঁজুন, সংযোগ তৈরি করুন এবং একসঙ্গে চাষাবাদ শিখুন।

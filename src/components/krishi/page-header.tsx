@@ -11,6 +11,7 @@ export function PageHeader({
   title,
   subtitle,
   backTo,
+  backParams,
   onBack,
   backLabel,
   icon,
@@ -21,6 +22,7 @@ export function PageHeader({
   title: ReactNode;
   subtitle?: ReactNode;
   backTo?: LinkProps["to"];
+  backParams?: LinkProps["params"];
   onBack?: () => void;
   backLabel?: string;
   /** Small visual before the title, such as a crop icon. */
@@ -37,7 +39,9 @@ export function PageHeader({
     >
       <div className="mx-auto max-w-3xl">
         <div className="flex items-center gap-3">
-          {(backTo || onBack) && <BackButton to={backTo} onClick={onBack} label={backLabel} />}
+          {(backTo || onBack) && (
+            <BackButton to={backTo} params={backParams} onClick={onBack} label={backLabel} />
+          )}
           {icon}
           <div className="min-w-0 flex-1">
             <h1 className="truncate text-xl font-bold leading-tight">{title}</h1>

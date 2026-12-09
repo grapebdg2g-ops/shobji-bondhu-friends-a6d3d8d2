@@ -1,7 +1,7 @@
+import { PageHeader } from "@/components/krishi/page-header";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowLeft } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useUser } from "@/contexts/user-context";
@@ -116,25 +116,20 @@ function FinancePage() {
   const costPerMon = costPerKg === null ? null : costPerKg * 40;
 
   return (
-    <main className="min-h-screen bg-[#F0FFF4] pb-24 md:max-w-[560px] md:mx-auto">
-      <header
-        className="px-5 pt-8 pb-5 rounded-b-3xl text-white"
-        style={{ background: "var(--gradient-brand)" }}
-      >
-        <Link
-          to="/crop-guide/plan/$planId"
-          params={{ planId }}
-          aria-label="ফিরে যান"
-          className="h-11 w-11 rounded-full bg-white/15 flex items-center justify-center mb-4"
-        >
-          <ArrowLeft className="h-5 w-5" />
-        </Link>
-        <h1 className="text-2xl font-bold inline-flex items-center gap-2">
-          <CropIcon crop={plan.crop_type} /> {plan.crop_type} — পূর্ণ হিসাব
-        </h1>
-      </header>
+    <main className="min-h-screen bg-background pb-28">
+      <PageHeader
+        title={`${plan.crop_type}: পূর্ণ হিসাব`}
+        subtitle="খরচ, ফলন ও লাভ"
+        backTo="/crop-guide/plan/$planId"
+        backParams={{ planId }}
+        icon={
+          <span className="text-3xl">
+            <CropIcon crop={plan.crop_type} />
+          </span>
+        }
+      />
 
-      <section className="px-5 mt-5">
+      <section className="mx-auto mt-5 max-w-3xl px-4 sm:px-6">
         <div className="bg-white rounded-2xl p-4 shadow-sm ring-1 ring-emerald-100 space-y-3">
           <p className="font-bold text-gray-900">জমি ও ফলন</p>
           <div className="grid grid-cols-2 gap-2">
@@ -182,7 +177,7 @@ function FinancePage() {
         </div>
       </section>
 
-      <section className="px-5 mt-4">
+      <section className="mx-auto mt-4 max-w-3xl px-4 sm:px-6">
         <div className="bg-white rounded-2xl p-4 shadow-sm ring-1 ring-emerald-100">
           <p className="font-bold text-gray-900 mb-3">কোন খাতে কত খরচ</p>
           {byCategory.length === 0 ? (
