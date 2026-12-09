@@ -37,7 +37,7 @@ export function CompactFriendItem({ friend }: { friend: DirectMessageRecipient }
               </div>
             )}
           </div>
-          <p className="mt-1.5 w-full truncate text-[10px] font-bold text-[#1C1E21] sm:text-xs">
+          <p className="mt-1.5 w-full truncate text-xs font-bold text-foreground sm:text-xs">
             {friend.name || "কৃষক"}
           </p>
         </Link>
@@ -127,7 +127,7 @@ function DirectMessagePopupContent({
       title="দ্রুত মেসেজ"
       className="mx-auto max-h-[calc(100dvh-0.5rem)] max-w-xl px-3 pb-2 sm:px-4"
     >
-      <div className="flex items-center gap-3 rounded-2xl bg-[#F0F2F5] p-3">
+      <div className="flex items-center gap-3 rounded-2xl bg-muted p-3">
         <div className="h-11 w-11 shrink-0 overflow-hidden rounded-full bg-primary/10 text-lg font-black text-primary">
           {recipient.avatar_url ? (
             <LazyImage
@@ -142,8 +142,8 @@ function DirectMessagePopupContent({
           )}
         </div>
         <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-black text-[#1C1E21]">{recipient.name || "কৃষক"}</p>
-          <p className="truncate text-[11px] text-[#65676B]">
+          <p className="truncate text-sm font-black text-foreground">{recipient.name || "কৃষক"}</p>
+          <p className="truncate text-xs text-muted-foreground">
             {conversation.peerTyping
               ? "লিখছেন..."
               : conversation.peerOnline
@@ -164,13 +164,13 @@ function DirectMessagePopupContent({
 
       {canMessage ? (
         <>
-          <div className="mt-3 max-h-[30dvh] min-h-16 space-y-2 overflow-y-auto overscroll-contain rounded-2xl border border-[#E4E6EB] bg-[#F8FAFC] p-3 sm:max-h-52">
+          <div className="mt-3 max-h-[30dvh] min-h-16 space-y-2 overflow-y-auto overscroll-contain rounded-2xl border border-muted bg-[#F8FAFC] p-3 sm:max-h-52">
             {conversation.loading ? (
               <div className="flex items-center justify-center py-5 text-primary">
                 <Loader2 className="h-5 w-5 animate-spin" />
               </div>
             ) : recentMessages.length === 0 ? (
-              <div className="py-5 text-center text-xs text-[#65676B]">
+              <div className="py-5 text-center text-xs text-muted-foreground">
                 <MessageCircle className="mx-auto mb-2 h-5 w-5 text-primary" />
                 প্রথম মেসেজটি আপনিই পাঠান
               </div>
@@ -183,7 +183,7 @@ function DirectMessagePopupContent({
                     className={`flex ${mine ? "justify-end" : "justify-start"}`}
                   >
                     <div
-                      className={`max-w-[82%] rounded-2xl px-3 py-2 text-xs ${mine ? "rounded-br-md bg-primary text-white" : "rounded-bl-md bg-white text-[#1C1E21] shadow-sm"}`}
+                      className={`max-w-[82%] rounded-2xl px-3 py-2 text-xs ${mine ? "rounded-br-md bg-primary text-white" : "rounded-bl-md bg-white text-foreground shadow-sm"}`}
                     >
                       <p className="whitespace-pre-wrap break-words">{message.body}</p>
                       <span className="mt-1 flex items-center justify-end gap-1 text-[9px] opacity-70">
@@ -205,7 +205,7 @@ function DirectMessagePopupContent({
             )}
           </div>
           {conversation.error && (
-            <p className="mt-2 text-center text-[11px] font-semibold text-red-600">
+            <p className="mt-2 text-center text-xs font-semibold text-red-600">
               মেসেজ সেবা সংযোগ করা যায়নি। আবার চেষ্টা করুন।
             </p>
           )}
@@ -218,7 +218,7 @@ function DirectMessagePopupContent({
               onChange={(event) => setDraft(event.target.value)}
               maxLength={2000}
               placeholder="মেসেজ লিখুন..."
-              className="h-11 min-w-0 flex-1 rounded-full bg-[#F0F2F5] px-4 text-sm text-[#1C1E21] outline-none focus:ring-2 focus:ring-primary/30"
+              className="h-11 min-w-0 flex-1 rounded-full bg-muted px-4 text-sm text-foreground outline-none focus:ring-2 focus:ring-primary/30"
             />
             <button
               type="submit"

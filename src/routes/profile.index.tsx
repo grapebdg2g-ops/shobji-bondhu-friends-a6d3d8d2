@@ -1,3 +1,4 @@
+import { toBn } from "@/lib/bn";
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
@@ -278,7 +279,7 @@ function ProfilePage() {
 
   if (!full) {
     return (
-      <main className="flex min-h-screen flex-col items-center justify-center bg-[#F0F2F5] p-4 text-center">
+      <main className="flex min-h-screen flex-col items-center justify-center bg-background p-4 text-center">
         <div className="rounded-3xl bg-white p-8 shadow-sm border border-emerald-50">
           <h2 className="text-xl font-black text-gray-900">প্রোফাইল পাওয়া যায়নি</h2>
           <p className="mt-2 text-sm text-gray-500">আপনার প্রোফাইল তথ্য লোড করতে সমস্যা হয়েছে।</p>
@@ -296,7 +297,7 @@ function ProfilePage() {
   const roleLabel = full.role === "expert" ? "বিশেষজ্ঞ" : "কৃষক";
 
   return (
-    <main className="min-h-screen bg-[#F0F2F5] pb-24">
+    <main className="min-h-screen bg-background pb-24">
       <header className="bg-white">
         <div className="relative h-32 overflow-hidden bg-gray-100 sm:h-44 group">
           {full.cover_url ? (
@@ -373,7 +374,7 @@ function ProfilePage() {
                 type="button"
                 onClick={() => fileRef.current?.click()}
                 aria-label="ছবি পরিবর্তন"
-                className="absolute bottom-0 right-0 flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-[#E4E6EB] text-[#1C1E21] shadow-sm transition hover:bg-[#D8DADF]"
+                className="absolute bottom-0 right-0 flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-muted text-foreground shadow-sm transition hover:bg-border"
               >
                 <Camera className="h-4 w-4" />
               </button>
@@ -395,17 +396,17 @@ function ProfilePage() {
               <button
                 type="button"
                 onClick={() => setEditOpen(true)}
-                className="flex h-10 items-center gap-1.5 rounded-lg bg-[#E4E6EB] px-3 text-xs font-extrabold text-[#1C1E21] transition hover:bg-[#D8DADF]"
+                className="flex h-10 items-center gap-1.5 rounded-lg bg-muted px-3 text-xs font-extrabold text-foreground transition hover:bg-border"
               >
                 <Edit3 className="h-4 w-4" /> সম্পাদনা
               </button>
             </div>
           </div>
 
-          <h1 className="mt-3 text-2xl font-black tracking-tight text-[#1C1E21]">
+          <h1 className="mt-3 text-2xl font-black tracking-tight text-foreground">
             {full.name || "কৃষক"}
           </h1>
-          <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-[#65676B]">
+          <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
             <span className="inline-flex items-center gap-1">
               <MapPin className="h-3.5 w-3.5" />
               {full.district || "বাংলাদেশ"}
@@ -416,10 +417,10 @@ function ProfilePage() {
             </span>
           </div>
           {full.bio && (
-            <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#65676B]">{full.bio}</p>
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">{full.bio}</p>
           )}
 
-          <div className="mt-4 grid grid-cols-4 divide-x divide-[#DADDE1] rounded-xl border border-[#E4E6EB] bg-[#F7F8FA] py-2 text-center">
+          <div className="mt-4 grid grid-cols-4 divide-x divide-border rounded-xl border border-muted bg-muted/50 py-2 text-center">
             <ProfileMetric value={counts.posts} label="পোস্ট" />
             <ProfileMetric value={counts.exchanges} label="বিনিময়" />
             <ProfileMetric value={counts.prices} label="দাম" />
@@ -432,7 +433,7 @@ function ProfilePage() {
 
       <FriendsPreview userId={full.id} />
 
-      <section className="mx-auto mt-3 max-w-3xl border-y border-[#DADDE1] bg-white px-4 py-3 shadow-sm sm:rounded-xl sm:border sm:px-6">
+      <section className="mx-auto mt-3 max-w-3xl border-y border-border bg-white px-4 py-3 shadow-sm sm:rounded-xl sm:border sm:px-6">
         <div className="flex items-center gap-3">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-primary/10 ring-1 ring-black/5">
             {full.avatar_url ? (
@@ -444,25 +445,25 @@ function ProfilePage() {
           <button
             type="button"
             onClick={() => setCreatePostOpen(true)}
-            className="flex h-10 min-w-0 flex-1 items-center rounded-full bg-[#F0F2F5] px-4 text-left text-[15px] text-[#65676B] transition hover:bg-[#E4E6EB]"
+            className="flex h-10 min-w-0 flex-1 items-center rounded-full bg-muted px-4 text-left text-[15px] text-muted-foreground transition hover:bg-muted"
           >
             {full.name || "কৃষক"}, আপনি কী ভাবছেন?
           </button>
         </div>
-        <div className="mt-3 flex gap-1 border-t border-[#E4E6EB] pt-2">
+        <div className="mt-3 flex gap-1 border-t border-muted pt-2">
           <button
             type="button"
             onClick={() => setCreatePostOpen(true)}
-            className="flex flex-1 items-center justify-center gap-2 rounded-lg py-2 text-[13px] font-semibold text-[#65676B] transition hover:bg-[#F2F2F2]"
+            className="flex flex-1 items-center justify-center gap-2 rounded-lg py-2 text-[13px] font-semibold text-muted-foreground transition hover:bg-muted"
           >
-            <Camera className="h-5 w-5 text-[#F3425F]" />
+            <Camera className="h-5 w-5 text-primary" />
             <span>ছবি/ভিডিও</span>
           </button>
-          <div className="my-2 w-[1px] bg-[#E4E6EB]" />
+          <div className="my-2 w-[1px] bg-muted" />
           <button
             type="button"
             onClick={() => setCreatePostOpen(true)}
-            className="flex flex-1 items-center justify-center gap-2 rounded-lg py-2 text-[13px] font-semibold text-[#65676B] transition hover:bg-[#F2F2F2]"
+            className="flex flex-1 items-center justify-center gap-2 rounded-lg py-2 text-[13px] font-semibold text-muted-foreground transition hover:bg-muted"
           >
             <Edit3 className="h-5 w-5 text-primary" />
             <span>পোস্ট লিখুন</span>
@@ -470,7 +471,7 @@ function ProfilePage() {
         </div>
       </section>
 
-      <section className="mx-auto mt-3 max-w-3xl border-y border-[#DADDE1] bg-white px-4 pt-1 sm:rounded-xl sm:border sm:px-6">
+      <section className="mx-auto mt-3 max-w-3xl border-y border-border bg-white px-4 pt-1 sm:rounded-xl sm:border sm:px-6">
         <div className="flex gap-1 overflow-x-auto">
           {(
             [
@@ -483,7 +484,7 @@ function ProfilePage() {
             <button
               key={k}
               onClick={() => setTab(k)}
-              className={`min-w-fit flex-1 border-b-2 px-2 py-3 text-xs font-extrabold transition whitespace-nowrap ${tab === k ? "border-primary text-primary" : "border-transparent text-[#65676B] hover:bg-[#F0F2F5]"}`}
+              className={`min-w-fit flex-1 border-b-2 px-2 py-3 text-xs font-extrabold transition whitespace-nowrap ${tab === k ? "border-primary text-primary" : "border-transparent text-muted-foreground hover:bg-muted"}`}
             >
               {label}
             </button>
@@ -576,11 +577,11 @@ function ProfileMetric({
   return (
     <span className="flex min-w-0 flex-col items-center justify-center px-1">
       <span
-        className={`text-lg font-black leading-tight ${accent ? "text-primary" : "text-[#1C1E21]"}`}
+        className={`text-lg font-black leading-tight ${accent ? "text-primary" : "text-foreground"}`}
       >
-        {value}
+        {typeof value === "number" ? toBn(value) : value}
       </span>
-      <span className="mt-0.5 truncate text-[10px] font-bold text-[#65676B]">{label}</span>
+      <span className="mt-0.5 truncate text-xs font-bold text-muted-foreground">{label}</span>
     </span>
   );
 }
@@ -720,7 +721,7 @@ function EditProfileSheet({
             value={profile.phone ?? ""}
             className="w-full h-11 px-3 rounded-xl border border-input bg-muted text-sm text-muted-foreground"
           />
-          <p className="text-[11px] text-muted-foreground mt-1">ফোন নম্বর পরিবর্তন করা যাবে না</p>
+          <p className="text-xs text-muted-foreground mt-1">ফোন নম্বর পরিবর্তন করা যাবে না</p>
         </Field>
 
         <button
@@ -824,7 +825,7 @@ function MyPostsTab({ userId, onChange }: { userId: string; onChange: (d: number
                   />
                 )}
               </div>
-              <div className="flex items-center justify-between mt-2 text-[11px] text-muted-foreground">
+              <div className="flex items-center justify-between mt-2 text-xs text-muted-foreground">
                 <span>
                   👍 {p.likes_count} · 💬 {p.comments_count}
                   {p.crop_tag ? ` · 🌾 ${p.crop_tag}` : ""}
@@ -994,7 +995,7 @@ function MyExchangesTab({ userId, onChange }: { userId: string; onChange: (d: nu
               </p>
             </div>
             <span
-              className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${e.is_active ? "bg-emerald-100 text-emerald-700" : "bg-muted text-muted-foreground"}`}
+              className={`text-xs font-bold px-2 py-0.5 rounded-full ${e.is_active ? "bg-emerald-100 text-emerald-700" : "bg-muted text-muted-foreground"}`}
             >
               {e.is_active ? "সক্রিয়" : "নিষ্ক্রিয়"}
             </span>
@@ -1078,13 +1079,13 @@ function MyPricesTab({ userId, onChange }: { userId: string; onChange: (d: numbe
         <li key={p.id} className="flex items-center gap-3 px-3 py-2.5">
           <div className="flex-1 min-w-0">
             <p className="text-sm font-bold text-foreground truncate">{p.product_name}</p>
-            <p className="text-[11px] text-muted-foreground truncate">
+            <p className="text-xs text-muted-foreground truncate">
               {p.market_name} · {new Date(p.created_at).toLocaleDateString("bn-BD")}
             </p>
           </div>
           <div className="text-right shrink-0">
             <p className="text-sm font-bold text-primary">৳{p.price}</p>
-            <p className="text-[10px] text-muted-foreground">/{p.unit}</p>
+            <p className="text-xs text-muted-foreground">/{p.unit}</p>
           </div>
           <button
             type="button"

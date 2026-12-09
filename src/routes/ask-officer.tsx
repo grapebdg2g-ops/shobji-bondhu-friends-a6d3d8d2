@@ -1,8 +1,8 @@
+import { PageHeader } from "@/components/krishi/page-header";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
-  ArrowLeft,
   BadgeCheck,
   Camera,
   CheckCircle2,
@@ -11,6 +11,7 @@ import {
   Send,
   Trash2,
   X,
+  Plus,
 } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
@@ -111,29 +112,16 @@ function AskOfficerPage() {
     navigate({ search: openId === id ? {} : { q: id }, replace: true });
 
   return (
-    <main className="min-h-screen bg-[#F0FFF4] pb-24 md:max-w-[640px] md:mx-auto">
-      <header
-        className="px-5 pt-8 pb-5 rounded-b-3xl text-white"
-        style={{ background: "var(--gradient-brand)" }}
-      >
-        <Link
-          to="/dashboard"
-          aria-label="ফিরে যান"
-          className="h-11 w-11 rounded-full bg-white/15 flex items-center justify-center mb-4"
-        >
-          <ArrowLeft className="h-5 w-5" />
-        </Link>
-        <h1 className="text-2xl font-bold">কৃষি কর্মকর্তাকে প্রশ্ন করুন</h1>
-        <p className="text-sm text-white/80 mt-1">
-          ফসলের সমস্যা লিখুন, ছবি দিন। যাচাইকৃত কৃষি কর্মকর্তা ও বিশেষজ্ঞরা উত্তর দেবেন।
-        </p>
+    <main className="min-h-screen bg-background pb-28">
+      <PageHeader title="কৃষি কর্মকর্তাকে প্রশ্ন" subtitle="যাচাইকৃত কর্মকর্তা ও বিশেষজ্ঞরা উত্তর দেবেন" backTo="/dashboard">
         <button
           onClick={() => setAsking(true)}
-          className="mt-4 w-full rounded-full bg-white py-2.5 text-sm font-extrabold text-[#1B4332]"
+          className="flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full bg-white text-sm font-extrabold text-primary"
         >
-          + নতুন প্রশ্ন করুন
+          <Plus className="h-4 w-4" /> নতুন প্রশ্ন করুন
         </button>
-      </header>
+      </PageHeader>
+      <div className="mx-auto max-w-3xl">
 
       <div className="px-5 mt-4 flex gap-2">
         {(
@@ -191,6 +179,7 @@ function AskOfficerPage() {
       </section>
 
       {asking && user && <AskSheet userId={user.id} onClose={() => setAsking(false)} />}
+      </div>
     </main>
   );
 }
@@ -307,10 +296,10 @@ function QuestionCard({
                   <BadgeCheck className="h-4 w-4" /> {a.answerer_name}
                 </p>
                 {a.answerer_title && (
-                  <p className="text-[11px] text-emerald-800">{a.answerer_title}</p>
+                  <p className="text-xs text-emerald-800">{a.answerer_title}</p>
                 )}
                 <p className="mt-1 text-sm text-gray-800 whitespace-pre-wrap">{a.body}</p>
-                <div className="mt-1 flex items-center text-[11px] text-gray-500">
+                <div className="mt-1 flex items-center text-xs text-gray-500">
                   {formatBnDate(a.created_at)}
                   {(a.user_id === myId || canModerate) && (
                     <button onClick={() => removeAnswer(a.id)} className="ml-auto text-rose-600">

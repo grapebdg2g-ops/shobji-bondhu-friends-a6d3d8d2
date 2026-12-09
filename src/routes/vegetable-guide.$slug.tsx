@@ -63,7 +63,7 @@ export const Route = createFileRoute("/vegetable-guide/$slug")({
       <div>
         <p className="text-gray-700 mb-3">ফসল পাওয়া যায়নি</p>
         <Link to="/vegetable-guide" className="text-emerald-600 font-semibold">
-          ← গাইডে ফিরুন
+          গাইডে ফিরুন
         </Link>
       </div>
     </div>
@@ -219,7 +219,7 @@ function CropDetailPage() {
       <div className="fixed bottom-16 md:bottom-0 left-0 right-0 md:max-w-[560px] md:left-1/2 md:-translate-x-1/2 bg-white border-t border-gray-200 px-3 py-2.5 flex gap-2 z-30">
         <Link
           to="/crop-guide"
-          className="flex-1 flex flex-col items-center bg-emerald-600 text-white rounded-xl py-2 text-[11px] font-semibold"
+          className="flex-1 flex flex-col items-center bg-emerald-600 text-white rounded-xl py-2 text-xs font-semibold"
         >
           <ClipboardList className="mb-0.5 h-4 w-4" />
           চাষের গাইড
@@ -227,14 +227,14 @@ function CropDetailPage() {
         <Link
           to="/ai-bondhu/calculator"
           search={{ crop: crop.id } as never}
-          className="flex-1 flex flex-col items-center bg-amber-500 text-white rounded-xl py-2 text-[11px] font-semibold"
+          className="flex-1 flex flex-col items-center bg-amber-500 text-white rounded-xl py-2 text-xs font-semibold"
         >
           <FlaskConical className="mb-0.5 h-4 w-4" />
           সার হিসাব
         </Link>
         <Link
           to="/prices"
-          className="flex-1 flex flex-col items-center bg-white text-emerald-800 ring-1 ring-emerald-200 rounded-xl py-2 text-[11px] font-semibold"
+          className="flex-1 flex flex-col items-center bg-white text-emerald-800 ring-1 ring-emerald-200 rounded-xl py-2 text-xs font-semibold"
         >
           <BarChart3 className="mb-0.5 h-4 w-4" />
           বাজার দর
@@ -259,7 +259,7 @@ function Stat({ icon: Icon, top, bottom }: { icon: LucideIcon; top: string; bott
   return (
     <div className="bg-white/15 rounded-xl py-2 px-1 ring-1 ring-white/15">
       <Icon className="mx-auto h-5 w-5" strokeWidth={2} />
-      <div className="text-[11px] font-bold mt-0.5 leading-tight">{top}</div>
+      <div className="text-xs font-bold mt-0.5 leading-tight">{top}</div>
       <div className="text-[9px] text-white/80 leading-tight">{bottom}</div>
     </div>
   );
@@ -324,15 +324,15 @@ function FinancialSection({ crop }: { crop: CropData }) {
         <p className="text-xs font-semibold text-white/90">বিঘা প্রতি আনুমানিক লাভ</p>
         <div className="grid grid-cols-3 gap-2 mt-3 text-center">
           <div>
-            <p className="text-[10px] text-white/80">সর্বনিম্ন</p>
+            <p className="text-xs text-white/80">সর্বনিম্ন</p>
             <p className="text-base font-bold">{fmtBdt(crop.profitMin)}</p>
           </div>
           <div className="border-x border-white/30">
-            <p className="text-[10px] text-white/80">সর্বোচ্চ</p>
+            <p className="text-xs text-white/80">সর্বোচ্চ</p>
             <p className="text-base font-bold">{fmtBdt(crop.profitMax)}</p>
           </div>
           <div>
-            <p className="text-[10px] text-white/80">গড়</p>
+            <p className="text-xs text-white/80">গড়</p>
             <p className="text-base font-bold">{fmtBdt(avg)}</p>
           </div>
         </div>
@@ -340,7 +340,7 @@ function FinancialSection({ crop }: { crop: CropData }) {
           <span className="text-xs">ROI</span>
           <span className="text-lg font-bold">
             {toBn(crop.roi)}%{" "}
-            <span className="text-[10px] font-normal">
+            <span className="text-xs font-normal">
               (বিনিয়োগের {(crop.roi / 100).toFixed(1).replace(/\d/g, (d) => "০১২৩৪৫৬৭৮৯"[+d])} গুণ)
             </span>
           </span>
@@ -416,7 +416,7 @@ function FinancialSection({ crop }: { crop: CropData }) {
               );
             })}
           </div>
-          <div className="flex gap-3 mt-2 text-[10px] text-gray-600">
+          <div className="flex gap-3 mt-2 text-xs text-gray-600">
             <Legend dot="bg-emerald-500">ভালো দাম</Legend>
             <Legend dot="bg-amber-400">সংগ্রহ</Legend>
             <Legend dot="bg-violet-500">রোপণ</Legend>
@@ -496,7 +496,7 @@ function SeasonSection({ crop }: { crop: CropData }) {
             );
           })}
         </div>
-        <div className="flex gap-3 mt-2 text-[10px] text-gray-600">
+        <div className="flex gap-3 mt-2 text-xs text-gray-600">
           <Legend dot="bg-emerald-500">রোপণ</Legend>
           <Legend dot="bg-amber-500">সংগ্রহ</Legend>
           <Legend dot="bg-emerald-100 ring-1 ring-emerald-300">বৃদ্ধি</Legend>
@@ -572,14 +572,14 @@ function VarietiesSection({ crop }: { crop: CropData }) {
               return (
                 <div key={v.name} className="border border-gray-100 rounded-xl p-3 relative">
                   {isBest && (
-                    <span className="absolute -top-2 right-3 bg-amber-400 text-amber-900 text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-0.5">
+                    <span className="absolute -top-2 right-3 bg-amber-400 text-amber-900 text-xs font-bold px-2 py-0.5 rounded-full flex items-center gap-0.5">
                       <Star className="h-3 w-3 fill-current" /> সুপারিশকৃত
                     </span>
                   )}
                   <div className="flex justify-between items-start">
                     <p className="font-bold text-gray-900">{v.name}</p>
                     <span
-                      className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${VARIETY_BADGE[v.type]}`}
+                      className={`text-xs font-bold px-2 py-0.5 rounded-full ${VARIETY_BADGE[v.type]}`}
                     >
                       {v.type}
                     </span>
@@ -678,7 +678,7 @@ function SoilSection({ crop }: { crop: CropData }) {
             style={{ left: `${Math.min(95, Math.max(0, pct))}%` }}
           />
         </div>
-        <div className="flex justify-between text-[10px] text-gray-500 mt-0.5">
+        <div className="flex justify-between text-xs text-gray-500 mt-0.5">
           <span>৪</span>
           <span>৭</span>
           <span>১০</span>
@@ -687,7 +687,7 @@ function SoilSection({ crop }: { crop: CropData }) {
 
       <div className="mt-4 grid grid-cols-2 gap-2">
         <div className="bg-blue-50 rounded-xl p-3">
-          <p className="text-[10px] font-semibold text-blue-700">পানির প্রয়োজন</p>
+          <p className="text-xs font-semibold text-blue-700">পানির প্রয়োজন</p>
           <p className="text-sm font-bold text-blue-900 mt-1">
             <span className="inline-flex items-center gap-1">
               {Array.from({ length: crop.waterRequirement === "বেশি" ? 3 : crop.waterRequirement === "মাঝারি" ? 2 : 1 }).map((_, i) => (
@@ -698,7 +698,7 @@ function SoilSection({ crop }: { crop: CropData }) {
           </p>
         </div>
         <div className="bg-emerald-50 rounded-xl p-3">
-          <p className="text-[10px] font-semibold text-emerald-700">সেচ প্রয়োজন</p>
+          <p className="text-xs font-semibold text-emerald-700">সেচ প্রয়োজন</p>
           <p className="text-sm font-bold text-emerald-900 mt-1">
             {crop.irrigationNeeded ? "হ্যাঁ, লাগবে" : "প্রয়োজন নেই"}
           </p>
@@ -726,7 +726,7 @@ function StagesSection({ crop }: { crop: CropData }) {
                 <span className="text-xl">{s.icon}</span>
                 <div className="flex-1">
                   <p className="text-sm font-bold text-gray-900">{s.name}</p>
-                  <p className="text-[10px] text-gray-500">
+                  <p className="text-xs text-gray-500">
                     দিন {toBn(s.startDay)}–{toBn(s.endDay)}
                   </p>
                 </div>
@@ -901,7 +901,7 @@ function StageTaskRow({
   return (
     <div className="text-xs">
       <p className="font-semibold text-gray-800">• {task.title}</p>
-      {task.timing && <p className="text-[11px] text-emerald-700 pl-3">⏱ {task.timing}</p>}
+      {task.timing && <p className="text-xs text-emerald-700 pl-3">⏱ {task.timing}</p>}
       {task.desc && <p className="text-gray-600 mt-0.5 pl-3">{task.desc}</p>}
       {has && (
         <button

@@ -487,7 +487,7 @@ export function AiChatView({
         {(["আজ", "গতকাল", "এই সপ্তাহ", "পুরনো"] as const).map((label) =>
           grouped[label].length ? (
             <div key={label} className="mt-3">
-              <div className="px-2 text-[10px] font-semibold text-gray-500 tracking-wider uppercase mb-1">
+              <div className="px-2 text-xs font-semibold text-gray-500 tracking-wider uppercase mb-1">
                 {label}
               </div>
               {grouped[label].map((s) => {
@@ -610,7 +610,7 @@ export function AiChatView({
           </button>
           <div className="min-w-0 flex-1">
             <h1 className="font-bold text-sm sm:text-base truncate">{title}</h1>
-            <p className="text-[10px] sm:text-[11px] text-gray-500 truncate">
+            <p className="text-xs text-gray-500 truncate">
               আপনার AI কৃষি সহকারী
             </p>
           </div>
@@ -655,7 +655,7 @@ export function AiChatView({
                 {m.content}
               </div>
               {m.role === "assistant" && (
-                <div className="mt-1 ml-1 flex items-center gap-2 text-[11px] text-gray-500">
+                <div className="mt-1 ml-1 flex items-center gap-2 text-xs text-gray-500">
                   <SpeakButton id={`ai-chat-${i}-${m.content.length}`} text={m.content} compact />
                   <span className="rounded-full bg-gray-100 px-2 py-0.5">
                     {m.source === "cache" ? "সংরক্ষিত উত্তর" : "AI উত্তর"}
@@ -707,7 +707,7 @@ export function AiChatView({
                 <button
                   key={i}
                   onClick={() => sendText(s)}
-                  className="shrink-0 text-[11px] sm:text-xs px-3 py-1.5 rounded-full bg-[#2D6A4F]/10 text-[#2D6A4F] border border-[#2D6A4F]/20 hover:bg-[#2D6A4F]/20 active:scale-95 transition"
+                  className="shrink-0 text-xs px-3 py-1.5 rounded-full bg-[#2D6A4F]/10 text-[#2D6A4F] border border-[#2D6A4F]/20 hover:bg-[#2D6A4F]/20 active:scale-95 transition"
                 >
                   {s}
                 </button>

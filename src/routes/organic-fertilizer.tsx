@@ -1,7 +1,7 @@
+import { PageHeader } from "@/components/krishi/page-header";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import {
-  ArrowLeft,
   ExternalLink,
   ChevronDown,
   Sprout,
@@ -26,6 +26,14 @@ import { UNIT_LABEL, UNIT_TO_SHOTOK, type Unit } from "@/data/fertilizer-guide";
 import { MASTER_CROP_LABELS } from "@/lib/crop-options";
 import { toBn } from "@/lib/bn";
 import { useOrganicGuideVideos } from "@/hooks/use-organic-guide-videos";
+
+const NUTRIENT_LABEL: Record<string, string> = {
+  nitrogen: "নাইট্রোজেন (N)",
+  phosphorus: "ফসফরাস (P)",
+  potassium: "পটাশ (K)",
+  sulfur: "সালফার (S)",
+  organicCarbon: "জৈব কার্বন",
+};
 
 export const Route = createFileRoute("/organic-fertilizer")({
   component: OrganicFertilizerPage,
@@ -88,25 +96,17 @@ function OrganicFertilizerPage() {
       : (item.videoLinks ?? []);
 
   return (
-    <main className="min-h-screen bg-[#F0FFF4] md:max-w-[560px] md:mx-auto pb-20">
-      {/* Header */}
-      <header
-        className="px-5 pt-8 pb-8 rounded-b-3xl"
-        style={{ background: "var(--gradient-brand)" }}
-      >
-        <button
-          onClick={() => navigate({ to: "/dashboard" })}
-          className="h-11 w-11 rounded-full bg-white/15 flex items-center justify-center text-white"
-          aria-label="ফিরে যান"
-        >
-          <ArrowLeft className="h-5 w-5" />
-        </button>
-        <h1 className="mt-4 text-2xl font-bold text-white">জৈব কর্নার</h1>
-        <p className="text-sm text-white/85 mt-1">নিজে জমির জৈব সার নিজেই উৎপাদন করুন</p>
-      </header>
+    <main className="min-h-screen bg-background pb-28">
+      <PageHeader
+        overlap
+        title="জৈব কর্নার"
+        subtitle="নিজের জমির জৈব সার নিজেই তৈরি করুন"
+        onBack={() => navigate({ to: "/dashboard" })}
+      />
+      <div className="mx-auto max-w-3xl">
 
       {/* Tabs */}
-      <nav className="-mt-4 mb-4 sticky top-0 z-10 bg-[#F0FFF4]/95 backdrop-blur">
+      <nav className="-mt-4 mb-4 sticky top-0 z-10 bg-background/95 backdrop-blur">
         <div className="overflow-x-auto no-scrollbar">
           <ul className="flex gap-1 px-3 py-2 min-w-max">
             {TABS.map((t) => {
@@ -203,7 +203,7 @@ function OrganicFertilizerPage() {
                     </span>
                     <div className="flex-1 min-w-0">
                       <div className="text-sm font-semibold text-gray-900 truncate">{v.title}</div>
-                      <div className="text-[11px] text-gray-500">
+                      <div className="text-xs text-gray-500">
                         {v.source}
                         {v.duration ? ` • ${v.duration}` : ""}
                       </div>
@@ -261,6 +261,7 @@ function OrganicFertilizerPage() {
           </ul>
         </div>
       </section>
+      </div>
     </main>
   );
 }
@@ -294,7 +295,7 @@ function InfoCard({ item }: { item: any }) {
           <div className="grid grid-cols-3 gap-2">
             {Object.entries(item.nutrientContent).map(([k, v]) => (
               <div key={k} className="bg-gray-50 rounded-lg p-2 text-center">
-                <div className="text-[10px] text-gray-500 uppercase">{k.slice(0, 1)}</div>
+                <div className="text-xs text-gray-500">{NUTRIENT_LABEL[k] ?? k}</div>
                 <div className="text-xs font-bold text-gray-900">{String(v)}</div>
               </div>
             ))}
@@ -412,7 +413,7 @@ function Recipes({ recipes, color }: { recipes: any[]; color: string }) {
                   {r.steps.map((s: string, i: number) => (
                     <li key={s} className="flex gap-2 text-sm text-gray-800">
                       <span
-                        className="h-5 w-5 rounded-full flex items-center justify-center text-[11px] font-bold text-white shrink-0"
+                        className="h-5 w-5 rounded-full flex items-center justify-center text-xs font-bold text-white shrink-0"
                         style={{ background: color }}
                       >
                         {i + 1}
@@ -629,7 +630,7 @@ function Card({
 
 function Chip({ children }: { children: React.ReactNode }) {
   return (
-    <span className="text-[11px] bg-gray-100 text-gray-700 px-2 py-0.5 rounded-full">
+    <span className="text-xs bg-gray-100 text-gray-700 px-2 py-0.5 rounded-full">
       {children}
     </span>
   );

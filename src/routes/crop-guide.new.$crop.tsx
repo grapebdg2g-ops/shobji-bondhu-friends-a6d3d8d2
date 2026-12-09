@@ -1,7 +1,9 @@
 import { CropIcon } from "@/components/krishi/crop-icon";
 import { createFileRoute, Link, useNavigate, notFound } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowLeft, CalendarIcon } from "lucide-react";
+import { CalendarIcon } from "lucide-react";
+import { PageHeader } from "@/components/krishi/page-header";
+import { toBn } from "@/lib/bn";
 import { FARMING_STAGES } from "@/data/farming-guide";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -40,7 +42,7 @@ export const Route = createFileRoute("/crop-guide/new/$crop")({
       <div>
         <p className="text-gray-700 mb-3">ফসল পাওয়া যায়নি</p>
         <Link to="/crop-guide" className="text-emerald-600 font-semibold">
-          ← ফিরুন
+          ফসলের তালিকায় ফিরুন
         </Link>
       </div>
     </div>
@@ -122,32 +124,19 @@ function NewCropPlan() {
   }
 
   return (
-    <main className="min-h-screen bg-[#F0FFF4] pb-24 md:max-w-[560px] md:mx-auto">
-      <header
-        className="px-5 pt-8 pb-6 rounded-b-3xl text-white"
-        style={{ background: "var(--gradient-brand)" }}
-      >
-        <div className="flex items-center gap-4 mb-3">
-          <Link
-            to="/crop-guide"
-            aria-label="ফিরে যান"
-            className="h-11 w-11 rounded-full bg-white/15 flex items-center justify-center"
-          >
-            <ArrowLeft className="h-5 w-5" />
-          </Link>
-        </div>
-        <div className="flex items-center gap-3">
-          <span className="text-4xl">
+    <main className="min-h-screen bg-background pb-28">
+      <PageHeader
+        title={crop}
+        subtitle={guide.season}
+        backTo="/crop-guide"
+        icon={
+          <span className="text-3xl">
             <CropIcon crop={crop} />
           </span>
-          <div>
-            <h1 className="text-2xl font-bold">{crop}</h1>
-            <p className="text-sm text-white/85">{guide.season}</p>
-          </div>
-        </div>
-      </header>
+        }
+      />
 
-      <section className="px-5 mt-6">
+      <section className="mx-auto mt-6 max-w-3xl px-4 sm:px-6">
         <div className="bg-white rounded-2xl p-5 shadow-sm ring-1 ring-gray-100">
           <h2 className="font-bold text-gray-900 mb-1">কবে রোপণ করেছেন / করবেন?</h2>
           <p className="text-xs text-gray-500 mb-4">রোপণের তারিখ বেছে নিন (আজ ডিফল্ট)</p>
@@ -205,7 +194,7 @@ function NewCropPlan() {
 
           <div className="mt-4 text-xs text-gray-600 space-y-1">
             <p>
-              • মোট চক্র: <strong>{guide.totalDays} দিন</strong>
+              • মোট চক্র: <strong>{toBn(guide.totalDays)} দিন</strong>
             </p>
             <p>
               • আনুমানিক ফলন: <strong>{guide.yield}</strong>

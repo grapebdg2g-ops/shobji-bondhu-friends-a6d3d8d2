@@ -1,6 +1,6 @@
+import { PageHeader } from "@/components/krishi/page-header";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import {
-  ArrowLeft,
   Bell,
   Check,
   CheckCheck,
@@ -76,34 +76,24 @@ function NotificationsPage() {
   };
 
   return (
-    <main className="min-h-screen bg-background pb-20">
-      <header
-        className="px-4 pt-10 pb-5 rounded-b-3xl"
-        style={{ background: "var(--gradient-brand)" }}
-      >
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <button
-              onClick={() => navigate({ to: "/dashboard" })}
-              aria-label="ফিরে যান"
-              className="home-pressable flex h-11 w-11 items-center justify-center rounded-full bg-white/15 ring-2 ring-white/20"
-            >
-              <ArrowLeft className="h-5 w-5 text-white" />
-            </button>
-            <h1 className="text-xl font-bold text-white">বিজ্ঞপ্তি</h1>
-          </div>
-          {unreadCount > 0 && (
+    <main className="min-h-screen bg-background pb-28">
+      <PageHeader
+        title="বিজ্ঞপ্তি"
+        onBack={() => navigate({ to: "/dashboard" })}
+        action={
+          unreadCount > 0 ? (
             <button
               onClick={markAllRead}
-              className="home-pressable flex min-h-11 items-center gap-1.5 rounded-full bg-white/15 px-3 text-xs font-semibold text-white ring-2 ring-white/20"
+              data-guest-allow
+              className="home-pressable flex min-h-10 items-center gap-1.5 rounded-full bg-white/15 px-3 text-xs font-semibold text-white"
             >
               <CheckCheck className="h-4 w-4" /> সব পঠিত
             </button>
-          )}
-        </div>
-      </header>
+          ) : undefined
+        }
+      />
 
-      <section className="px-4 mt-4 space-y-2">
+      <section className="mx-auto mt-4 max-w-3xl space-y-2 px-4 sm:px-6">
         {loading ? (
           <div className="py-10">
             <LoadingSpinner />
@@ -176,7 +166,7 @@ function NotifRow({
         <div className="flex-1 min-w-0">
           <div className="flex items-center justify-between gap-2">
             <p className="text-sm font-bold text-foreground truncate">{n.title}</p>
-            <span className="text-[10px] text-muted-foreground shrink-0">
+            <span className="text-xs text-muted-foreground shrink-0">
               {timeAgo(n.created_at)}
             </span>
           </div>

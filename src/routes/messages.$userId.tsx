@@ -98,7 +98,7 @@ function DirectMessagePage() {
 
   if (!profile && !profileLoading) {
     return (
-      <main className="flex min-h-[calc(100dvh-4rem)] items-center justify-center bg-[#F0FFF4] px-6 pb-6 text-center">
+      <main className="flex min-h-[calc(100dvh-4rem)] items-center justify-center bg-background px-6 pb-6 text-center">
         <div>
           <MessageCircle className="mx-auto h-10 w-10 text-primary" />
           <h1 className="mt-3 font-black">কৃষক খুঁজে পাওয়া যায়নি</h1>
@@ -115,13 +115,13 @@ function DirectMessagePage() {
 
   const displayName = profile?.name || "কৃষক";
   return (
-    <main className="flex min-h-[calc(100dvh-4rem)] flex-col bg-[#F0FFF4]">
-      <header className="flex items-center gap-3 border-b border-[#E4E6EB] bg-white px-3 py-2.5 shadow-sm sm:px-5">
+    <main className="flex min-h-[calc(100dvh-4rem)] flex-col bg-background">
+      <header className="flex items-center gap-3 border-b border-muted bg-white px-3 py-2.5 shadow-sm sm:px-5">
         <button
           type="button"
           onClick={() => navigate({ to: "/messages" })}
           aria-label="মেসেজ তালিকায় ফিরুন"
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full hover:bg-[#F0F2F5]"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full hover:bg-muted"
         >
           <ArrowLeft className="h-5 w-5" />
         </button>
@@ -147,8 +147,8 @@ function DirectMessagePage() {
             )}
           </div>
           <div className="min-w-0">
-            <h1 className="truncate text-sm font-black text-[#1C1E21]">{displayName}</h1>
-            <p className="truncate text-[11px] text-[#65676B]">
+            <h1 className="truncate text-sm font-black text-foreground">{displayName}</h1>
+            <p className="truncate text-xs text-muted-foreground">
               {conversation.peerTyping
                 ? "লিখছেন..."
                 : conversation.peerOnline
@@ -172,7 +172,7 @@ function DirectMessagePage() {
         className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-4 pb-8 sm:px-5"
       >
         <div className="mx-auto flex max-w-2xl flex-col gap-2">
-          <div className="mb-3 text-center text-[11px] text-[#65676B]">
+          <div className="mb-3 text-center text-xs text-muted-foreground">
             আপনি ও {displayName} এখন সরাসরি মেসেজ করতে পারবেন
           </div>
           {busy ? (
@@ -180,7 +180,7 @@ function DirectMessagePage() {
               <Loader2 className="mx-auto h-6 w-6 animate-spin text-primary" />
             </div>
           ) : conversation.messages.length === 0 ? (
-            <div className="py-10 text-center text-sm text-[#65676B]">
+            <div className="py-10 text-center text-sm text-muted-foreground">
               প্রথম মেসেজটি আপনিই পাঠান
             </div>
           ) : (
@@ -189,13 +189,13 @@ function DirectMessagePage() {
               return (
                 <div key={message.id} className={`flex ${mine ? "justify-end" : "justify-start"}`}>
                   <div
-                    className={`max-w-[82%] rounded-2xl px-3.5 py-2.5 shadow-sm ${mine ? "rounded-br-md bg-primary text-white" : "rounded-bl-md border border-[#E4E6EB] bg-white text-[#1C1E21]"}`}
+                    className={`max-w-[82%] rounded-2xl px-3.5 py-2.5 shadow-sm ${mine ? "rounded-br-md bg-primary text-white" : "rounded-bl-md border border-muted bg-white text-foreground"}`}
                   >
                     <p className="whitespace-pre-wrap break-words text-sm leading-relaxed">
                       {message.body}
                     </p>
                     <div
-                      className={`mt-1 flex items-center justify-end gap-1 text-[10px] ${mine ? "text-white/75" : "text-[#65676B]"}`}
+                      className={`mt-1 flex items-center justify-end gap-1 text-xs ${mine ? "text-white/75" : "text-muted-foreground"}`}
                     >
                       <span>{formatTime(message.created_at)}</span>
                       {mine &&
@@ -212,7 +212,7 @@ function DirectMessagePage() {
           )}
           {conversation.peerTyping && (
             <div className="flex justify-start">
-              <div className="rounded-2xl rounded-bl-md border border-[#E4E6EB] bg-white px-4 py-2 text-xs text-[#65676B]">
+              <div className="rounded-2xl rounded-bl-md border border-muted bg-white px-4 py-2 text-xs text-muted-foreground">
                 লিখছেন...
               </div>
             </div>
@@ -220,7 +220,7 @@ function DirectMessagePage() {
         </div>
       </div>
 
-      <div className="border-t border-[#E4E6EB] bg-white px-3 py-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] sm:px-5">
+      <div className="border-t border-muted bg-white px-3 py-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] sm:px-5">
         {canMessage ? (
           <form onSubmit={handleSubmit} className="mx-auto flex max-w-2xl items-center gap-2">
             <input
@@ -228,7 +228,7 @@ function DirectMessagePage() {
               onChange={(event) => setDraft(event.target.value)}
               maxLength={2000}
               placeholder="মেসেজ লিখুন..."
-              className="h-11 min-w-0 flex-1 rounded-full bg-[#F0F2F5] px-4 text-sm outline-none focus:ring-2 focus:ring-primary/30"
+              className="h-11 min-w-0 flex-1 rounded-full bg-muted px-4 text-sm outline-none focus:ring-2 focus:ring-primary/30"
             />
             <button
               type="submit"
@@ -244,7 +244,7 @@ function DirectMessagePage() {
             </button>
           </form>
         ) : (
-          <div className="mx-auto flex max-w-2xl items-center justify-center gap-2 rounded-xl bg-[#F0F2F5] px-4 py-3 text-center text-xs font-semibold text-[#65676B]">
+          <div className="mx-auto flex max-w-2xl items-center justify-center gap-2 rounded-xl bg-muted px-4 py-3 text-center text-xs font-semibold text-muted-foreground">
             {connectionLoading
               ? "সংযোগ যাচাই হচ্ছে..."
               : "মেসেজ করতে আগে এই কৃষকের সঙ্গে সংযোগ গ্রহণ করুন"}

@@ -1,3 +1,4 @@
+import { PageHeader } from "@/components/krishi/page-header";
 import { createFileRoute, Link, useNavigate, useRouter } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useReducer, useRef, useState } from "react";
@@ -236,31 +237,24 @@ function DiseaseDetectionPage() {
   };
 
   return (
-    <main className="min-h-screen bg-background pb-10">
-      <header className="sticky top-0 z-10 bg-card/95 backdrop-blur border-b border-border">
-        <div className="flex items-center gap-3 px-4 h-14">
-          <button
-            onClick={() =>
-              router.history.length > 1 ? router.history.back() : navigate({ to: "/dashboard" })
-            }
-            className="h-10 w-10 -ml-2 rounded-full flex items-center justify-center active:bg-muted"
-            aria-label="ফিরে যান"
-          >
-            <ArrowLeft className="h-5 w-5" />
-          </button>
-          <div className="flex-1">
-            <h1 className="text-lg font-bold text-foreground leading-tight">রোগ শনাক্ত</h1>
-            <p className="text-xs text-muted-foreground">ফসলের ছবি তুলুন, রোগ জানুন</p>
-          </div>
+    <main className="min-h-screen bg-background pb-28">
+      <PageHeader
+        title="রোগ শনাক্ত"
+        subtitle="ফসলের ছবি তুলুন, রোগ জানুন"
+        onBack={() =>
+          router.history.length > 1 ? router.history.back() : navigate({ to: "/dashboard" })
+        }
+        action={
           <button
             onClick={() => navigate({ to: "/profile/disease-history" })}
-            className="h-10 w-10 -mr-2 rounded-full flex items-center justify-center active:bg-muted"
+            data-guest-allow
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-white/15"
             aria-label="রোগ শনাক্তের ইতিহাস"
           >
             <History className="h-5 w-5" />
           </button>
-        </div>
-      </header>
+        }
+      />
 
       <input
         ref={cameraInputRef}
@@ -501,7 +495,7 @@ function AnalyzingScreen({ imageUrl, onCancel }: { imageUrl: string; onCancel: (
             style={{ width: `${progress}%` }}
           />
         </div>
-        <div className="mt-4 grid grid-cols-3 gap-2 text-[11px] font-semibold">
+        <div className="mt-4 grid grid-cols-3 gap-2 text-xs font-semibold">
           <span className="rounded-full bg-primary/10 px-2 py-1 text-primary">ছবি পড়া</span>
           <span
             className={`rounded-full px-2 py-1 ${progress > 35 ? "bg-primary/10 text-primary" : "bg-muted text-muted-foreground"}`}
@@ -572,7 +566,7 @@ function ResultScreen({
               নিশ্চয়তা: {toBn(String(Math.round(result.confidence)))}%
             </span>
           )}
-          <p className="mt-2 text-[11px] text-gray-500">
+          <p className="mt-2 text-xs text-gray-500">
             AI সহায়ক বিশ্লেষণ — নিশ্চিত নির্ণয় নয়। রাসায়নিক ব্যবহারের আগে product label, PHI/PPE
             যাচাই করুন{result.severity === "high" ? " এবং উপজেলা কৃষি কর্মকর্তার পরামর্শ নিন" : ""}।
           </p>

@@ -1,7 +1,8 @@
+import { PageHeader } from "@/components/krishi/page-header";
 import { CropIcon } from "@/components/krishi/crop-icon";
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
-import { ArrowLeft, ChevronRight } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { getCropsForMonth } from "@/data/master-crop-data";
 import { toBn } from "@/lib/bn";
 
@@ -41,23 +42,15 @@ function CalendarPage() {
   const crops = useMemo(() => getCropsForMonth(month + 1), [month]);
 
   return (
-    <main className="min-h-screen bg-[#F0FFF4] md:max-w-[560px] md:mx-auto pb-8">
-      <header
-        className="px-5 pt-8 pb-8 rounded-b-3xl text-white"
-        style={{ background: "var(--gradient-brand)" }}
-      >
-        <button
-          onClick={() => navigate({ to: "/ai-bondhu" })}
-          className="h-11 w-11 rounded-full bg-white/15 flex items-center justify-center"
-          aria-label="ফিরে যান"
-        >
-          <ArrowLeft className="h-5 w-5" />
-        </button>
-        <h1 className="mt-4 text-2xl font-bold">চাষের ক্যালেন্ডার</h1>
-        <p className="text-sm text-white/85 mt-1">মাস অনুযায়ী বপনের উপযুক্ত ফসল</p>
-      </header>
+    <main className="min-h-screen bg-background pb-28">
+      <PageHeader
+        overlap
+        title="চাষের ক্যালেন্ডার"
+        subtitle="মাস অনুযায়ী বপনের উপযুক্ত ফসল"
+        onBack={() => navigate({ to: "/ai-bondhu" })}
+      />
 
-      <div className="px-4 -mt-4">
+      <div className="mx-auto max-w-3xl px-4 sm:px-6 -mt-4">
         <div className="bg-white rounded-2xl p-3 shadow-sm flex gap-2 overflow-x-auto no-scrollbar">
           {MONTHS.map((m, i) => (
             <button
@@ -71,7 +64,7 @@ function CalendarPage() {
         </div>
       </div>
 
-      <section className="px-4 mt-5 space-y-3">
+      <section className="mx-auto max-w-3xl px-4 sm:px-6 mt-5 space-y-3">
         <h2 className="font-bold text-gray-900 px-1">{MONTHS[month]} মাসে যা লাগাবেন</h2>
         {crops.length === 0 ? (
           <p className="text-sm text-gray-500 px-1">এই মাসে কোনো সুপারিশ নেই।</p>

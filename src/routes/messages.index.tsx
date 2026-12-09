@@ -1,5 +1,7 @@
+import { toBn } from "@/lib/bn";
+import { PageHeader } from "@/components/krishi/page-header";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { ArrowLeft, ChevronRight, MessageCircle, Plus, Search, Users } from "lucide-react";
+import { ChevronRight, MessageCircle, Plus, Search, Users } from "lucide-react";
 import { toast } from "sonner";
 import { useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -17,7 +19,7 @@ import { DirectMessagePopup } from "@/components/krishi/direct-message-popup";
 import { LazyImage } from "@/components/krishi/lazy-image";
 import { useDirectThreads, type DirectThread } from "@/hooks/use-direct-messages";
 
-export const Route = createFileRoute("/messages")({
+export const Route = createFileRoute("/messages/")({
   component: MessagesPage,
   head: () => ({
     meta: [
@@ -68,42 +70,35 @@ function MessagesPage() {
   const showGroups = tab !== "direct";
 
   return (
-    <main className="min-h-[calc(100dvh-4rem)] bg-[#F0FFF4] px-3 pb-6 sm:px-5">
-      <header className="mx-auto flex max-w-2xl items-center gap-3 border-b border-[#E4E6EB] py-4">
-        <button
-          type="button"
-          onClick={() => navigate({ to: "/dashboard" })}
-          aria-label="ফিরে যান"
-          className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#1C1E21] shadow-sm"
-        >
-          <ArrowLeft className="h-5 w-5" />
-        </button>
-        <div className="min-w-0 flex-1">
-          <h1 className="text-xl font-black text-[#1C1E21]">মেসেজ</h1>
-          <p className="text-xs text-[#65676B]">বন্ধু ও গ্রুপের সঙ্গে কথা বলুন</p>
-        </div>
-        {unreadCount > 0 && (
-          <span className="rounded-full bg-primary px-2.5 py-1 text-xs font-black text-white">
-            {unreadCount > 99 ? "৯৯+" : unreadCount}
-          </span>
-        )}
-        <button
-          type="button"
-          onClick={() => setCreateOpen(true)}
-          className="flex items-center gap-1 rounded-full bg-primary px-3 py-2 text-xs font-bold text-white"
-        >
-          <Plus className="h-4 w-4" /> নতুন গ্রুপ
-        </button>
-      </header>
+    <main className="min-h-[calc(100dvh-4rem)] bg-background pb-28">
+      <PageHeader
+        title="মেসেজ"
+        subtitle={
+          unreadCount > 0
+            ? `${unreadCount > 99 ? "৯৯+" : toBn(unreadCount)}টি নতুন মেসেজ`
+            : "বন্ধু ও গ্রুপের সঙ্গে কথা বলুন"
+        }
+        onBack={() => navigate({ to: "/dashboard" })}
+        action={
+          <button
+            type="button"
+            onClick={() => setCreateOpen(true)}
+            className="flex min-h-10 items-center gap-1 rounded-full bg-white/15 px-3 text-xs font-bold text-white"
+          >
+            <Plus className="h-4 w-4" /> নতুন গ্রুপ
+          </button>
+        }
+      />
+      <div className="px-3 pb-6 sm:px-5">
 
-      <section className="mx-auto mt-4 max-w-2xl rounded-2xl border border-[#E4E6EB] bg-white p-3 shadow-sm">
+      <section className="mx-auto mt-4 max-w-2xl rounded-2xl border border-muted bg-white p-3 shadow-sm">
         <label className="relative block">
-          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#65676B]" />
+          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="মেসেজ খুঁজুন..."
-            className="h-11 w-full rounded-full bg-[#F0F2F5] pl-10 pr-4 text-sm outline-none focus:ring-2 focus:ring-primary/30"
+            className="h-11 w-full rounded-full bg-muted pl-10 pr-4 text-sm outline-none focus:ring-2 focus:ring-primary/30"
           />
         </label>
         <div className="mt-3 flex gap-2">
@@ -119,7 +114,7 @@ function MessagesPage() {
               type="button"
               onClick={() => setTab(k)}
               aria-pressed={tab === k}
-              className={`min-h-9 rounded-full px-4 py-1.5 text-xs font-bold ${tab === k ? "bg-primary text-white" : "bg-[#F0F2F5] text-[#1C1E21]"}`}
+              className={`min-h-9 rounded-full px-4 py-1.5 text-xs font-bold ${tab === k ? "bg-primary text-white" : "bg-muted text-foreground"}`}
             >
               {l}
             </button>
@@ -128,9 +123,9 @@ function MessagesPage() {
       </section>
 
       {showGroups && filteredGroups.length > 0 && (
-        <section className="mx-auto mt-3 max-w-2xl overflow-hidden rounded-2xl border border-[#E4E6EB] bg-white shadow-sm">
-          <p className="px-4 pt-3 text-xs font-black text-[#65676B]">গ্রুপ চ্যাট</p>
-          <div className="divide-y divide-[#E4E6EB]">
+        <section className="mx-auto mt-3 max-w-2xl overflow-hidden rounded-2xl border border-muted bg-white shadow-sm">
+          <p className="px-4 pt-3 text-xs font-black text-muted-foreground">গ্রুপ চ্যাট</p>
+          <div className="divide-y divide-muted">
             {filteredGroups.map((g) => (
               <GroupRow key={g.group_id} group={g} />
             ))}
@@ -138,9 +133,9 @@ function MessagesPage() {
         </section>
       )}
       {tab === "groups" && filteredGroups.length === 0 && !groups.loading && (
-        <section className="mx-auto mt-3 max-w-2xl rounded-2xl border border-[#E4E6EB] bg-white px-6 py-12 text-center shadow-sm">
+        <section className="mx-auto mt-3 max-w-2xl rounded-2xl border border-muted bg-white px-6 py-12 text-center shadow-sm">
           <Users className="mx-auto h-8 w-8 text-primary" />
-          <p className="mt-3 text-sm font-bold text-[#1C1E21]">এখনো কোনো গ্রুপ নেই</p>
+          <p className="mt-3 text-sm font-bold text-foreground">এখনো কোনো গ্রুপ নেই</p>
           <button
             type="button"
             onClick={() => setCreateOpen(true)}
@@ -152,16 +147,16 @@ function MessagesPage() {
       )}
 
       {showDirect && (
-        <section className="mx-auto mt-3 max-w-2xl overflow-hidden rounded-2xl border border-[#E4E6EB] bg-white shadow-sm">
+        <section className="mx-auto mt-3 max-w-2xl overflow-hidden rounded-2xl border border-muted bg-white shadow-sm">
           {error ? (
             <div className="px-6 py-14 text-center">
               <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-red-50 text-red-600">
                 <MessageCircle className="h-6 w-6" />
               </span>
-              <h2 className="mt-4 text-base font-black text-[#1C1E21]">
+              <h2 className="mt-4 text-base font-black text-foreground">
                 মেসেজ সেবা এখন লোড হচ্ছে না
               </h2>
-              <p className="mt-1 text-sm leading-relaxed text-[#65676B]">
+              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                 সংযোগ বা সার্ভার সেটআপে সমস্যা হয়েছে। একটু পরে আবার চেষ্টা করুন।
               </p>
               <button
@@ -175,7 +170,7 @@ function MessagesPage() {
           ) : loading ? (
             <div className="space-y-3 p-4">
               {[1, 2, 3].map((item) => (
-                <div key={item} className="h-16 animate-pulse rounded-xl bg-[#F0F2F5]" />
+                <div key={item} className="h-16 animate-pulse rounded-xl bg-muted" />
               ))}
             </div>
           ) : filtered.length === 0 ? (
@@ -183,10 +178,10 @@ function MessagesPage() {
               <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-primary/10 text-primary">
                 {query ? <Search className="h-6 w-6" /> : <Users className="h-6 w-6" />}
               </span>
-              <h2 className="mt-4 text-base font-black text-[#1C1E21]">
+              <h2 className="mt-4 text-base font-black text-foreground">
                 {query ? "কোনো মেসেজ পাওয়া যায়নি" : "এখনো কোনো মেসেজ নেই"}
               </h2>
-              <p className="mt-1 text-sm leading-relaxed text-[#65676B]">
+              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                 {query
                   ? "অন্য নাম দিয়ে খুঁজে দেখুন।"
                   : "বন্ধু তালিকা থেকে সংযুক্ত কৃষক বেছে নিয়ে প্রথম মেসেজ পাঠান।"}
@@ -201,7 +196,7 @@ function MessagesPage() {
               )}
             </div>
           ) : (
-            <div className="divide-y divide-[#E4E6EB]">
+            <div className="divide-y divide-muted">
               {filtered.map((thread) => (
                 <ThreadRow
                   key={thread.peer_id}
@@ -227,6 +222,7 @@ function MessagesPage() {
           canMessage
         />
       )}
+      </div>
     </main>
   );
 }
@@ -236,7 +232,7 @@ function ThreadRow({ thread, onOpen }: { thread: DirectThread; onOpen: () => voi
     <button
       type="button"
       onClick={onOpen}
-      className="flex w-full items-center gap-3 px-4 py-3 text-left transition hover:bg-[#F0F2F5]"
+      className="flex w-full items-center gap-3 px-4 py-3 text-left transition hover:bg-muted"
     >
       <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full bg-primary/10 text-lg font-black text-primary">
         {thread.peer_avatar_url ? (
@@ -254,28 +250,28 @@ function ThreadRow({ thread, onOpen }: { thread: DirectThread; onOpen: () => voi
       <div className="min-w-0 flex-1">
         <div className="flex items-center justify-between gap-2">
           <h2
-            className={`truncate text-sm ${thread.unread_count ? "font-black text-[#1C1E21]" : "font-bold text-[#1C1E21]"}`}
+            className={`truncate text-sm ${thread.unread_count ? "font-black text-foreground" : "font-bold text-foreground"}`}
           >
             {thread.peer_name || "কৃষক"}
           </h2>
-          <span className="shrink-0 text-[10px] text-[#65676B]">
+          <span className="shrink-0 text-xs text-muted-foreground">
             {formatThreadTime(thread.last_message_at)}
           </span>
         </div>
         <div className="mt-1 flex items-center gap-2">
           <p
-            className={`truncate text-xs ${thread.unread_count ? "font-bold text-[#1C1E21]" : "text-[#65676B]"}`}
+            className={`truncate text-xs ${thread.unread_count ? "font-bold text-foreground" : "text-muted-foreground"}`}
           >
             {thread.last_body}
           </p>
           {thread.unread_count > 0 && (
-            <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-black text-white">
+            <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-xs font-black text-white">
               {thread.unread_count > 9 ? "৯+" : thread.unread_count}
             </span>
           )}
         </div>
         {thread.peer_district && (
-          <p className="mt-1 truncate text-[10px] text-[#65676B]">{thread.peer_district}</p>
+          <p className="mt-1 truncate text-xs text-muted-foreground">{thread.peer_district}</p>
         )}
       </div>
       <span
@@ -294,30 +290,30 @@ function GroupRow({ group }: { group: GroupThread }) {
     <Link
       to="/groups/$groupId"
       params={{ groupId: group.group_id }}
-      className="flex w-full items-center gap-3 px-4 py-3 text-left transition hover:bg-[#F0F2F5]"
+      className="flex w-full items-center gap-3 px-4 py-3 text-left transition hover:bg-muted"
     >
       <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
         <Users className="h-6 w-6" />
       </span>
       <div className="min-w-0 flex-1">
         <div className="flex items-center justify-between gap-2">
-          <h2 className={`truncate text-sm text-[#1C1E21] ${unread ? "font-black" : "font-bold"}`}>
+          <h2 className={`truncate text-sm text-foreground ${unread ? "font-black" : "font-bold"}`}>
             {group.name}
           </h2>
-          <span className="shrink-0 text-[10px] text-[#65676B]">
+          <span className="shrink-0 text-xs text-muted-foreground">
             {formatThreadTime(group.last_message_at)}
           </span>
         </div>
         <div className="mt-1 flex items-center gap-2">
           <p
-            className={`truncate text-xs ${unread ? "font-bold text-[#1C1E21]" : "text-[#65676B]"}`}
+            className={`truncate text-xs ${unread ? "font-bold text-foreground" : "text-muted-foreground"}`}
           >
             {group.last_body
               ? `${group.last_sender_name ?? "কৃষক"}: ${group.last_body}`
-              : group.topic || `${group.member_count} জন সদস্য`}
+              : group.topic || `${toBn(group.member_count)} জন সদস্য`}
           </p>
           {unread > 0 && (
-            <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-black text-white">
+            <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-xs font-black text-white">
               {unread > 9 ? "৯+" : unread}
             </span>
           )}
@@ -381,7 +377,7 @@ function CreateGroupSheet({ open, onClose }: { open: boolean; onClose: () => voi
           onClick={() => void create()}
           className="w-full rounded-xl bg-primary py-3 text-sm font-bold text-primary-foreground disabled:opacity-40"
         >
-          {saving ? "খোলা হচ্ছে..." : `গ্রুপ খুলুন${picked.length ? ` (${picked.length} জন)` : ""}`}
+          {saving ? "খোলা হচ্ছে..." : `গ্রুপ খুলুন${picked.length ? ` (${toBn(picked.length)} জন)` : ""}`}
         </button>
       </div>
     </BottomSheet>

@@ -119,7 +119,7 @@ export function AppSidebar({
     { label: "কর্মকর্তাকে প্রশ্ন", to: "/ask-officer", icon: MessageSquareText },
     { label: "সরকারি সহায়তা", to: "/govt-support", icon: Landmark },
     { label: "কাছের দোকান", to: "/agri-shops", icon: Store },
-    { label: "কৃষক বার্তা আর্কাইভ", to: "/krishok-barta", icon: Archive },
+    { label: "কৃষক বার্তা", to: "/krishok-barta", icon: Archive },
     { label: "মেসেজ", to: "/messages", icon: MessageCircle, badge: messageUnreadCount },
     { label: "নোটিফিকেশন", to: "/notifications", icon: Bell, badge: unreadCount },
   ];

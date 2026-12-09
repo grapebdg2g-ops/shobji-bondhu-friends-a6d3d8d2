@@ -1,6 +1,7 @@
+import { PageHeader } from "@/components/krishi/page-header";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
-import { ArrowLeft, Search, Plus, Sprout, Leaf, Wrench, HardHat } from "lucide-react";
+import { Search, Plus, Sprout, Leaf, Wrench, HardHat } from "lucide-react";
 import { useUser } from "@/contexts/user-context";
 import { useExchanges, type ExchangeType } from "@/hooks/use-exchanges";
 import { ExchangeCard } from "@/components/krishi/exchange-card";
@@ -39,33 +40,21 @@ function ExchangePage() {
 
   return (
     <main className="min-h-screen bg-background pb-28">
-      <header
-        className="px-4 pt-10 pb-4 rounded-b-3xl"
-        style={{ background: "var(--gradient-brand)" }}
-      >
-        <div className="flex items-center gap-4">
-          <button
-            onClick={() => navigate({ to: "/dashboard" })}
-            aria-label="ফিরে যান"
-            className="h-10 w-10 rounded-full bg-white/15 flex items-center justify-center ring-2 ring-white/20"
-          >
-            <ArrowLeft className="h-5 w-5 text-white" />
-          </button>
-          <h1 className="text-xl font-bold text-white">বিনিময়</h1>
-        </div>
-        <div className="mt-4 relative">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+      <PageHeader title="বিনিময়" subtitle="বীজ, চারা, যন্ত্র ও শ্রমিক" onBack={() => navigate({ to: "/dashboard" })}>
+        <div className="relative">
+          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="খুঁজুন..."
             aria-label="বিনিময় পোস্ট খুঁজুন"
-            className="w-full h-11 pl-10 pr-3 rounded-xl bg-white text-foreground placeholder:text-muted-foreground text-sm focus:outline-none"
+            data-guest-allow
+            className="h-11 w-full rounded-xl bg-white pl-10 pr-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
           />
         </div>
-      </header>
+      </PageHeader>
 
-      <div className="px-4 mt-3">
+      <div className="mx-auto mt-3 max-w-3xl px-4 sm:px-6">
         <div className="flex gap-2 overflow-x-auto no-scrollbar -mx-1 px-1 pb-1">
           <TabPill active={type === "all"} onClick={() => setType("all")} label="সব" />
           {TABS.map(({ type: t, label, icon: Icon }) => (
@@ -80,7 +69,7 @@ function ExchangePage() {
         </div>
       </div>
 
-      <div className="px-4 mt-3 flex gap-2 flex-wrap">
+      <div className="mx-auto mt-3 flex max-w-3xl flex-wrap gap-2 px-4 sm:px-6">
         <select
           aria-label="জেলা"
           value={district ?? ""}
@@ -111,7 +100,7 @@ function ExchangePage() {
         </select>
       </div>
 
-      <section className="px-4 mt-4 space-y-3">
+      <section className="mx-auto mt-4 max-w-3xl space-y-3 px-4 sm:px-6">
         {loading ? (
           <LoadingSpinner />
         ) : items.length === 0 ? (

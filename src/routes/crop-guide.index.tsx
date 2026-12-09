@@ -2,7 +2,8 @@ import { stageAtDay } from "@/lib/crop-stage";
 import { CropIcon } from "@/components/krishi/crop-icon";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { ArrowLeft, Plus, ChevronRight, Check, Trash2, RotateCcw, ShieldCheck } from "lucide-react";
+import { PageHeader } from "@/components/krishi/page-header";
+import { Plus, ChevronRight, Check, Trash2, RotateCcw, ShieldCheck } from "lucide-react";
 import { isGapEligible } from "@/data/gap-protocol";
 import {
   AlertDialog,
@@ -83,7 +84,7 @@ function CropGuideIndex() {
       toast.error("সংরক্ষণ ব্যর্থ, আবার চেষ্টা করুন");
       return;
     }
-    toast.success(next ? "আবার চলমান তালিকায় আনা হয়েছে" : "চাষ সম্পন্ন হিসেবে চিহ্নিত ✅");
+    toast.success(next ? "আবার চলমান তালিকায় আনা হয়েছে" : "চাষ সম্পন্ন হিসেবে চিহ্নিত");
   }
 
   async function remove(p: Plan) {
@@ -108,26 +109,15 @@ function CropGuideIndex() {
   const shown = tab === "active" ? activePlans : donePlans;
 
   return (
-    <main className="min-h-screen bg-[#F0FFF4] pb-24 md:max-w-[560px] md:mx-auto">
-      <header
-        className="px-5 pt-8 pb-6 rounded-b-3xl text-white"
-        style={{ background: "var(--gradient-brand)" }}
-      >
-        <div className="flex items-center gap-4 mb-4">
-          <Link
-            to="/dashboard"
-            aria-label="ফিরে যান"
-            className="h-11 w-11 rounded-full bg-white/15 flex items-center justify-center"
-          >
-            <ArrowLeft className="h-5 w-5" />
-          </Link>
-        </div>
-        <h1 className="text-2xl font-bold">ফসল পরামর্শ</h1>
-        <p className="mt-1 text-sm text-white/85">রোপণ থেকে বিক্রি পর্যন্ত সম্পূর্ণ গাইড</p>
-      </header>
+    <main className="min-h-screen bg-background pb-28">
+      <PageHeader
+        title="ফসল পরামর্শ"
+        subtitle="রোপণ থেকে বিক্রি পর্যন্ত সম্পূর্ণ গাইড"
+        backTo="/dashboard"
+      />
 
       {!loadingPlans && plans.length > 0 && (
-        <section className="px-5 mt-5">
+        <section className="mx-auto mt-5 max-w-3xl px-4 sm:px-6">
           <h2 className="text-lg font-bold text-gray-900 mb-3">আমার ফসল</h2>
           <div className="grid grid-cols-2 gap-2 mb-3 bg-white p-1 rounded-xl ring-1 ring-emerald-100">
             <button
@@ -183,8 +173,8 @@ function CropGuideIndex() {
                           {p.crop_type}
                         </span>
                         {done && (
-                          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700">
-                            চাষ সম্পন্ন ✅
+                          <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700 inline-flex items-center gap-1">
+                            <Check className="h-3 w-3" /> চাষ সম্পন্ন
                           </span>
                         )}
                       </div>
@@ -240,11 +230,11 @@ function CropGuideIndex() {
         </section>
       )}
 
-      <section className="px-5 mt-6">
+      <section className="mx-auto mt-6 max-w-3xl px-4 sm:px-6">
         <h2 className="text-lg font-bold text-gray-900 mb-3">
           {plans.length > 0 ? "নতুন ফসল যোগ করুন" : "ফসল নির্বাচন করুন"}
         </h2>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
           {crops.map((crop) => {
             const g = FARMING_STAGES[crop];
             return (
@@ -255,7 +245,7 @@ function CropGuideIndex() {
                 className="relative bg-white rounded-2xl p-4 shadow-sm ring-1 ring-gray-100 flex flex-col items-center text-center active:scale-95 transition"
               >
                 {isGapEligible(crop) && (
-                  <span className="absolute top-2 right-2 inline-flex items-center gap-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-bold px-1.5 py-0.5">
+                  <span className="absolute top-2 right-2 inline-flex items-center gap-0.5 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold px-1.5 py-0.5">
                     <ShieldCheck className="h-3 w-3" /> GAP
                   </span>
                 )}
@@ -263,7 +253,7 @@ function CropGuideIndex() {
                   <CropIcon crop={crop} />
                 </span>
                 <span className="font-bold text-gray-900 text-sm">{crop}</span>
-                <span className="text-[11px] text-gray-500 mt-1 line-clamp-1">{g.season}</span>
+                <span className="text-xs text-gray-500 mt-1 line-clamp-1">{g.season}</span>
               </Link>
             );
           })}

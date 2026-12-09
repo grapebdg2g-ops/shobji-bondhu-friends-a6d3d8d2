@@ -1,3 +1,4 @@
+import { toBn } from "@/lib/bn";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -214,7 +215,7 @@ function OnboardingPage() {
                 <span
                   className={`text-xs font-semibold ${i === step ? "text-primary" : "text-muted-foreground"}`}
                 >
-                  {i + 1}. {s}
+                  {toBn(i + 1)}. {s}
                 </span>
               </div>
             ))}

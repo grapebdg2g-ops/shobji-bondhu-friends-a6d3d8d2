@@ -1,7 +1,7 @@
+import { PageHeader } from "@/components/krishi/page-header";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import {
-  ArrowLeft,
   TrendingUp,
   TrendingDown,
   ArrowRight,
@@ -81,24 +81,14 @@ function HistoryPage() {
   }, [rows]);
 
   return (
-    <div className="min-h-screen bg-gray-50 pb-20">
-      <header className="bg-gradient-to-r from-emerald-600 to-green-700 text-white px-4 py-4 sticky top-0 z-10 shadow">
-        <div className="flex items-center gap-4">
-          <button
-            onClick={() => navigate({ to: "/price-prediction", search: {} })}
-            className="p-1 -ml-1"
-            aria-label="ফিরে যান"
-          >
-            <ArrowLeft className="w-6 h-6" />
-          </button>
-          <div className="flex-1">
-            <h1 className="text-lg font-bold leading-tight">📜 আমার সংরক্ষিত পূর্বাভাস</h1>
-            <p className="text-xs text-emerald-100">আপনার অতীত পূর্বাভাসের নির্ভুলতা</p>
-          </div>
-        </div>
-      </header>
+    <div className="min-h-screen bg-background pb-28">
+      <PageHeader
+        title="আমার সংরক্ষিত পূর্বাভাস"
+        subtitle="আপনার অতীত পূর্বাভাসের নির্ভুলতা"
+        onBack={() => navigate({ to: "/price-prediction", search: {} })}
+      />
 
-      <div className="p-4 space-y-4">
+      <div className="mx-auto max-w-3xl space-y-4 p-4 sm:px-6">
         {/* Stats grid */}
         <div className="grid grid-cols-3 gap-2">
           <StatCard
@@ -166,7 +156,7 @@ function StatCard({
 }) {
   return (
     <div className={`rounded-xl border border-gray-200 p-3 text-center ${tint}`}>
-      <p className="text-[11px] font-semibold opacity-80">{label}</p>
+      <p className="text-xs font-semibold opacity-80">{label}</p>
       <p className="text-2xl font-extrabold leading-none mt-1">
         {value}
         <span className="text-xs font-bold opacity-70 ml-0.5">{suffix}</span>
@@ -198,7 +188,7 @@ function PredictionCard({ row }: { row: Row }) {
         <div className="font-bold text-sm">
           {row.product_name} • {row.district}
         </div>
-        <div className="text-[11px] text-gray-500">{ago}</div>
+        <div className="text-xs text-gray-500">{ago}</div>
       </div>
 
       <div className="mt-2 text-sm">
