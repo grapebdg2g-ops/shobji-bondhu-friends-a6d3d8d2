@@ -30,3 +30,16 @@ describe("crop pesticide index", () => {
     expect(blast.cropList).toEqual(["বোরো ধান", "আমন ধান", "আউশ ধান"]);
   });
 });
+
+describe("pest photos", () => {
+  test("every photo is a freely licensed Commons file with a credit", () => {
+    const withPhoto = CROP_PEST_INDEX.filter((e) => e.photo);
+    expect(withPhoto.length).toBeGreaterThan(80);
+    for (const e of withPhoto) {
+      expect(e.photo!.url).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
+      expect(e.photo!.license).toMatch(/^(CC BY(-SA)? [1-4]\.0|CC0|Public domain)/i);
+      expect(e.photo!.credit.length).toBeGreaterThan(0);
+      expect(e.photo!.src).toBeTruthy();
+    }
+  });
+});

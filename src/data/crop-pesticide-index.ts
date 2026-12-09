@@ -12,6 +12,7 @@ import {
   type Threat,
 } from "./stage-protection";
 import { toBn } from "@/lib/bn";
+import { photoForThreat, type PestPhoto } from "./pest-photos";
 
 export interface GuideChemical {
   /** Active ingredient + formulation, e.g. "ইমিডাক্লোপ্রিড ২০০ এসএল". */
@@ -42,6 +43,8 @@ export interface CropPestEntry {
   /** Pre-harvest interval, only when a source states it. */
   phi?: string;
   sources: SourceRef[];
+  /** Real photo of the pest/disease, when a licensed one was found. */
+  photo?: PestPhoto;
 }
 
 function toChemical(spray: Threat["sprays"][number]): GuideChemical {
@@ -87,6 +90,7 @@ function buildIndex(): CropPestEntry[] {
         noSprayNote: threat.noSprayNote,
         phi: threat.harvestGapDays ? `${toBn(threat.harvestGapDays)} দিন` : undefined,
         sources: threat.sources,
+        photo: photoForThreat(threat.id),
       });
     }
   }
