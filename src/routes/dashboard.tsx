@@ -30,8 +30,6 @@ import {
   Landmark,
   Store,
   Newspaper,
-  Search,
-  Mic,
   ChevronDown,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -42,6 +40,7 @@ import { NotificationPrompt } from "@/components/krishi/notification-prompt";
 import { WeatherAlertBanner } from "@/components/krishi/weather-alert-banner";
 import { DashboardWeatherWidget } from "@/components/krishi/dashboard-weather-widget";
 import { useSidebar } from "@/components/krishi/app-sidebar";
+import { HomeAiSearch } from "@/components/krishi/home-ai-search";
 const CreatePostSheet = lazy(() =>
   import("@/components/krishi/create-post-sheet").then((m) => ({ default: m.CreatePostSheet })),
 );
@@ -167,19 +166,7 @@ function Dashboard() {
             <h1 className="home-rise-in mt-1 text-2xl font-extrabold leading-snug tracking-tight text-white sm:text-3xl">
               আজ কীভাবে সাহায্য করতে পারি?
             </h1>
-            <button
-              type="button"
-              onClick={() => navigate({ to: "/ai-bondhu/chat" })}
-              className="home-rise-in-2 mt-4 flex h-12 w-full items-center gap-3 rounded-2xl bg-white px-4 text-left shadow-lg shadow-black/10 ring-1 ring-black/5 transition hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
-            >
-              <Search className="h-5 w-5 shrink-0 text-primary" />
-              <span className="min-w-0 flex-1 truncate text-sm text-gray-500">
-                ফসল, রোগ বা সার নিয়ে AI-কে প্রশ্ন করুন…
-              </span>
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                <Mic className="h-4 w-4" />
-              </span>
-            </button>
+            <HomeAiSearch className="home-rise-in-2 mt-4" />
           </div>
         </div>
       </header>

@@ -30,7 +30,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { chatWithAI, suggestFollowUps, recordCacheFeedback } from "@/lib/chat.functions";
-import { transcribeAudio } from "@/lib/transcribe.functions";
+import { useVoiceInput } from "@/hooks/use-voice-input";
 import { useUser } from "@/contexts/user-context";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
@@ -98,16 +98,18 @@ function groupByDate(items: SessionRow[]) {
 export function AiChatView({
   sessionId: initialSessionId,
   initialInput,
+  autoSend,
 }: {
   sessionId?: string;
   initialInput?: string;
+  /** Send `initialInput` once on arrival (home AI search bar). */
+  autoSend?: boolean;
 }) {
   const navigate = useNavigate();
-  const { user } = useUser();
+  const { user, loading: userLoading } = useUser();
   const chat = useServerFn(chatWithAI);
   const suggest = useServerFn(suggestFollowUps);
   const feedback = useServerFn(recordCacheFeedback);
-  const transcribe = useServerFn(transcribeAudio);
 
   const [sessionId, setSessionId] = useState<string | null>(initialSessionId ?? null);
   const [title, setTitle] = useState<string>("নতুন চ্যাট");
@@ -120,11 +122,6 @@ export function AiChatView({
   const [loading, setLoading] = useState(false);
   const [suggestions, setSuggestions] = useState<string[]>([]);
 
-  const [recording, setRecording] = useState(false);
-  const [transcribing, setTranscribing] = useState(false);
-  const recorderRef = useRef<MediaRecorder | null>(null);
-  const chunksRef = useRef<Blob[]>([]);
-  const streamRef = useRef<MediaStream | null>(null);
 
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [sessions, setSessions] = useState<SessionRow[]>([]);
@@ -283,6 +280,20 @@ export function AiChatView({
 
   const send = () => sendText(input.trim());
 
+  // Home AI search bar: send its question once, after the profile has loaded so the
+  // answer gets the farmer's district and crops, then drop `send` from the URL so a
+  // reload or back-navigation doesn't ask again.
+  const autoSentRef = useRef(false);
+  useEffect(() => {
+    if (!autoSend || autoSentRef.current || userLoading || initialSessionId) return;
+    const q = initialInput?.trim();
+    if (!q) return;
+    autoSentRef.current = true;
+    navigate({ to: "/ai-bondhu/chat", search: {}, replace: true });
+    void sendText(q);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoSend, userLoading, initialInput, initialSessionId]);
+
   const submitFeedback = async (idx: number, helpful: boolean) => {
     const m = messages[idx];
     if (!m || m.role !== "assistant" || !m.cacheId || m.feedback) return;
@@ -423,70 +434,13 @@ export function AiChatView({
     toast.success("মুছে ফেলা হয়েছে");
   };
 
-  // Voice
-  const pickMime = () => {
-    const opts = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/mpeg"];
-    for (const t of opts)
-      if (typeof MediaRecorder !== "undefined" && MediaRecorder.isTypeSupported(t)) return t;
-    return "";
-  };
-  const startRecording = async () => {
-    if (recording || transcribing || loading) return;
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      streamRef.current = stream;
-      const mime = pickMime();
-      const rec = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
-      chunksRef.current = [];
-      rec.ondataavailable = (e) => {
-        if (e.data.size > 0) chunksRef.current.push(e.data);
-      };
-      rec.onstop = async () => {
-        const type = rec.mimeType || "audio/webm";
-        const blob = new Blob(chunksRef.current, { type });
-        streamRef.current?.getTracks().forEach((t) => t.stop());
-        streamRef.current = null;
-        if (blob.size < 1000) {
-          toast.error("রেকর্ডিং খুব ছোট");
-          return;
-        }
-        setTranscribing(true);
-        try {
-          const buf = await blob.arrayBuffer();
-          let bin = "";
-          const bytes = new Uint8Array(buf);
-          for (let i = 0; i < bytes.length; i += 0x8000)
-            bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
-          const b64 = btoa(bin);
-          const res = await transcribe({ data: { audioBase64: b64, mimeType: type } });
-          const text = res.text?.trim();
-          if (text) setInput((prev) => (prev ? prev + " " : "") + text);
-          else toast.error("কিছু শোনা গেল না");
-        } catch (e) {
-          toast.error(e instanceof Error ? e.message : "ভয়েস রূপান্তর ব্যর্থ");
-        } finally {
-          setTranscribing(false);
-        }
-      };
-      rec.start();
-      recorderRef.current = rec;
-      setRecording(true);
-    } catch {
-      toast.error("মাইক্রোফোন অনুমতি প্রয়োজন");
-    }
-  };
-  const stopRecording = () => {
-    if (!recording) return;
-    recorderRef.current?.stop();
-    recorderRef.current = null;
-    setRecording(false);
-  };
-  useEffect(
-    () => () => {
-      streamRef.current?.getTracks().forEach((t) => t.stop());
-    },
-    [],
-  );
+  // Voice: the spoken text is added to the box so the farmer can check it before sending.
+  const {
+    recording,
+    transcribing,
+    start: startRecording,
+    stop: stopRecording,
+  } = useVoiceInput((text) => setInput((prev) => (prev ? prev + " " : "") + text));
 
   const grouped = useMemo(() => groupByDate(sessions), [sessions]);
 
