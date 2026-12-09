@@ -5,7 +5,8 @@ import { CropIcon } from "@/components/krishi/crop-icon";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import {
-  ArrowLeft,
+  CalendarDays,
+  Ban,
   Share2,
   ChevronDown,
   ChevronUp,
@@ -24,6 +25,7 @@ import {
 import { supabase } from "@/integrations/supabase/client";
 import { useUser } from "@/contexts/user-context";
 import { toBn } from "@/lib/bn";
+import { BackButton } from "@/components/krishi/back-button";
 import { formatBnDate, daysSince, addDays } from "@/lib/bn-date";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { toast } from "sonner";
@@ -64,7 +66,7 @@ export const Route = createFileRoute("/crop-guide/plan/$planId")({
       <div>
         <p className="text-gray-700 mb-3">পরিকল্পনা পাওয়া যায়নি</p>
         <Link to="/crop-guide" className="text-emerald-600 font-semibold">
-          ← ফিরুন
+          ফসলের তালিকায় ফিরুন
         </Link>
       </div>
     </div>
@@ -180,7 +182,7 @@ function PlanAdvisory() {
         <div>
           <p className="text-gray-700 mb-3">পরিকল্পনা পাওয়া যায়নি</p>
           <Link to="/crop-guide" className="text-emerald-600 font-semibold">
-            ← ফিরুন
+            ফসলের তালিকায় ফিরুন
           </Link>
         </div>
       </div>
@@ -245,30 +247,30 @@ function PlanAdvisory() {
   }
 
   return (
-    <main className="min-h-screen bg-[#F0FFF4] pb-24 md:max-w-[560px] md:mx-auto">
+    <main className="min-h-screen bg-background pb-28">
       {/* Top bar */}
       <header
-        className="px-5 pt-8 pb-5 rounded-b-3xl text-white"
+        className="rounded-b-3xl px-4 pt-6 pb-5 text-white sm:px-6"
         style={{ background: "var(--gradient-brand)" }}
       >
-        <div className="flex items-center justify-between mb-3">
-          <Link
-            to="/crop-guide"
-            aria-label="ফিরে যান"
-            className="h-11 w-11 rounded-full bg-white/15 flex items-center justify-center"
-          >
-            <ArrowLeft className="h-5 w-5" />
-          </Link>
+        <div className="mx-auto max-w-3xl">
+        <div className="flex items-center gap-3">
+          <BackButton to="/crop-guide" />
+          <span className="text-3xl">
+            <CropIcon crop={plan.crop_type} />
+          </span>
+          <div className="min-w-0 flex-1">
+            <h1 className="truncate text-xl font-bold leading-tight">{plan.crop_type} পরামর্শ</h1>
+            <p className="text-xs text-white/80">{currentStage.name} ধাপ চলছে</p>
+          </div>
           <button
             onClick={handleShare}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/15 text-sm font-semibold"
+            data-guest-allow
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-white/15 px-3 text-sm font-semibold"
           >
             <Share2 className="h-4 w-4" /> শেয়ার
           </button>
         </div>
-        <h1 className="text-2xl font-bold inline-flex items-center gap-2">
-          <CropIcon crop={plan.crop_type} /> {plan.crop_type} পরামর্শ
-        </h1>
 
         {/* Progress */}
         <div className="mt-4">
@@ -296,7 +298,7 @@ function PlanAdvisory() {
                     {s.icon}
                   </span>
                   <span
-                    className={`text-[10px] ${isPast ? "text-white" : isCurrent ? "text-white font-bold" : "text-white/60"}`}
+                    className={`text-xs ${isPast ? "text-white" : isCurrent ? "text-white font-bold" : "text-white/60"}`}
                   >
                     {isPast ? "✓" : isCurrent ? "●" : "○"}
                   </span>
@@ -308,17 +310,20 @@ function PlanAdvisory() {
         {user && (
           <CropFinanceSection userId={user.id} planId={planId} cropType={plan.crop_type} embedded />
         )}
+        </div>
       </header>
 
       {/* Today — what the farmer needs first */}
-      <section className="px-5 mt-5">
+      <section className="mx-auto mt-5 max-w-3xl px-4 sm:px-6">
         <div className="bg-white rounded-2xl p-4 shadow-sm ring-1 ring-emerald-200 space-y-3">
           <p className="text-base font-bold text-gray-900">
-            📅 আজ — {toBn(days)}তম দিন · {currentStage.icon} {currentStage.name}
+            <CalendarDays className="mr-1 inline h-5 w-5 align-[-3px] text-primary" />
+            আজ — {toBn(days)}তম দিন · {currentStage.icon} {currentStage.name}
           </p>
           {phiUntil && (
             <p className="rounded-xl bg-red-50 p-3 text-sm font-bold text-red-700">
-              ⛔ {formatBnDate(phiUntil.date)} পর্যন্ত এই জমির ফসল তুলবেন না (
+              <Ban className="mr-1 inline h-4 w-4 align-[-2px]" />
+              {formatBnDate(phiUntil.date)} পর্যন্ত এই জমির ফসল তুলবেন না (
               {phiUntil.product.split(" (")[0]})
             </p>
           )}
@@ -328,7 +333,7 @@ function PlanAdvisory() {
               .filter(({ i }) => !taskDone(currentStage.id, i))
               .slice(0, 3);
             if (!pending.length)
-              return <p className="text-sm text-emerald-700">✅ এই ধাপের সব কাজ শেষ।</p>;
+              return <p className="flex items-center gap-1.5 text-sm text-emerald-700"><Check className="h-4 w-4" /> এই ধাপের সব কাজ শেষ।</p>;
             return pending.map(({ t, i }) => (
               <button
                 key={i}
@@ -344,7 +349,7 @@ function PlanAdvisory() {
       </section>
 
       {/* Planting info card */}
-      <section className="px-5 mt-5">
+      <section className="mx-auto mt-5 max-w-3xl px-4 sm:px-6">
         <div className="bg-white rounded-2xl p-4 shadow-sm ring-1 ring-emerald-100 space-y-2 text-sm">
           <div className="flex items-center gap-2">
             <span className="text-3xl">
@@ -376,7 +381,7 @@ function PlanAdvisory() {
       </section>
 
       {/* Current stage banner */}
-      <section className="px-5 mt-4">
+      <section className="mx-auto mt-4 max-w-3xl px-4 sm:px-6">
         <button
           onClick={scrollToCurrent}
           className="w-full rounded-2xl bg-sky-50 ring-1 ring-sky-200 p-4 flex items-center justify-between text-left"
@@ -452,7 +457,7 @@ function PlanAdvisory() {
       )}
 
       {/* Stage timeline */}
-      <section className="px-5 mt-5 space-y-3">
+      <section className="mx-auto mt-5 max-w-3xl space-y-3 px-4 sm:px-6">
         <h2 className="text-lg font-bold text-gray-900">সম্পূর্ণ পর্যায়সমূহ</h2>
         {guide.stages.map((stage) => {
           const isPast = days >= stage.endDay;
@@ -483,7 +488,7 @@ function PlanAdvisory() {
                     <span className="text-2xl">{stage.icon}</span>
                     <span className="font-bold text-gray-900">{stage.name}</span>
                     {isCurrent && (
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700">
+                      <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">
                         বর্তমান
                       </span>
                     )}
@@ -530,7 +535,7 @@ function PlanAdvisory() {
                             {done && <Check className="h-4 w-4 text-emerald-600 shrink-0" />}
                           </div>
                           <span
-                            className="inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-semibold"
+                            className="inline-block mt-1 px-2 py-0.5 rounded-full text-xs font-semibold"
                             style={{ background: cfg.color + "22", color: cfg.color }}
                           >
                             {cfg.icon} {cfg.label}
@@ -560,7 +565,7 @@ function PlanAdvisory() {
                   <SheetHeader>
                     <div className="flex items-center gap-2">
                       <span
-                        className="inline-block px-2 py-1 rounded-full text-[11px] font-bold"
+                        className="inline-block px-2 py-1 rounded-full text-xs font-bold"
                         style={{ background: cfg.color + "22", color: cfg.color }}
                       >
                         {cfg.icon} {cfg.label}
