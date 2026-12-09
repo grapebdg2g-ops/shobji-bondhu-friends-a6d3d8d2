@@ -29,7 +29,9 @@ import {
 } from "lucide-react";
 import imageCompression from "browser-image-compression";
 import { toast } from "sonner";
-import { PESTICIDE_GUIDE, type Problem } from "@/data/pesticide-guide";
+import { CROP_PEST_INDEX, type CropPestEntry } from "@/data/crop-pesticide-index";
+import { TRIGGER_LABEL } from "@/data/stage-protection";
+import { CropIcon } from "@/components/krishi/crop-icon";
 import { analyzeDisease, type DiseaseResult } from "@/lib/disease.functions";
 import { toBn } from "@/lib/bn";
 import { AI_CROP_LABELS, COMMUNITY_CROP_LABELS } from "@/lib/crop-options";
@@ -65,15 +67,15 @@ function PesticidePage() {
   const [photoStage, setPhotoStage] = useState<PhotoAnalysisStage>("idle");
   const [photoResult, setPhotoResult] = useState<DiseaseResult | null>(null);
   const [photoError, setPhotoError] = useState("");
-  const [selected, setSelected] = useState<Problem | null>(null);
+  const [selected, setSelected] = useState<CropPestEntry | null>(null);
   const cameraInputRef = useRef<HTMLInputElement>(null);
   const galleryInputRef = useRef<HTMLInputElement>(null);
   const analyzeFn = useServerFn(analyzeDisease);
 
   const filtered = useMemo(() => {
     const s = q.trim().toLowerCase();
-    return PESTICIDE_GUIDE.filter((p) => p.type === tab)
-      .filter((p) => cropFilter === "সব ফসল" || p.crops.includes(cropFilter))
+    return CROP_PEST_INDEX.filter((p) => p.type === tab)
+      .filter((p) => cropFilter === "সব ফসল" || p.cropList.includes(cropFilter))
       .filter((p) =>
         !s
           ? true
@@ -393,8 +395,8 @@ function PesticidePage() {
             className="w-full text-left bg-white rounded-2xl p-4 border border-gray-100 active:scale-[0.99] transition-transform"
           >
             <div className="flex items-start gap-3">
-              <div className="h-11 w-11 rounded-xl bg-green-50 flex items-center justify-center shrink-0 text-2xl">
-                {p.emoji}
+              <div className="h-11 w-11 rounded-xl bg-green-50 flex items-center justify-center shrink-0 text-[2rem]">
+                <CropIcon crop={p.cropList[0]} />
               </div>
               <div className="flex-1 min-w-0">
                 <h3 className="font-bold text-gray-900">{p.name}</h3>
@@ -402,6 +404,11 @@ function PesticidePage() {
                 <p className="text-xs text-gray-700 mt-1 line-clamp-2">
                   <span className="text-gray-500">লক্ষণ: </span>
                   {p.symptoms}
+                </p>
+                <p className="mt-1 text-xs text-gray-500">
+                  {p.chemicals.length > 0
+                    ? `${p.type === "insect" ? "কীটনাশক" : "ছত্রাকনাশক/ওষুধ"}: ${p.chemicals.map((c) => c.name).join(", ")}`
+                    : "রাসায়নিক ছাড়া দমন"}
                 </p>
                 <div className="mt-2 inline-flex items-center gap-1 text-xs font-bold text-green-700">
                   সমাধান দেখুন <ChevronRight className="h-3.5 w-3.5" />
@@ -518,7 +525,7 @@ function SolutionDetail({
   cropContext,
   onBack,
 }: {
-  problem: Problem;
+  problem: CropPestEntry;
   severity: Severity;
   photoName: string;
   photoResult: DiseaseResult | null;
@@ -533,7 +540,7 @@ function SolutionDetail({
         title={problem.name}
         subtitle={`ফসল: ${problem.crops}`}
         onBack={onBack}
-        icon={<span className="text-3xl">{problem.emoji}</span>}
+        icon={<CropIcon crop={problem.cropList[0]} className="text-3xl" />}
         action={
           <span className="shrink-0 rounded-full bg-white/15 px-2.5 py-1 text-xs font-bold text-white">
             {SEVERITY_LABEL[severity]}
@@ -559,6 +566,10 @@ function SolutionDetail({
             <p className="text-xs font-bold text-gray-500">সম্ভাব্য সমস্যা</p>
           </div>
           <p className="text-sm leading-relaxed text-gray-800">{problem.symptoms}</p>
+          <p className="mt-2 text-xs text-gray-600">
+            <span className="font-bold">কখন স্প্রে:</span> {TRIGGER_LABEL[problem.trigger]}
+            {problem.threshold ? ` — ${problem.threshold}` : ""}
+          </p>
           {photoName && (
             <p className="mt-2 truncate text-xs text-emerald-700">
               ছবি যোগ করা হয়েছে: {photoName}
@@ -602,6 +613,12 @@ function SolutionDetail({
             নিচের তথ্যটি সাধারণ গাইড। পণ্যের formulation, registration ও label অনুযায়ী dose এবং
             ব্যবহার পদ্ধতি অবশ্যই যাচাই করুন।
           </div>
+          {problem.chemicals.length === 0 && (
+            <p className="rounded-xl bg-gray-50 p-3 text-sm leading-relaxed text-gray-800">
+              {problem.noSprayNote ??
+                "সরকারি সূত্রে এই সমস্যার জন্য কোনো রাসায়নিকের মাত্রা দেওয়া নেই — উপরের জৈব পদ্ধতি মেনে চলুন ও কৃষি কর্মকর্তার পরামর্শ নিন।"}
+            </p>
+          )}
           <div className="space-y-3">
             {problem.chemicals.map((c, i) => (
               <div key={i} className="border border-gray-100 rounded-xl p-3 bg-gray-50">
@@ -618,6 +635,14 @@ function SolutionDetail({
                     <p className="text-gray-800 font-medium">{c.method}</p>
                   </div>
                 </div>
+                <a
+                  href={c.source.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-2 block text-[11px] text-emerald-700 underline underline-offset-2"
+                >
+                  সূত্র: {c.source.label}
+                </a>
               </div>
             ))}
           </div>
@@ -640,8 +665,9 @@ function SolutionDetail({
             <li className="flex gap-2">
               <Clock className="mt-0.5 h-4 w-4 shrink-0" />
               <span>
-                ফসল তোলার অন্তত {problem.phi ?? "১৪ দিন"} আগে স্প্রে বন্ধ রাখুন; label-এর PHI
-              অগ্রাধিকার দিন
+                {problem.phi
+                  ? `ফসল তোলার অন্তত ${problem.phi} আগে স্প্রে বন্ধ রাখুন; label-এর PHI অগ্রাধিকার দিন`
+                  : "ফসল তোলার আগে কত দিন স্প্রে বন্ধ রাখতে হবে তা প্যাকেটের লেবেলে (PHI) দেখে মেনে চলুন"}
               </span>
             </li>
             <li className="flex gap-2">
@@ -652,10 +678,24 @@ function SolutionDetail({
             </li>
           </ul>
         </div>
-        <p className="text-xs text-gray-500 leading-relaxed px-1 pt-3">
-          * তথ্যসূত্র: কৃষি সম্প্রসারণ অধিদপ্তর (DAE) অনুমোদিত তালিকা। ব্যবহারের পূর্বে স্থানীয়
-          কৃষি কর্মকর্তার পরামর্শ নিন।
-        </p>
+        <div className="text-xs text-gray-500 leading-relaxed px-1 pt-3">
+          <p>* তথ্যসূত্র (ফসল পরিকল্পনা ও সবজি গাইডের স্প্রে পরামর্শের সাথে একই):</p>
+          <ul className="mt-1 space-y-0.5">
+            {problem.sources.map((s) => (
+              <li key={s.url}>
+                <a
+                  href={s.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-emerald-700 underline underline-offset-2"
+                >
+                  {s.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-1">ব্যবহারের পূর্বে স্থানীয় কৃষি কর্মকর্তার পরামর্শ নিন।</p>
+        </div>
       </section>
 
       <div className="mx-auto max-w-3xl px-4 sm:px-6 mt-4 grid grid-cols-2 gap-2.5">
