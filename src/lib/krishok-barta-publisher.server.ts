@@ -1,6 +1,6 @@
 import { collectNewsPreview } from "@/lib/news-preview.server";
 import { newsPostPreview } from "@/lib/news-preview";
-import { isDhakaNewsToday, parseNewsRanking, choosePickWithImage, dhakaDate, preparationReceipt, type NewsPick } from "@/lib/krishok-barta";
+import { isDhakaNewsToday, parseNewsRanking, choosePickWithImage, dhakaDate, preparationReceipt, staleJobBlock, type NewsPick } from "@/lib/krishok-barta";
 import type { supabaseAdmin } from "@/integrations/supabase/client.server";
 
 // "কৃষক বার্তা": daily at 08:00 Dhaka, analyses today's agri news across Bangladesh
@@ -96,6 +96,19 @@ export async function prepareKrishokBarta(): Promise<Response> {
   if (!setting.is_active) return Response.json({ ok: true, skipped: "disabled" });
   const date = dhakaDate();
   const token = crypto.randomUUID();
+  // Self-heal: a pause or stuck lease from an earlier day used to block every later day
+  // until an admin pressed resume. Clear it (keeping the reason) so today runs once.
+  const state = await admin.from("krishok_barta_job_state")
+    .select("paused,pause_reason,lease_token,lease_until,attempt_date").eq("id", true).maybeSingle();
+  const stale = state.data ? staleJobBlock(state.data, date) : null;
+  if (stale && state.data) {
+    const reason = state.data.pause_reason ?? "আগের প্রস্তুতি মাঝপথে থেমে গিয়েছিল";
+    const cleared = await admin.from("krishok_barta_job_state").update({
+      paused: false, pause_reason: null, lease_token: null, lease_until: null,
+      last_error: `আগের দিনের বিরতি স্বয়ংক্রিয়ভাবে তোলা হয়েছে: ${reason}`, updated_at: new Date().toISOString(),
+    }).eq("id", true).eq("paused", state.data.paused);
+    if (cleared.error) console.error("News job self-heal failed:", cleared.error.message);
+  }
   const lock = await admin.rpc("acquire_krishok_barta_preparation", { p_date: date, p_token: token });
   if (lock.error) return Response.json({ ok: false, error: "preparation unavailable" }, { status: 503 });
   if (!lock.data) return Response.json({ ok: true, skipped: "prepared, paused or already attempted" });
