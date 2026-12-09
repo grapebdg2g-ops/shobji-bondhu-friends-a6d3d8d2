@@ -59,3 +59,8 @@ Photos under CC BY-SA keep that licence for these resized copies.
 - `wheat-loose-smut.webp`: Sylvie Jacquin, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Charbon_nu.jpg
 - `wheat-rust.webp`: Rasbak, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Puccinia_recondita_f.sp._tritici_on_Triticum_aestivum,_Bruine_roest_op_gewone_tarwe.jpg
 - `whitefly.webp`: CSIRO, CC BY 3.0, https://commons.wikimedia.org/wiki/File:CSIRO_ScienceImage_7704_Silverleaf_whitefly_Bemisia_tabaci_biotype_B.jpg
+
+## Photos supplied by the project owner (Dec 2026)
+`chilli-anthracnose.webp`, `cowpea-rust.webp`, `leaf-miner.webp`, `okra-powdery.webp`, `purple-blotch.webp`, `rhizome-rot.webp`, `rice-bakanae.webp`, `rice-gall-midge.webp`, `rice-sheath-blight.webp`, `sesame-stem-rot.webp`, `sunflower-alternaria.webp`, `turmeric-leaf-spot.webp`
+
+Provided by the owner; resized to at most 720 px WebP. The owner is responsible for their usage rights.

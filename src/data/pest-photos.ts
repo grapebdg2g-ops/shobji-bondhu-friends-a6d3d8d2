@@ -7,8 +7,9 @@ export interface PestPhoto {
   src: string;
   /** Author as given on the Commons file page. */
   credit: string;
+  /** Empty for owner-supplied photos. */
   license: string;
-  /** Commons file page (author, licence and original). */
+  /** Commons file page (author, licence and original); empty for owner-supplied photos. */
   url: string;
 }
 
@@ -70,6 +71,22 @@ import p_wheat_rust from "@/assets/pests/wheat-rust.webp";
 import p_whitefly from "@/assets/pests/whitefly.webp";
 // @generated-imports-end
 
+// Photos supplied by the project owner (Dec 2026); the owner is responsible for their usage rights.
+import o_chilli_anthracnose from "@/assets/pests/chilli-anthracnose.webp";
+import o_cowpea_rust from "@/assets/pests/cowpea-rust.webp";
+import o_leaf_miner from "@/assets/pests/leaf-miner.webp";
+import o_okra_powdery from "@/assets/pests/okra-powdery.webp";
+import o_purple_blotch from "@/assets/pests/purple-blotch.webp";
+import o_rhizome_rot from "@/assets/pests/rhizome-rot.webp";
+import o_rice_bakanae from "@/assets/pests/rice-bakanae.webp";
+import o_rice_gall_midge from "@/assets/pests/rice-gall-midge.webp";
+import o_rice_sheath_blight from "@/assets/pests/rice-sheath-blight.webp";
+import o_sesame_stem_rot from "@/assets/pests/sesame-stem-rot.webp";
+import o_sunflower_alternaria from "@/assets/pests/sunflower-alternaria.webp";
+import o_turmeric_leaf_spot from "@/assets/pests/turmeric-leaf-spot.webp";
+
+const OWNER_CREDIT = "প্রকল্প মালিকের দেওয়া ছবি";
+
 /** Photo key → photo and credit. The key is also the asset file name. */
 const PHOTO_META: Record<string, PestPhoto> = {
   // @generated-meta-start
@@ -129,6 +146,18 @@ const PHOTO_META: Record<string, PestPhoto> = {
   "wheat-rust": { src: p_wheat_rust, credit: "Rasbak", license: "CC BY-SA 3.0", url: "https://commons.wikimedia.org/wiki/File:Puccinia_recondita_f.sp._tritici_on_Triticum_aestivum,_Bruine_roest_op_gewone_tarwe.jpg" },
   "whitefly": { src: p_whitefly, credit: "CSIRO", license: "CC BY 3.0", url: "https://commons.wikimedia.org/wiki/File:CSIRO_ScienceImage_7704_Silverleaf_whitefly_Bemisia_tabaci_biotype_B.jpg" },
   // @generated-meta-end
+  "chilli-anthracnose": { src: o_chilli_anthracnose, credit: OWNER_CREDIT, license: "", url: "" },
+  "cowpea-rust": { src: o_cowpea_rust, credit: OWNER_CREDIT, license: "", url: "" },
+  "leaf-miner": { src: o_leaf_miner, credit: OWNER_CREDIT, license: "", url: "" },
+  "okra-powdery": { src: o_okra_powdery, credit: OWNER_CREDIT, license: "", url: "" },
+  "purple-blotch": { src: o_purple_blotch, credit: OWNER_CREDIT, license: "", url: "" },
+  "rhizome-rot": { src: o_rhizome_rot, credit: OWNER_CREDIT, license: "", url: "" },
+  "rice-bakanae": { src: o_rice_bakanae, credit: OWNER_CREDIT, license: "", url: "" },
+  "rice-gall-midge": { src: o_rice_gall_midge, credit: OWNER_CREDIT, license: "", url: "" },
+  "rice-sheath-blight": { src: o_rice_sheath_blight, credit: OWNER_CREDIT, license: "", url: "" },
+  "sesame-stem-rot": { src: o_sesame_stem_rot, credit: OWNER_CREDIT, license: "", url: "" },
+  "sunflower-alternaria": { src: o_sunflower_alternaria, credit: OWNER_CREDIT, license: "", url: "" },
+  "turmeric-leaf-spot": { src: o_turmeric_leaf_spot, credit: OWNER_CREDIT, license: "", url: "" },
 };
 
 /** Threat id (stage-protection) → photo key. */
