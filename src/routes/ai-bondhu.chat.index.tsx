@@ -1,13 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { AiChatView } from "@/components/krishi/ai-chat-view";
 
-type ChatSearch = { q?: string };
+type ChatSearch = { q?: string; send?: boolean };
 
 export const Route = createFileRoute("/ai-bondhu/chat/")({
-  // `q` pre-fills the question box (from the AI hub and home prompt chips); it is never auto-sent.
+  // `q` pre-fills the question box (AI hub and home prompt chips). With `send`
+  // (home AI search bar) the question is sent once on arrival.
   validateSearch: (s: Record<string, unknown>): ChatSearch => {
     const q = typeof s.q === "string" ? s.q.trim().slice(0, 300) : "";
-    return q ? { q } : {};
+    if (!q) return {};
+    const send = s.send === true || s.send === "true" || s.send === 1 || s.send === "1";
+    return send ? { q, send: true } : { q };
   },
   component: NewChat,
   head: () => ({
@@ -29,6 +32,6 @@ export const Route = createFileRoute("/ai-bondhu/chat/")({
 });
 
 function NewChat() {
-  const { q } = Route.useSearch();
-  return <AiChatView initialInput={q} />;
+  const { q, send } = Route.useSearch();
+  return <AiChatView initialInput={q} autoSend={send} />;
 }
