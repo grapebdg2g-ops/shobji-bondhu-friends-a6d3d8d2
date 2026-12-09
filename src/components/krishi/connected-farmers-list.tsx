@@ -1,3 +1,4 @@
+import { toBn } from "@/lib/bn";
 import { useQuery } from "@tanstack/react-query";
 import { Users } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -33,7 +34,7 @@ export function ConnectedFarmersList({ profileId }: { profileId: string; current
         </div>
         {query.data && (
           <span className="ml-auto rounded-full bg-primary/10 px-2.5 py-1 text-[10px] font-extrabold text-primary">
-            {query.data.length} জন
+            {toBn(query.data.length)} জন
           </span>
         )}
       </div>

@@ -1,3 +1,4 @@
+import { toBn } from "@/lib/bn";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -231,7 +232,7 @@ function GroupChatPage() {
           <h1 className="truncate text-base font-black text-foreground">{g?.name ?? "..."}</h1>
           <p className="truncate text-xs text-muted-foreground">
             {g?.topic ? `${g.topic} · ` : ""}
-            {members.length} জন সদস্য
+            {toBn(members.length)} জন সদস্য
           </p>
         </button>
         <button
@@ -258,7 +259,7 @@ function GroupChatPage() {
             <div key={m.id} className={`flex ${mine ? "justify-end" : "justify-start"}`}>
               <div className="max-w-[78%]">
                 {showName && (
-                  <p className="mb-0.5 ml-2 text-[11px] font-bold text-muted-foreground">
+                  <p className="mb-0.5 ml-2 text-xs font-bold text-muted-foreground">
                     {sender?.name ?? "সাবেক সদস্য"}
                   </p>
                 )}
@@ -268,7 +269,7 @@ function GroupChatPage() {
                   {m.body}
                 </div>
                 <p
-                  className={`mt-0.5 text-[10px] text-muted-foreground ${mine ? "text-right mr-2" : "ml-2"}`}
+                  className={`mt-0.5 text-xs text-muted-foreground ${mine ? "text-right mr-2" : "ml-2"}`}
                 >
                   {new Date(m.created_at).toLocaleTimeString("bn-BD", {
                     hour: "numeric",
@@ -345,7 +346,7 @@ function GroupChatPage() {
                     {m.user_id === user?.id ? " (আপনি)" : ""}
                   </p>
                   {m.role === "admin" && (
-                    <p className="text-[11px] font-semibold text-primary">গ্রুপ অ্যাডমিন</p>
+                    <p className="text-xs font-semibold text-primary">গ্রুপ অ্যাডমিন</p>
                   )}
                 </div>
                 {isGroupAdmin && m.role !== "admin" && (

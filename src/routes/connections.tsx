@@ -117,7 +117,7 @@ function ConnectionsPage() {
         <div className="pointer-events-none absolute -right-14 -top-16 h-48 w-48 rounded-full bg-[#74C69D]/25 blur-3xl" />
         <div className="relative z-10 flex items-start justify-between gap-4">
           <div>
-            <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-white/65">
+            <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-white/65">
               কৃষক নেটওয়ার্ক
             </p>
             <h1 className="mt-1 text-2xl font-black tracking-tight text-white">আপনার কৃষক সংযোগ</h1>
@@ -246,7 +246,7 @@ function PersonCard({
               </h2>
               {profile.is_verified && <BadgeCheck className="h-4 w-4 shrink-0 text-primary" />}
             </div>
-            <p className="mt-0.5 flex items-center gap-1 truncate text-[11px] text-muted-foreground">
+            <p className="mt-0.5 flex items-center gap-1 truncate text-xs text-muted-foreground">
               <MapPin className="h-3 w-3 shrink-0" />
               {profile.upazila
                 ? `${profile.upazila}, ${profile.district}`
@@ -256,7 +256,7 @@ function PersonCard({
               {(profile.crops ?? []).slice(0, 2).map((crop) => (
                 <span
                   key={crop}
-                  className="rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-bold text-primary"
+                  className="rounded-full bg-primary/10 px-2 py-0.5 text-xs font-bold text-primary"
                 >
                   {crop}
                 </span>
@@ -296,7 +296,7 @@ function PersonCard({
             <MessageCircle className="h-4 w-4" />
           </button>
         ) : effectiveState === "outgoing_pending" ? (
-          <span className="shrink-0 rounded-full bg-amber-100 px-2.5 py-1 text-[10px] font-extrabold text-amber-700">
+          <span className="shrink-0 rounded-full bg-amber-100 px-2.5 py-1 text-xs font-extrabold text-amber-700">
             অপেক্ষায়
           </span>
         ) : (

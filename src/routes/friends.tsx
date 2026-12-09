@@ -1,8 +1,9 @@
+import { toBn } from "@/lib/bn";
+import { PageHeader } from "@/components/krishi/page-header";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
-  ArrowLeft,
   CalendarDays,
   MessageCircle,
   Phone,
@@ -108,47 +109,23 @@ function FriendsPage() {
   }, [friendsQuery.data, query, sortMode]);
 
   return (
-    <main className="min-h-screen bg-[#F0F2F5] pb-24 text-[#1C1E21]">
-      <header className="sticky top-0 z-20 border-b border-[#DADDE1] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.08)]">
-        <div className="mx-auto flex h-14 max-w-3xl items-center gap-3 px-3 sm:px-4">
-          <button
-            type="button"
-            onClick={() => navigate({ to: "/profile" })}
-            aria-label="প্রোফাইলে ফিরে যান"
-            className="flex h-9 w-9 items-center justify-center rounded-full bg-[#E4E6EB] text-[#1C1E21] transition hover:bg-[#D8DADF]"
-          >
-            <ArrowLeft className="h-5 w-5" />
-          </button>
-          <div className="min-w-0 flex-1">
-            <p className="truncate text-[11px] font-semibold text-[#65676B]">প্রোফাইল</p>
-            <h1 className="truncate text-lg font-extrabold leading-tight text-[#1C1E21]">
-              বন্ধু তালিকা
-            </h1>
-          </div>
-          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 text-primary">
-            <Users className="h-5 w-5" />
-          </div>
-        </div>
-      </header>
+    <main className="min-h-screen bg-background pb-28 text-foreground">
+      <PageHeader title="বন্ধু তালিকা" subtitle="আপনার সংযুক্ত কৃষক" backTo="/profile" />
 
       <div className="mx-auto max-w-3xl">
-        <section className="border-b border-[#DADDE1] bg-white px-4 pb-4 pt-5 sm:rounded-b-xl sm:border-x sm:px-6">
-          <div className="relative -mx-4 -mt-5 mb-4 h-20 overflow-hidden bg-gradient-to-r from-[#1B4332] via-[#2D6A4F] to-[#74C69D] sm:-mx-6">
-            <div className="absolute -right-8 -top-16 h-40 w-40 rounded-full bg-white/15 blur-2xl" />
-            <div className="absolute -bottom-20 left-1/3 h-36 w-36 rounded-full bg-[#F4A261]/20 blur-2xl" />
-          </div>
+        <section className="border-b border-border bg-white px-4 pb-4 pt-5 sm:mt-4 sm:rounded-xl sm:border-x sm:px-6">
           <div className="flex items-center gap-3">
-            <div className="-mt-3 flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full border-4 border-white bg-primary/10 text-2xl font-black text-primary shadow-sm">
+            <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full border-4 border-white bg-primary/10 text-2xl font-black text-primary shadow-sm">
               {user?.name?.charAt(0) ?? "ক"}
             </div>
             <div className="min-w-0">
-              <h2 className="text-xl font-extrabold text-[#1C1E21]">আপনার বন্ধুরা</h2>
-              <p className="mt-0.5 text-sm text-[#65676B]">
-                {friendsQuery.data?.length ?? 0} জন সংযুক্ত কৃষক · আপনার কৃষি নেটওয়ার্ক
+              <h2 className="text-xl font-extrabold text-foreground">আপনার বন্ধুরা</h2>
+              <p className="mt-0.5 text-sm text-muted-foreground">
+                {toBn(friendsQuery.data?.length ?? 0)} জন সংযুক্ত কৃষক · আপনার কৃষি নেটওয়ার্ক
               </p>
             </div>
           </div>
-          <div className="mt-5 flex border-b border-[#DADDE1]">
+          <div className="mt-5 flex border-b border-border">
             <div className="relative px-1 pb-3 text-sm font-extrabold text-primary">
               সব বন্ধু
               <span className="absolute inset-x-0 bottom-[-1px] h-0.5 rounded-full bg-primary" />
@@ -156,19 +133,19 @@ function FriendsPage() {
           </div>
         </section>
 
-        <section className="mt-3 border-y border-[#DADDE1] bg-white px-3 py-3 sm:rounded-xl sm:border sm:px-4">
+        <section className="mt-3 border-y border-border bg-white px-3 py-3 sm:rounded-xl sm:border sm:px-4">
           <div className="flex flex-col gap-2 sm:flex-row">
             <label className="relative min-w-0 flex-1">
-              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#65676B]" />
+              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <input
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="বন্ধু খুঁজুন"
-                className="h-10 w-full rounded-full bg-[#F0F2F5] pl-9 pr-4 text-sm text-[#1C1E21] outline-none placeholder:text-[#65676B] focus:ring-2 focus:ring-primary/25"
+                className="h-10 w-full rounded-full bg-muted pl-9 pr-4 text-sm text-foreground outline-none placeholder:text-muted-foreground focus:ring-2 focus:ring-primary/25"
               />
             </label>
-            <div className="flex h-10 items-center gap-1.5 rounded-full bg-[#F0F2F5] px-3 sm:w-64">
-              <SlidersHorizontal className="h-4 w-4 shrink-0 text-[#65676B]" />
+            <div className="flex h-10 items-center gap-1.5 rounded-full bg-muted px-3 sm:w-64">
+              <SlidersHorizontal className="h-4 w-4 shrink-0 text-muted-foreground" />
               <label htmlFor="friend-sort" className="sr-only">
                 বন্ধু সাজান
               </label>
@@ -176,7 +153,7 @@ function FriendsPage() {
                 id="friend-sort"
                 value={sortMode}
                 onChange={(event) => setSortMode(event.target.value as SortMode)}
-                className="min-w-0 flex-1 bg-transparent text-xs font-bold text-[#1C1E21] outline-none"
+                className="min-w-0 flex-1 bg-transparent text-xs font-bold text-foreground outline-none"
               >
                 <option value="newest">নতুন থেকে পুরোনো</option>
                 <option value="oldest">পুরোনো থেকে নতুন</option>
@@ -186,11 +163,11 @@ function FriendsPage() {
           </div>
         </section>
 
-        <section className="mt-3 border-y border-[#DADDE1] bg-white px-3 py-3 sm:rounded-xl sm:border sm:px-4">
+        <section className="mt-3 border-y border-border bg-white px-3 py-3 sm:rounded-xl sm:border sm:px-4">
           <div className="mb-2 flex items-center justify-between px-1">
-            <p className="text-sm font-extrabold text-[#1C1E21]">বন্ধুর তালিকা</p>
-            <p className="text-xs font-semibold text-[#65676B]">
-              {filteredFriends.length} জন দেখাচ্ছে
+            <p className="text-sm font-extrabold text-foreground">বন্ধুর তালিকা</p>
+            <p className="text-xs font-semibold text-muted-foreground">
+              {toBn(filteredFriends.length)} জন দেখাচ্ছে
             </p>
           </div>
           {friendsQuery.isLoading ? (
@@ -202,7 +179,7 @@ function FriendsPage() {
               text={query ? "এই নামে কোনো বন্ধু পাওয়া যায়নি" : "এখনো কোনো সংযুক্ত কৃষক নেই"}
             />
           ) : (
-            <div className="divide-y divide-[#E4E6EB]">
+            <div className="divide-y divide-muted">
               {filteredFriends.map(({ profile, connection }) => (
                 <FacebookFriendRow key={connection.id} profile={profile} connection={connection} />
               ))}
@@ -270,7 +247,7 @@ function FacebookFriendRow({
         <Link
           to="/u/$userId"
           params={{ userId: profile.id }}
-          className="flex min-w-0 flex-1 items-center gap-3 rounded-lg p-1 transition hover:bg-[#F0F2F5]"
+          className="flex min-w-0 flex-1 items-center gap-3 rounded-lg p-1 transition hover:bg-muted"
         >
           <div className="h-14 w-14 shrink-0 overflow-hidden rounded-full bg-primary/10 text-xl font-black text-primary">
             {profile.avatar_url ? (
@@ -286,10 +263,10 @@ function FacebookFriendRow({
             )}
           </div>
           <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-extrabold text-[#1C1E21]">
+            <p className="truncate text-sm font-extrabold text-foreground">
               {profile.name || "কৃষক"}
             </p>
-            <p className="mt-0.5 truncate text-xs text-[#65676B]">
+            <p className="mt-0.5 truncate text-xs text-muted-foreground">
               {profile.upazila
                 ? `${profile.upazila}, ${profile.district}`
                 : profile.district || "বাংলাদেশ"}
@@ -300,19 +277,19 @@ function FacebookFriendRow({
                 {profile.crops.slice(0, 4).map((crop) => (
                   <span
                     key={crop}
-                    className="rounded bg-[#E7F8EF] px-1.5 py-0.5 text-[10px] font-semibold leading-tight text-[#18A058]"
+                    className="rounded bg-[#E7F8EF] px-1.5 py-0.5 text-xs font-semibold leading-tight text-[#18A058]"
                   >
                     {crop}
                   </span>
                 ))}
                 {profile.crops.length > 4 && (
-                  <span className="text-[10px] font-semibold text-[#65676B]">
+                  <span className="text-xs font-semibold text-muted-foreground">
                     +{profile.crops.length - 4}
                   </span>
                 )}
               </div>
             )}
-            <p className="mt-1 flex items-center gap-1 text-[10px] font-semibold text-[#65676B]">
+            <p className="mt-1 flex items-center gap-1 text-xs font-semibold text-muted-foreground">
               <CalendarDays className="h-3 w-3" /> সংযুক্ত:{" "}
               {formatDate(connection.updated_at || connection.created_at)}
             </p>
@@ -324,7 +301,7 @@ function FacebookFriendRow({
             disabled={contactBusy}
             onClick={() => void contact("message")}
             aria-label={`${profile.name} কে মেসেজ করুন`}
-            className="flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 text-primary transition hover:bg-[#D8ECFF] disabled:opacity-50"
+            className="flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 text-primary transition hover:bg-primary/20 disabled:opacity-50"
           >
             <MessageCircle className="h-4 w-4" />
           </button>
@@ -392,7 +369,7 @@ function formatDate(value: string) {
 
 function FriendSkeletons() {
   return (
-    <div className="divide-y divide-[#E4E6EB]">
+    <div className="divide-y divide-muted">
       {Array.from({ length: 5 }).map((_, index) => (
         <div key={index} className="flex items-center gap-3 px-1 py-3">
           <Skeleton className="h-14 w-14 rounded-full" />
@@ -410,9 +387,9 @@ function FriendSkeletons() {
 function EmptyFriends({ text }: { text: string }) {
   return (
     <div className="px-4 py-12 text-center">
-      <Users className="mx-auto h-9 w-9 text-[#BCC0C4]" />
-      <p className="mt-3 text-sm font-bold text-[#65676B]">{text}</p>
-      <p className="mt-1 text-xs text-[#8A8D91]">
+      <Users className="mx-auto h-9 w-9 text-muted-foreground/60" />
+      <p className="mt-3 text-sm font-bold text-muted-foreground">{text}</p>
+      <p className="mt-1 text-xs text-muted-foreground">
         সকল কৃষক পেজ থেকে আরও কৃষকের সঙ্গে সংযোগ তৈরি করুন।
       </p>
     </div>
