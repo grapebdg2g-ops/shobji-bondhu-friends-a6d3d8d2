@@ -1,3 +1,4 @@
+import { PageHeader } from "@/components/krishi/page-header";
 import { stageAtDay } from "@/lib/crop-stage";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
@@ -17,7 +18,6 @@ import {
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useUser } from "@/contexts/user-context";
-import { BackButton } from "@/components/krishi/back-button";
 import { GuestPrompt } from "@/components/krishi/guest-prompt";
 import { NotificationToggle } from "@/components/krishi/notification-toggle";
 import { MASTER_CROP_LABELS } from "@/lib/crop-options";
@@ -267,19 +267,13 @@ function CropDiaryPage() {
 
   if (!user)
     return (
-      <main className="min-h-screen bg-[#F6FBF7] pb-24">
-        <header
-          className="rounded-b-[32px] px-4 pb-7 pt-6 text-white"
-          style={{ background: "var(--gradient-brand)" }}
-        >
-          <div className="mx-auto max-w-3xl">
-            <BackButton to="/dashboard" label="হোমে ফিরে যান" />
-            <h1 className="mt-5 text-2xl font-black">ফসল ডায়েরি</h1>
-            <p className="mt-1 text-sm text-white/75">
-              আজকের কাজ, রিমাইন্ডার ও গাছের অবস্থা এক জায়গায় রাখুন।
-            </p>
-          </div>
-        </header>
+      <main className="min-h-screen bg-background pb-28">
+        <PageHeader
+          title="ফসল ডায়েরি"
+          subtitle="আজকের কাজ, রিমাইন্ডার ও গাছের অবস্থা এক জায়গায়"
+          backTo="/dashboard"
+          backLabel="হোমে ফিরে যান"
+        />
         <section className="mx-auto mt-5 max-w-3xl px-4">
           <GuestPrompt text="আপনার ফসল ডায়েরি দেখতে লগইন করুন।" />
         </section>
@@ -287,29 +281,14 @@ function CropDiaryPage() {
     );
 
   return (
-    <main className="min-h-screen bg-[#F6FBF7] pb-24">
-      <header
-        className="rounded-b-[32px] px-4 pb-7 pt-6 text-white"
-        style={{ background: "var(--gradient-brand)" }}
-      >
-        <div className="mx-auto max-w-3xl">
-          <BackButton to="/dashboard" label="হোমে ফিরে যান" />
-          <div className="mt-5 flex items-end justify-between gap-3">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.15em] text-white/70">
-                আপনার খামারের নোটবুক
-              </p>
-              <h1 className="mt-1 text-2xl font-black">ফসল ডায়েরি</h1>
-              <p className="mt-1 text-sm text-white/75">
-                আজকের কাজ, রিমাইন্ডার ও গাছের অবস্থা এক জায়গায় রাখুন।
-              </p>
-            </div>
-            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/15 ring-1 ring-white/25">
-              <NotebookPen className="h-7 w-7" />
-            </span>
-          </div>
-        </div>
-      </header>
+    <main className="min-h-screen bg-background pb-28">
+      <PageHeader
+        title="ফসল ডায়েরি"
+        subtitle="আজকের কাজ, রিমাইন্ডার ও গাছের অবস্থা এক জায়গায়"
+        backTo="/dashboard"
+        backLabel="হোমে ফিরে যান"
+        overlap
+      />
 
       <nav className="relative z-10 mx-auto -mt-4 max-w-3xl px-4" aria-label="ফসল ডায়েরি ট্যাব">
         <div className="grid grid-cols-3 gap-1 rounded-2xl border border-border bg-card p-1 shadow-[var(--shadow-card)]">
@@ -340,7 +319,7 @@ function CropDiaryPage() {
           onClick={() => setTab("today")}
           className="home-pressable rounded-2xl border border-[#D8F0DF] bg-white p-3 text-left shadow-[0_8px_24px_-20px_rgba(27,67,50,0.9)]"
         >
-          <p className="text-[10px] font-bold text-[#6B7280]">চলমান প্ল্যান</p>
+          <p className="text-xs font-bold text-muted-foreground">চলমান প্ল্যান</p>
           <p className="mt-1 text-lg font-black text-[#2D6A4F]">{toBn(plans.length)}</p>
         </button>
         <button
@@ -348,7 +327,7 @@ function CropDiaryPage() {
           onClick={() => setTab("today")}
           className="home-pressable rounded-2xl border border-[#DDECF8] bg-white p-3 text-left shadow-[0_8px_24px_-20px_rgba(27,67,50,0.9)]"
         >
-          <p className="text-[10px] font-bold text-[#6B7280]">আজকের কাজ</p>
+          <p className="text-xs font-bold text-muted-foreground">আজকের কাজ</p>
           <p className="mt-1 text-lg font-black text-sky-700">
             {toBn(completedTodayTasks)}/{toBn(todayTasks.length)}
           </p>
@@ -358,7 +337,7 @@ function CropDiaryPage() {
           onClick={() => setTab("reminders")}
           className="home-pressable rounded-2xl border border-[#F6E4B9] bg-white p-3 text-left shadow-[0_8px_24px_-20px_rgba(27,67,50,0.9)]"
         >
-          <p className="text-[10px] font-bold text-[#6B7280]">বকেয়া রিমাইন্ডার</p>
+          <p className="text-xs font-bold text-muted-foreground">বকেয়া রিমাইন্ডার</p>
           <p className="mt-1 text-lg font-black text-amber-700">{toBn(dueReminders.length)}</p>
         </button>
         <button
@@ -366,7 +345,7 @@ function CropDiaryPage() {
           onClick={() => setTab("diary")}
           className="home-pressable rounded-2xl border border-[#E7DDF6] bg-white p-3 text-left shadow-[0_8px_24px_-20px_rgba(27,67,50,0.9)]"
         >
-          <p className="text-[10px] font-bold text-[#6B7280]">ডায়েরি নোট</p>
+          <p className="text-xs font-bold text-muted-foreground">ডায়েরি নোট</p>
           <p className="mt-1 text-lg font-black text-violet-700">{toBn(entries.length)}</p>
         </button>
       </div>
@@ -450,7 +429,7 @@ function TodayPlan({
       <section className="rounded-[28px] border border-white/80 bg-white p-4 shadow-[0_18px_42px_-24px_rgba(27,67,50,0.55)]">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <p className="text-[11px] font-extrabold uppercase tracking-[0.15em] text-[#52B788]">
+            <p className="text-xs font-extrabold uppercase tracking-[0.15em] text-primary">
               ব্যক্তিগত পরিকল্পনা
             </p>
             <h2 className="mt-1 text-xl font-black text-gray-900">আজকের কাজ</h2>
@@ -470,7 +449,7 @@ function TodayPlan({
         </div>
         <div className="mt-4 space-y-2">
           {tasks.length === 0 ? (
-            <div className="rounded-2xl bg-[#F6FBF7] p-4 text-center">
+            <div className="rounded-2xl bg-background p-4 text-center">
               <Sprout className="mx-auto h-8 w-8 text-primary" />
               <p className="mt-2 text-sm font-bold text-gray-900">
                 আগে একটি ফসল পরিকল্পনা তৈরি করুন
@@ -503,7 +482,7 @@ function TodayPlan({
                     >
                       {item.task.title}
                     </span>
-                    <span className="mt-0.5 block truncate text-[11px] text-gray-500">
+                    <span className="mt-0.5 block truncate text-xs text-gray-500">
                       {item.plan.crop_type} · {item.stageName}
                     </span>
                   </span>
@@ -546,7 +525,7 @@ function TodayPlan({
 
       {latestEntry && (
         <section className="rounded-2xl border border-border bg-card p-4">
-          <p className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+          <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
             সর্বশেষ ডায়েরি
           </p>
           <div className="mt-2 flex items-start gap-3">
@@ -591,7 +570,7 @@ function DiaryTab({
     <>
       <div className="flex items-center justify-between gap-3">
         <div>
-          <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#52B788]">
+          <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-primary">
             মাঠের ডায়েরি
           </p>
           <h2 className="mt-1 text-xl font-black text-gray-900">আপনার নোট</h2>
@@ -651,14 +630,14 @@ function DiaryTab({
                   </span>
                   <div className="min-w-0">
                     <p className="truncate text-sm font-bold text-foreground">{entry.crop_type}</p>
-                    <p className="text-[11px] text-muted-foreground">
+                    <p className="text-xs text-muted-foreground">
                       {dateLabel(entry.entry_date)}
                     </p>
                   </div>
                 </div>
                 <div className="flex shrink-0 items-center gap-2">
                   <span
-                    className={`rounded-full px-2 py-1 text-[10px] font-bold ${entry.status === "ভালো" ? "bg-emerald-100 text-emerald-700" : entry.status === "সতর্কতা" ? "bg-amber-100 text-amber-700" : "bg-red-100 text-red-700"}`}
+                    className={`rounded-full px-2 py-1 text-xs font-bold ${entry.status === "ভালো" ? "bg-emerald-100 text-emerald-700" : entry.status === "সতর্কতা" ? "bg-amber-100 text-amber-700" : "bg-red-100 text-red-700"}`}
                   >
                     {entry.status}
                   </span>
@@ -700,7 +679,7 @@ function ReminderTab({
     <>
       <div className="flex items-center justify-between gap-3">
         <div>
-          <p className="text-xs font-bold uppercase tracking-wider text-[#52B788]">
+          <p className="text-xs font-bold uppercase tracking-wider text-primary">
             কোনো কাজ ভুলবেন না
           </p>
           <h2 className="mt-1 text-xl font-black text-gray-900">স্মার্ট রিমাইন্ডার</h2>
@@ -907,7 +886,7 @@ function DiaryForm({
                   }}
                 />
                 <div className="flex items-center justify-between border-t border-[#F0E6C8] bg-[#F7FBEF] px-4 py-2">
-                  <span className="text-[10px] font-bold tracking-widest text-[#B08B3E]">
+                  <span className="text-xs font-bold tracking-widest text-[#B08B3E]">
                     আজকের ডায়েরি
                   </span>
                   <div className="flex gap-1" aria-hidden>
