@@ -1,3 +1,4 @@
+import { toBn } from "@/lib/bn";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { Check } from "lucide-react";
@@ -108,8 +109,13 @@ function RegisterPage() {
         />
 
         <div>
-          <Label className="text-base font-semibold mb-2 block">আপনার ফসল</Label>
-          <div className="grid grid-cols-3 gap-2">
+          <Label className="text-base font-semibold mb-2 block">
+            আপনার ফসল{" "}
+            <span className="text-sm font-normal text-muted-foreground">
+              {crops.length ? `(${toBn(crops.length)}টি বাছাই)` : "(এক বা একাধিক বাছাই করুন)"}
+            </span>
+          </Label>
+          <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
             {CROPS.map((c) => {
               const active = crops.includes(c);
               return (
