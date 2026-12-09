@@ -1,8 +1,8 @@
+import { PageHeader } from "@/components/krishi/page-header";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useCallback, useEffect, useState } from "react";
 import {
-  ArrowLeft,
   Bell,
   BellOff,
   MessageSquare,
@@ -162,27 +162,14 @@ function PriceAlertsPage() {
     }`;
 
   return (
-    <main className="min-h-screen bg-background pb-24">
-      <header
-        className="px-4 pt-10 pb-5 rounded-b-3xl"
-        style={{ background: "var(--gradient-brand)" }}
-      >
-        <div className="flex items-center gap-4 text-white">
-          <Link
-            to="/prices"
-            aria-label="ফিরে যান"
-            className="h-11 w-11 rounded-full bg-white/15 flex items-center justify-center"
-          >
-            <ArrowLeft className="h-5 w-5" />
-          </Link>
-          <div>
-            <h1 className="text-xl font-bold">দামের অ্যালার্ট</h1>
-            <p className="text-xs text-white/80">দাম বদলালে মোবাইলে জানিয়ে দেব</p>
-          </div>
-        </div>
-      </header>
+    <main className="min-h-screen bg-background pb-28">
+      <PageHeader
+        title="দামের অ্যালার্ট"
+        subtitle="দাম বদলালে মোবাইলে জানিয়ে দেব"
+        backTo="/prices"
+      />
 
-      <section className="px-4 mt-4">
+      <section className="mx-auto mt-4 max-w-3xl px-4 sm:px-6">
         <div className="rounded-2xl bg-card p-4 shadow-[var(--shadow-card)] space-y-4">
           <h2 className="font-bold text-base">নতুন অ্যালার্ট</h2>
 
@@ -347,7 +334,7 @@ function PriceAlertsPage() {
         </div>
       </section>
 
-      <section className="px-4 mt-5 space-y-2">
+      <section className="mx-auto mt-5 max-w-3xl space-y-2 px-4 sm:px-6">
         <h2 className="font-bold text-base">আমার অ্যালার্ট</h2>
         {loading ? (
           <div className="py-8">

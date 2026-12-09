@@ -35,7 +35,6 @@ import { Route as OfflineRouteImport } from './routes/offline'
 import { Route as OnboardingRouteImport } from './routes/onboarding'
 import { Route as OrganicFertilizerRouteImport } from './routes/organic-fertilizer'
 import { Route as PriceAlertsRouteImport } from './routes/price-alerts'
-import { Route as PricePredictionRouteImport } from './routes/price-prediction'
 import { Route as PricesRouteImport } from './routes/prices'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as WeatherRouteImport } from './routes/weather'
@@ -67,6 +66,7 @@ import { Route as CropProtectionIndexRouteImport } from './routes/crop-protectio
 import { Route as CropProtectionCropRouteImport } from './routes/crop-protection.$crop'
 import { Route as GroupsGroupIdRouteImport } from './routes/groups.$groupId'
 import { Route as MessagesUserIdRouteImport } from './routes/messages.$userId'
+import { Route as PricePredictionIndexRouteImport } from './routes/price-prediction.index'
 import { Route as PricePredictionHistoryRouteImport } from './routes/price-prediction.history'
 import { Route as ProfileIndexRouteImport } from './routes/profile.index'
 import { Route as ProfileDiseaseHistoryRouteImport } from './routes/profile.disease-history'
@@ -219,11 +219,6 @@ const OrganicFertilizerRoute = OrganicFertilizerRouteImport.update({
 const PriceAlertsRoute = PriceAlertsRouteImport.update({
   id: '/price-alerts',
   path: '/price-alerts',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PricePredictionRoute = PricePredictionRouteImport.update({
-  id: '/price-prediction',
-  path: '/price-prediction',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PricesRoute = PricesRouteImport.update({
@@ -383,10 +378,15 @@ const MessagesUserIdRoute = MessagesUserIdRouteImport.update({
   path: '/$userId',
   getParentRoute: () => MessagesRoute,
 } as any)
+const PricePredictionIndexRoute = PricePredictionIndexRouteImport.update({
+  id: '/price-prediction/',
+  path: '/price-prediction/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PricePredictionHistoryRoute = PricePredictionHistoryRouteImport.update({
-  id: '/history',
-  path: '/history',
-  getParentRoute: () => PricePredictionRoute,
+  id: '/price-prediction/history',
+  path: '/price-prediction/history',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ProfileIndexRoute = ProfileIndexRouteImport.update({
   id: '/profile/',
@@ -537,7 +537,6 @@ export interface FileRoutesByFullPath {
   '/onboarding': typeof OnboardingRoute
   '/organic-fertilizer': typeof OrganicFertilizerRoute
   '/price-alerts': typeof PriceAlertsRoute
-  '/price-prediction': typeof PricePredictionRouteWithChildren
   '/prices': typeof PricesRoute
   '/register': typeof RegisterRoute
   '/weather': typeof WeatherRoute
@@ -574,6 +573,7 @@ export interface FileRoutesByFullPath {
   '/ai-bondhu/': typeof AiBondhuIndexRoute
   '/crop-guide/': typeof CropGuideIndexRoute
   '/crop-protection/': typeof CropProtectionIndexRoute
+  '/price-prediction/': typeof PricePredictionIndexRoute
   '/profile/': typeof ProfileIndexRoute
   '/vegetable-guide/': typeof VegetableGuideIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
@@ -618,7 +618,6 @@ export interface FileRoutesByTo {
   '/onboarding': typeof OnboardingRoute
   '/organic-fertilizer': typeof OrganicFertilizerRoute
   '/price-alerts': typeof PriceAlertsRoute
-  '/price-prediction': typeof PricePredictionRouteWithChildren
   '/prices': typeof PricesRoute
   '/register': typeof RegisterRoute
   '/weather': typeof WeatherRoute
@@ -655,6 +654,7 @@ export interface FileRoutesByTo {
   '/ai-bondhu': typeof AiBondhuIndexRoute
   '/crop-guide': typeof CropGuideIndexRoute
   '/crop-protection': typeof CropProtectionIndexRoute
+  '/price-prediction': typeof PricePredictionIndexRoute
   '/profile': typeof ProfileIndexRoute
   '/vegetable-guide': typeof VegetableGuideIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
@@ -702,7 +702,6 @@ export interface FileRoutesById {
   '/onboarding': typeof OnboardingRoute
   '/organic-fertilizer': typeof OrganicFertilizerRoute
   '/price-alerts': typeof PriceAlertsRoute
-  '/price-prediction': typeof PricePredictionRouteWithChildren
   '/prices': typeof PricesRoute
   '/register': typeof RegisterRoute
   '/weather': typeof WeatherRoute
@@ -739,6 +738,7 @@ export interface FileRoutesById {
   '/ai-bondhu/': typeof AiBondhuIndexRoute
   '/crop-guide/': typeof CropGuideIndexRoute
   '/crop-protection/': typeof CropProtectionIndexRoute
+  '/price-prediction/': typeof PricePredictionIndexRoute
   '/profile/': typeof ProfileIndexRoute
   '/vegetable-guide/': typeof VegetableGuideIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
@@ -787,7 +787,6 @@ export interface FileRouteTypes {
     | '/onboarding'
     | '/organic-fertilizer'
     | '/price-alerts'
-    | '/price-prediction'
     | '/prices'
     | '/register'
     | '/weather'
@@ -824,6 +823,7 @@ export interface FileRouteTypes {
     | '/ai-bondhu/'
     | '/crop-guide/'
     | '/crop-protection/'
+    | '/price-prediction/'
     | '/profile/'
     | '/vegetable-guide/'
     | '/.lovable/oauth/consent'
@@ -868,7 +868,6 @@ export interface FileRouteTypes {
     | '/onboarding'
     | '/organic-fertilizer'
     | '/price-alerts'
-    | '/price-prediction'
     | '/prices'
     | '/register'
     | '/weather'
@@ -905,6 +904,7 @@ export interface FileRouteTypes {
     | '/ai-bondhu'
     | '/crop-guide'
     | '/crop-protection'
+    | '/price-prediction'
     | '/profile'
     | '/vegetable-guide'
     | '/.lovable/oauth/consent'
@@ -951,7 +951,6 @@ export interface FileRouteTypes {
     | '/onboarding'
     | '/organic-fertilizer'
     | '/price-alerts'
-    | '/price-prediction'
     | '/prices'
     | '/register'
     | '/weather'
@@ -988,6 +987,7 @@ export interface FileRouteTypes {
     | '/ai-bondhu/'
     | '/crop-guide/'
     | '/crop-protection/'
+    | '/price-prediction/'
     | '/profile/'
     | '/vegetable-guide/'
     | '/.lovable/oauth/consent'
@@ -1035,7 +1035,6 @@ export interface RootRouteChildren {
   OnboardingRoute: typeof OnboardingRoute
   OrganicFertilizerRoute: typeof OrganicFertilizerRoute
   PriceAlertsRoute: typeof PriceAlertsRoute
-  PricePredictionRoute: typeof PricePredictionRouteWithChildren
   PricesRoute: typeof PricesRoute
   RegisterRoute: typeof RegisterRoute
   WeatherRoute: typeof WeatherRoute
@@ -1049,12 +1048,14 @@ export interface RootRouteChildren {
   CropFinancePlanIdRoute: typeof CropFinancePlanIdRoute
   CropProtectionCropRoute: typeof CropProtectionCropRoute
   GroupsGroupIdRoute: typeof GroupsGroupIdRoute
+  PricePredictionHistoryRoute: typeof PricePredictionHistoryRoute
   ProfileDiseaseHistoryRoute: typeof ProfileDiseaseHistoryRoute
   SeasonReportPlanIdRoute: typeof SeasonReportPlanIdRoute
   UUserIdRoute: typeof UUserIdRoute
   VegetableGuideSlugRoute: typeof VegetableGuideSlugRoute
   AiBondhuIndexRoute: typeof AiBondhuIndexRoute
   CropProtectionIndexRoute: typeof CropProtectionIndexRoute
+  PricePredictionIndexRoute: typeof PricePredictionIndexRoute
   ProfileIndexRoute: typeof ProfileIndexRoute
   VegetableGuideIndexRoute: typeof VegetableGuideIndexRoute
   DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
@@ -1255,13 +1256,6 @@ declare module '@tanstack/react-router' {
       path: '/price-alerts'
       fullPath: '/price-alerts'
       preLoaderRoute: typeof PriceAlertsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/price-prediction': {
-      id: '/price-prediction'
-      path: '/price-prediction'
-      fullPath: '/price-prediction'
-      preLoaderRoute: typeof PricePredictionRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/prices': {
@@ -1481,12 +1475,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MessagesUserIdRouteImport
       parentRoute: typeof MessagesRoute
     }
+    '/price-prediction/': {
+      id: '/price-prediction/'
+      path: '/price-prediction'
+      fullPath: '/price-prediction/'
+      preLoaderRoute: typeof PricePredictionIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/price-prediction/history': {
       id: '/price-prediction/history'
-      path: '/history'
+      path: '/price-prediction/history'
       fullPath: '/price-prediction/history'
       preLoaderRoute: typeof PricePredictionHistoryRouteImport
-      parentRoute: typeof PricePredictionRoute
+      parentRoute: typeof rootRouteImport
     }
     '/profile/': {
       id: '/profile/'
@@ -1719,18 +1720,6 @@ const MessagesRouteWithChildren = MessagesRoute._addFileChildren(
   MessagesRouteChildren,
 )
 
-interface PricePredictionRouteChildren {
-  PricePredictionHistoryRoute: typeof PricePredictionHistoryRoute
-}
-
-const PricePredictionRouteChildren: PricePredictionRouteChildren = {
-  PricePredictionHistoryRoute: PricePredictionHistoryRoute,
-}
-
-const PricePredictionRouteWithChildren = PricePredictionRoute._addFileChildren(
-  PricePredictionRouteChildren,
-)
-
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRouteWithChildren,
@@ -1758,7 +1747,6 @@ const rootRouteChildren: RootRouteChildren = {
   OnboardingRoute: OnboardingRoute,
   OrganicFertilizerRoute: OrganicFertilizerRoute,
   PriceAlertsRoute: PriceAlertsRoute,
-  PricePredictionRoute: PricePredictionRouteWithChildren,
   PricesRoute: PricesRoute,
   RegisterRoute: RegisterRoute,
   WeatherRoute: WeatherRoute,
@@ -1773,12 +1761,14 @@ const rootRouteChildren: RootRouteChildren = {
   CropFinancePlanIdRoute: CropFinancePlanIdRoute,
   CropProtectionCropRoute: CropProtectionCropRoute,
   GroupsGroupIdRoute: GroupsGroupIdRoute,
+  PricePredictionHistoryRoute: PricePredictionHistoryRoute,
   ProfileDiseaseHistoryRoute: ProfileDiseaseHistoryRoute,
   SeasonReportPlanIdRoute: SeasonReportPlanIdRoute,
   UUserIdRoute: UUserIdRoute,
   VegetableGuideSlugRoute: VegetableGuideSlugRoute,
   AiBondhuIndexRoute: AiBondhuIndexRoute,
   CropProtectionIndexRoute: CropProtectionIndexRoute,
+  PricePredictionIndexRoute: PricePredictionIndexRoute,
   ProfileIndexRoute: ProfileIndexRoute,
   VegetableGuideIndexRoute: VegetableGuideIndexRoute,
   DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,

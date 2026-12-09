@@ -1,9 +1,9 @@
+import { PageHeader } from "@/components/krishi/page-header";
 import { CropIcon } from "@/components/krishi/crop-icon";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useMemo, useState } from "react";
 import {
-  ArrowLeft,
   TrendingUp,
   TrendingDown,
   ArrowRight,
@@ -46,7 +46,7 @@ const searchSchema = z.object({
   district: z.string().optional(),
 });
 
-export const Route = createFileRoute("/price-prediction")({
+export const Route = createFileRoute("/price-prediction/")({
   validateSearch: (s) => searchSchema.parse(s),
   component: PricePredictionPage,
   head: () => ({
@@ -190,28 +190,22 @@ function PricePredictionPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 pb-24">
-      <header className="bg-gradient-to-r from-emerald-600 to-green-700 text-white px-4 py-4 sticky top-0 z-10 shadow">
-        <div className="flex items-center gap-4">
-          <button
-            onClick={() => (result ? handleReset() : navigate({ to: "/prices" }))}
-            className="p-1 -ml-1"
-            aria-label="ফিরে যান"
-          >
-            <ArrowLeft className="w-6 h-6" />
-          </button>
-          <div className="flex-1">
-            <h1 className="text-lg font-bold leading-tight">দামের পূর্বাভাস</h1>
-            <p className="text-xs text-emerald-100">AI + বাজার ডেটা বিশ্লেষণ</p>
-          </div>
+    <div className="min-h-screen bg-background pb-28">
+      <PageHeader
+        title="দামের পূর্বাভাস"
+        subtitle="AI + বাজার ডেটা বিশ্লেষণ"
+        onBack={() => (result ? handleReset() : navigate({ to: "/prices" }))}
+        action={
           <button
             onClick={() => navigate({ to: "/price-prediction/history" })}
-            className="flex items-center gap-1 text-xs font-semibold bg-white/20 hover:bg-white/30 rounded-full px-3 py-1.5"
+            data-guest-allow
+            className="flex min-h-10 items-center gap-1 rounded-full bg-white/15 px-3 text-xs font-semibold"
           >
-            <History className="h-3.5 w-3.5" /> ইতিহাস
+            <History className="h-4 w-4" /> ইতিহাস
           </button>
-        </div>
-      </header>
+        }
+      />
+      <div className="mx-auto max-w-3xl">
 
       {!result && !loading && (
         <>
@@ -245,6 +239,7 @@ function PricePredictionPage() {
           onShare={handleShare}
         />
       )}
+      </div>
     </div>
   );
 }
