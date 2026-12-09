@@ -685,14 +685,18 @@ function SolutionDetail({
           />
           <figcaption className="mt-1 px-1 text-[10px] text-gray-500">
             ছবি:{" "}
-            <a
-              href={problem.photo.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline underline-offset-2"
-            >
-              {problem.photo.credit}, {problem.photo.license}, Wikimedia Commons
-            </a>
+            {problem.photo.url ? (
+              <a
+                href={problem.photo.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-2"
+              >
+                {problem.photo.credit}, {problem.photo.license}, Wikimedia Commons
+              </a>
+            ) : (
+              problem.photo.credit
+            )}
           </figcaption>
         </figure>
       )}
