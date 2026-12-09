@@ -1,8 +1,8 @@
+import { PageHeader } from "@/components/krishi/page-header";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
-  ArrowLeft,
   BadgeCheck,
   LocateFixed,
   MapPin,
@@ -111,25 +111,14 @@ function AgriShopsPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#F0FFF4] pb-24 md:max-w-[640px] md:mx-auto">
-      <header
-        className="px-5 pt-8 pb-5 rounded-b-3xl text-white"
-        style={{ background: "var(--gradient-brand)" }}
-      >
-        <Link
-          to="/dashboard"
-          aria-label="ফিরে যান"
-          className="h-11 w-11 rounded-full bg-white/15 flex items-center justify-center mb-4"
-        >
-          <ArrowLeft className="h-5 w-5" />
-        </Link>
-        <h1 className="text-2xl font-bold inline-flex items-center gap-2">
-          <Store className="h-6 w-6" /> কাছের কৃষি দোকান
-        </h1>
-        <p className="text-sm text-white/80 mt-1">
-          সার, বীজ, কীটনাশক ও যন্ত্রপাতির দোকান খুঁজুন। আপনার চেনা দোকান যোগ করে অন্যদের সাহায্য করুন।
-        </p>
-      </header>
+    <main className="min-h-screen bg-background pb-28">
+      <PageHeader
+        title="কাছের কৃষি দোকান"
+        subtitle="সার, বীজ, কীটনাশক ও যন্ত্রপাতির দোকান"
+        backTo="/dashboard"
+        icon={<Store className="h-6 w-6 shrink-0" />}
+      />
+      <div className="mx-auto max-w-3xl">
 
       <section className="px-5 mt-4 bg-white mx-5 rounded-2xl p-4 ring-1 ring-emerald-100 space-y-3">
         <DistrictUpazilaPicker
@@ -216,7 +205,7 @@ function AgriShopsPage() {
                     {s.categories.map((c) => (
                       <span
                         key={c}
-                        className="rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] text-emerald-800"
+                        className="rounded-full bg-emerald-50 px-2 py-0.5 text-xs text-emerald-800"
                       >
                         {SHOP_CATEGORIES[c]}
                       </span>
@@ -285,6 +274,7 @@ function AgriShopsPage() {
           onClose={() => setAdding(false)}
         />
       )}
+      </div>
     </main>
   );
 }

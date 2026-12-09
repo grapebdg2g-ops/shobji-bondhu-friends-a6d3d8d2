@@ -1,6 +1,7 @@
+import { PageHeader } from "@/components/krishi/page-header";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowLeft, ChevronDown, ChevronUp, ExternalLink, Landmark, Phone } from "lucide-react";
+import { ChevronDown, ChevronUp, ExternalLink, Landmark, Phone } from "lucide-react";
 import {
   GOVT_SUPPORT_CHECKED,
   SUPPORT_CATEGORIES,
@@ -32,25 +33,14 @@ function GovtSupportPage() {
     cat === "all" ? SUPPORT_PROGRAMS : SUPPORT_PROGRAMS.filter((p) => p.category === cat);
 
   return (
-    <main className="min-h-screen bg-[#F0FFF4] pb-24 md:max-w-[640px] md:mx-auto">
-      <header
-        className="px-5 pt-8 pb-5 rounded-b-3xl text-white"
-        style={{ background: "var(--gradient-brand)" }}
-      >
-        <Link
-          to="/dashboard"
-          aria-label="ফিরে যান"
-          className="h-11 w-11 rounded-full bg-white/15 flex items-center justify-center mb-4"
-        >
-          <ArrowLeft className="h-5 w-5" />
-        </Link>
-        <h1 className="text-2xl font-bold inline-flex items-center gap-2">
-          <Landmark className="h-6 w-6" /> সরকারি সহায়তা ও ভর্তুকি
-        </h1>
-        <p className="text-sm text-white/80 mt-1">
-          কোন সুবিধা আছে, কারা পাবেন, কোথায় যেতে হবে। সংক্ষেপে এক জায়গায়।
-        </p>
-      </header>
+    <main className="min-h-screen bg-background pb-28">
+      <PageHeader
+        title="সরকারি সহায়তা ও ভর্তুকি"
+        subtitle="কোন সুবিধা, কারা পাবেন, কোথায় যাবেন"
+        backTo="/dashboard"
+        icon={<Landmark className="h-6 w-6 shrink-0" />}
+      />
+      <div className="mx-auto max-w-3xl">
 
       <div className="px-5 mt-4 flex gap-2 overflow-x-auto pb-1">
         {cats.map((c) => (
@@ -80,7 +70,7 @@ function GovtSupportPage() {
                 className="w-full p-4 text-left flex items-start gap-3"
               >
                 <div className="flex-1">
-                  <span className="text-[11px] font-bold text-emerald-700">
+                  <span className="text-xs font-bold text-emerald-700">
                     {SUPPORT_CATEGORIES[p.category]}
                   </span>
                   <h2 className="font-bold text-gray-900">{p.title}</h2>
@@ -147,6 +137,7 @@ function GovtSupportPage() {
           সর্বশেষ দেখা হয়েছে {formatBnDate(GOVT_SUPPORT_CHECKED)}।
         </p>
       </section>
+      </div>
     </main>
   );
 }
