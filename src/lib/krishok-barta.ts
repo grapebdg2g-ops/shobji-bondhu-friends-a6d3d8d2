@@ -62,6 +62,19 @@ export function preparationReceipt(outcome: { failure: string | null; skipped: b
   return { p_error: outcome.failure, p_pause: !outcome.skipped };
 }
 
+type JobState = { paused: boolean; lease_token: string | null; lease_until: string | null; attempt_date: string | null };
+
+/** A pause or stuck lease left over from an earlier Dhaka day should not stop today's news.
+ * Today's own failures still pause (no second AI call the same day). */
+export function staleJobBlock(state: JobState | null, today: string, now = new Date()): "pause" | "lease" | null {
+  if (!state) return null;
+  const earlierDay = !state.attempt_date || state.attempt_date < today;
+  if (!earlierDay) return null;
+  if (state.paused) return "pause";
+  if (state.lease_token && state.lease_until && new Date(state.lease_until) < now) return "lease";
+  return null;
+}
+
 /** Dhaka calendar date (YYYY-MM-DD). */
 export function dhakaDate(now = new Date()) {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Dhaka" }).format(now);

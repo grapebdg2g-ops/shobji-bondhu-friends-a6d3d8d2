@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { isDhakaNewsToday, parseNewsSelection, parseNewsRanking, choosePickWithImage, KRISHOK_BARTA_FALLBACK_IMAGE, NEWS_PREPARATION_CRON, NEWS_PUBLICATION_CRON, dhakaDate, preparationReceipt } from "./krishok-barta";
+import { isDhakaNewsToday, parseNewsSelection, parseNewsRanking, choosePickWithImage, KRISHOK_BARTA_FALLBACK_IMAGE, NEWS_PREPARATION_CRON, NEWS_PUBLICATION_CRON, dhakaDate, preparationReceipt, staleJobBlock } from "./krishok-barta";
 
 test("daily news uses today's Bangladesh date, not the previous 24 hours", () => {
   const now = new Date("2026-11-14T02:00:00Z");
@@ -49,4 +49,15 @@ test("a quiet news day is recorded without pausing; real failures still pause", 
     .toEqual({ p_error: "আজকের নতুন কৃষি সংবাদ পাওয়া যায়নি", p_pause: false });
   expect(preparationReceipt({ failure: "AI সংবাদ বাছাইয়ের ফল পড়া যায়নি", skipped: false }))
     .toEqual({ p_error: "AI সংবাদ বাছাইয়ের ফল পড়া যায়নি", p_pause: true });
+});
+
+test("a pause or stuck lease from an earlier day is cleared; today's stays", () => {
+  const now = new Date("2026-12-09T02:00:00Z");
+  const base = { paused: false, lease_token: null, lease_until: null, attempt_date: "2026-12-07" };
+  expect(staleJobBlock({ ...base, paused: true }, "2026-12-09", now)).toBe("pause");
+  expect(staleJobBlock({ ...base, paused: true, attempt_date: null }, "2026-12-09", now)).toBe("pause");
+  expect(staleJobBlock({ ...base, lease_token: "t", lease_until: "2026-12-07T02:30:00Z" }, "2026-12-09", now)).toBe("lease");
+  expect(staleJobBlock({ ...base, paused: true, attempt_date: "2026-12-09" }, "2026-12-09", now)).toBe(null);
+  expect(staleJobBlock(base, "2026-12-09", now)).toBe(null);
+  expect(staleJobBlock(null, "2026-12-09", now)).toBe(null);
 });
