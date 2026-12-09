@@ -1,3 +1,4 @@
+import { PageHeader } from "@/components/krishi/page-header";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useMemo, useRef, useState } from "react";
@@ -289,24 +290,12 @@ function SoilAnalysisPage() {
   };
 
   return (
-    <main className="min-h-[100dvh] bg-[#F6FBF7] pb-28">
-      <header className="sticky top-0 z-30 bg-white/85 backdrop-blur-md border-b border-emerald-100 px-4 py-3">
-        <div className="flex items-center gap-3 max-w-3xl mx-auto">
-          <button
-            onClick={() => (result ? setResult(null) : navigate({ to: "/ai-bondhu" }))}
-            className="home-pressable flex h-10 w-10 items-center justify-center rounded-full bg-emerald-50 text-emerald-700"
-            aria-label="পেছনে"
-          >
-            <ArrowLeft className="h-5 w-5" />
-          </button>
-          <div>
-            <h1 className="text-lg font-black text-gray-900 leading-none">মৃত্তিকা বিশ্লেষণ</h1>
-            <p className="text-[10px] font-bold text-emerald-600 uppercase tracking-wider mt-1">
-              SRDI/BARI ভিত্তিক সার পরিকল্পনা
-            </p>
-          </div>
-        </div>
-      </header>
+    <main className="min-h-[100dvh] bg-background pb-28">
+      <PageHeader
+        title="মৃত্তিকা বিশ্লেষণ"
+        subtitle="SRDI/BARI ভিত্তিক সার পরিকল্পনা"
+        onBack={() => (result ? setResult(null) : navigate({ to: "/ai-bondhu" }))}
+      />
 
       <div className="max-w-3xl mx-auto px-4 pt-6">
         {loading ? (
@@ -328,7 +317,7 @@ function SoilAnalysisPage() {
                   <Mountain className="h-6 w-6 text-white" />
                 </div>
               </div>
-              <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-white/10 pt-4 text-[10px] font-bold uppercase tracking-widest">
+              <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-white/10 pt-4 text-xs font-bold uppercase tracking-widest">
                 <span className="flex items-center gap-1.5">
                   <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" /> স্বাস্থ্য স্কোর
                 </span>
@@ -353,7 +342,7 @@ function SoilAnalysisPage() {
                   <span className="block text-sm font-black text-gray-900">
                     সরাসরি সারের হিসাব দরকার?
                   </span>
-                  <span className="mt-0.5 block text-[11px] text-gray-500">
+                  <span className="mt-0.5 block text-xs text-gray-500">
                     মাটি পরীক্ষা ছাড়াই সার ক্যালকুলেটরে ফসলভিত্তিক ডোজ বের করুন
                   </span>
                 </span>
@@ -387,19 +376,19 @@ function SoilAnalysisPage() {
                     <span className="block text-sm font-black text-emerald-900">
                       {extracting ? "রিপোর্ট পড়া হচ্ছে..." : "মাটির ছবি বা রিপোর্ট আপলোড করুন"}
                     </span>
-                    <span className="mt-1 block text-[11px] text-emerald-700">
+                    <span className="mt-1 block text-xs text-emerald-700">
                       SRDI "সার সুপারিশ কার্ড", ল্যাব রিপোর্ট বা মাটির ছবি · JPG, PNG বা PDF ·
                       সর্বোচ্চ ৩টি
                     </span>
                   </span>
                 </button>
-                <p className="mt-2 text-[10px] leading-relaxed text-gray-400">
+                <p className="mt-2 text-xs leading-relaxed text-gray-400">
                   হাতে লেখা সার সুপারিশ কার্ড থেকেও pH, EC (লবণাক্ততা), N-P-K, গন্ধক, দস্তা, বোরন,
                   ক্যালশিয়াম ও ম্যাগনেসিয়ামের শ্রেণী পড়ে ফর্মে বসে যাবে। ছক স্পষ্ট দেখা যায় এমন
                   সোজা ছবি তুলুন।
                 </p>
                 {docType && (
-                  <div className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-[11px] font-black text-emerald-700">
+                  <div className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-black text-emerald-700">
                     <CheckCircle2 className="h-3.5 w-3.5" /> শনাক্ত: {docType}
                   </div>
                 )}
@@ -431,7 +420,7 @@ function SoilAnalysisPage() {
                   </div>
                 )}
                 {extractionNotes.length > 0 && (
-                  <div className="mt-3 rounded-xl bg-amber-50 p-3 text-[11px] leading-relaxed text-amber-800">
+                  <div className="mt-3 rounded-xl bg-amber-50 p-3 text-xs leading-relaxed text-amber-800">
                     <p className="font-black">AI-এর পড়া তথ্য যাচাই করুন</p>
                     <ul className="mt-1 list-disc space-y-0.5 pl-4">
                       {extractionNotes.map((note, index) => (
@@ -460,7 +449,7 @@ function SoilAnalysisPage() {
                       <div className="text-sm font-black">{t.name}</div>
                       <div
                         className={cn(
-                          "mt-0.5 text-[10px] leading-snug",
+                          "mt-0.5 text-xs leading-snug",
                           soilType === t.name ? "text-emerald-50/90" : "text-gray-400",
                         )}
                       >
@@ -499,7 +488,7 @@ function SoilAnalysisPage() {
                     ))}
                   </div>
                 </div>
-                <p className="mt-2 text-[10px] text-gray-400">
+                <p className="mt-2 text-xs text-gray-400">
                   সারের হিসাব এই মাপ অনুযায়ী মোট পরিমাণে দেখানো হবে (১ বিঘা = ৩৩ শতক)।
                 </p>
               </Card>
@@ -514,7 +503,7 @@ function SoilAnalysisPage() {
                     <button
                       type="button"
                       onClick={() => setPhLevel(null)}
-                      className="text-[11px] font-bold text-gray-400 underline"
+                      className="text-xs font-bold text-gray-400 underline"
                     >
                       মুছুন
                     </button>
@@ -529,7 +518,7 @@ function SoilAnalysisPage() {
                   onChange={(e) => setPhLevel(parseFloat(e.target.value))}
                   className="mt-3 w-full accent-emerald-600"
                 />
-                <div className="mt-1 flex justify-between text-[10px] font-bold text-gray-400">
+                <div className="mt-1 flex justify-between text-xs font-bold text-gray-400">
                   <span>অম্লীয় ৩.৫</span>
                   <span className="text-emerald-600">আদর্শ ৬–৭.৫</span>
                   <span>ক্ষারীয় ৯.৫</span>
@@ -555,7 +544,7 @@ function SoilAnalysisPage() {
                   />
                   <NutrientSelect label="গন্ধক (S)" value={sulfur} onChange={setSulfur} />
                   <div>
-                    <label className="block text-[10px] font-bold text-gray-400 mb-2 uppercase tracking-widest">
+                    <label className="block text-xs font-bold text-gray-400 mb-2 uppercase tracking-widest">
                       লবণাক্ততা EC (ডিএস/মিটার)
                     </label>
                     <div className="flex items-center gap-2">
@@ -573,7 +562,7 @@ function SoilAnalysisPage() {
                         placeholder="যেমন: ১.২"
                         className="w-32 rounded-xl bg-gray-50 border border-gray-100 p-3 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
                       />
-                      <span className="text-[10px] text-gray-400 leading-snug">
+                      <span className="text-xs text-gray-400 leading-snug">
                         ২-এর কম স্বাভাবিক · ২–৪ সামান্য · ৪–৮ মাঝারি · ৮+ তীব্র লবণাক্ত
                       </span>
                     </div>
@@ -587,7 +576,7 @@ function SoilAnalysisPage() {
                   <CropSelect label="আগের ফসল" value={lastCrop} onChange={setLastCrop} />
                   <CropSelect label="পরিকল্পিত ফসল" value={plannedCrop} onChange={setPlannedCrop} />
                   <div>
-                    <label className="block text-[10px] font-bold text-gray-400 mb-2 uppercase tracking-widest">
+                    <label className="block text-xs font-bold text-gray-400 mb-2 uppercase tracking-widest">
                       সেচ ব্যবস্থা
                     </label>
                     <div className="flex gap-2">
@@ -611,7 +600,7 @@ function SoilAnalysisPage() {
                 </div>
               </Card>
 
-              <div className="flex items-start gap-2 rounded-2xl bg-emerald-50 p-3 text-[11px] leading-relaxed text-emerald-800 border border-emerald-100">
+              <div className="flex items-start gap-2 rounded-2xl bg-emerald-50 p-3 text-xs leading-relaxed text-emerald-800 border border-emerald-100">
                 <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                 পুষ্টির মাত্রা জানা না থাকলেও চলবে — সেক্ষেত্রে BARI-এর সাধারণ সুপারিশ ধরে হিসাব
                 হবে।
@@ -663,7 +652,7 @@ function CropSelect({
 }) {
   return (
     <div>
-      <label className="block text-[10px] font-bold text-gray-400 mb-2 uppercase tracking-widest">
+      <label className="block text-xs font-bold text-gray-400 mb-2 uppercase tracking-widest">
         {label}
       </label>
       <select
@@ -711,7 +700,7 @@ function NutrientSelect({
 }) {
   return (
     <div>
-      <label className="block text-[10px] font-bold text-gray-400 mb-2 uppercase tracking-widest">
+      <label className="block text-xs font-bold text-gray-400 mb-2 uppercase tracking-widest">
         {label}
       </label>
       <div className="flex gap-2">
@@ -840,7 +829,7 @@ function ResultView({ result, onReset }: { result: SoilAnalysisResult; onReset: 
           </svg>
           <div className="absolute inset-0 flex flex-col items-center justify-center">
             <span className="text-3xl font-black text-gray-900">{toBn(result.healthScore)}</span>
-            <span className="text-[10px] font-bold text-gray-400">/ ১০০</span>
+            <span className="text-xs font-bold text-gray-400">/ ১০০</span>
           </div>
         </div>
         <div
@@ -904,7 +893,7 @@ function ResultView({ result, onReset }: { result: SoilAnalysisResult; onReset: 
             <h3 className="text-sm font-black text-gray-900 flex items-center gap-2">
               <Mountain className="h-4 w-4 text-emerald-600" /> ক্যালশিয়াম ও ম্যাগনেসিয়াম
             </h3>
-            <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-bold text-emerald-700">
+            <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-700">
               {result.areaLabel}
             </span>
           </div>
@@ -913,14 +902,14 @@ function ResultView({ result, onReset }: { result: SoilAnalysisResult; onReset: 
               <div key={s.name} className="rounded-2xl bg-gray-50 p-3 border border-gray-100">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-sm font-black text-gray-900">{s.name}</span>
-                  <span className="rounded-full bg-white px-2.5 py-1 text-[10px] font-bold text-gray-500 border border-gray-100">
+                  <span className="rounded-full bg-white px-2.5 py-1 text-xs font-bold text-gray-500 border border-gray-100">
                     {s.status}
                   </span>
                 </div>
                 <div className="mt-2 inline-block rounded-xl bg-emerald-600 px-3 py-1.5 text-xs font-black text-white">
                   {s.dose}
                 </div>
-                <p className="mt-2 text-[11px] leading-relaxed text-gray-500">{s.note}</p>
+                <p className="mt-2 text-xs leading-relaxed text-gray-500">{s.note}</p>
               </div>
             ))}
           </div>
@@ -942,7 +931,7 @@ function ResultView({ result, onReset }: { result: SoilAnalysisResult; onReset: 
           <h3 className="text-sm font-black text-gray-900 flex items-center gap-2">
             <Droplets className="h-4 w-4 text-emerald-600" /> লবণাক্ততা (EC)
           </h3>
-          <span className="rounded-full bg-white px-2.5 py-1 text-[11px] font-black text-gray-700 border border-gray-100">
+          <span className="rounded-full bg-white px-2.5 py-1 text-xs font-black text-gray-700 border border-gray-100">
             {result.salinity.value != null ? `EC ${toBn(result.salinity.value)} dS/m · ` : ""}
             {result.salinity.label}
           </span>
@@ -960,14 +949,14 @@ function ResultView({ result, onReset }: { result: SoilAnalysisResult; onReset: 
         )}
         {result.salinity.tolerantCrops.length > 0 && (
           <div className="mt-4">
-            <p className="text-[10px] font-bold uppercase tracking-widest text-gray-400">
+            <p className="text-xs font-bold uppercase tracking-widest text-gray-400">
               লবণসহিষ্ণু ফসল/জাত
             </p>
             <div className="mt-2 flex flex-wrap gap-2">
               {result.salinity.tolerantCrops.map((c) => (
                 <span
                   key={c}
-                  className="rounded-full bg-white px-3 py-1.5 text-[11px] font-bold text-gray-700 border border-gray-100"
+                  className="rounded-full bg-white px-3 py-1.5 text-xs font-bold text-gray-700 border border-gray-100"
                 >
                   {c}
                 </span>
@@ -983,7 +972,7 @@ function ResultView({ result, onReset }: { result: SoilAnalysisResult; onReset: 
           <h3 className="text-sm font-black text-gray-900 flex items-center gap-2">
             <ClipboardList className="h-4 w-4 text-emerald-600" /> সারের পরিমাণ
           </h3>
-          <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-bold text-emerald-700">
+          <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-700">
             {result.areaLabel}
           </span>
         </div>
@@ -992,7 +981,7 @@ function ResultView({ result, onReset }: { result: SoilAnalysisResult; onReset: 
             <div key={d.name} className="flex items-start justify-between gap-3 py-3">
               <div>
                 <div className="text-sm font-bold text-gray-900">{d.name}</div>
-                <div className="text-[11px] text-gray-500 mt-0.5">{d.note}</div>
+                <div className="text-xs text-gray-500 mt-0.5">{d.note}</div>
               </div>
               <div className="shrink-0 rounded-xl bg-emerald-600 px-3 py-1.5 text-xs font-black text-white">
                 {d.amount}
@@ -1121,7 +1110,7 @@ function ListCard({ icon: Icon, title, items }: { icon: any; title: string; item
 function StatusItem({ label, value, icon: Icon }: { label: string; value: string; icon: any }) {
   return (
     <div className="rounded-2xl bg-gray-50 p-3 border border-gray-100">
-      <div className="flex items-center gap-2 text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1">
+      <div className="flex items-center gap-2 text-xs font-bold text-gray-400 uppercase tracking-widest mb-1">
         <Icon className="h-3 w-3" /> {label}
       </div>
       <div className="text-xs font-bold text-gray-800 leading-snug">{value}</div>

@@ -1,8 +1,8 @@
+import { PageHeader } from "@/components/krishi/page-header";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState, useMemo, useRef } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import {
-  ArrowLeft,
   Search,
   AlertTriangle,
   Leaf,
@@ -168,35 +168,25 @@ function PesticidePage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#F0FFF4] md:max-w-[560px] md:mx-auto pb-8">
-      <header
-        className="px-5 pt-8 pb-8 rounded-b-3xl text-white"
-        style={{ background: "var(--gradient-brand)" }}
-      >
-        <button
-          onClick={() => navigate({ to: "/ai-bondhu" })}
-          className="h-11 w-11 rounded-full bg-white/15 flex items-center justify-center"
-          aria-label="ফিরে যান"
-        >
-          <ArrowLeft className="h-5 w-5" />
-        </button>
-        <h1 className="mt-4 text-2xl font-bold">কীটনাশক গাইড</h1>
-        <p className="text-sm text-white/85 mt-1">
-          ফসল, লক্ষণ ও আক্রান্তির মাত্রা মিলিয়ে নিরাপদ সমাধান
-        </p>
-      </header>
+    <main className="min-h-screen bg-background pb-28">
+      <PageHeader
+        overlap
+        title="কীটনাশক গাইড"
+        subtitle="ফসল, লক্ষণ ও আক্রান্তির মাত্রা মিলিয়ে নিরাপদ সমাধান"
+        onBack={() => navigate({ to: "/ai-bondhu" })}
+      />
 
-      <div className="px-4 -mt-4">
+      <div className="mx-auto max-w-3xl px-4 sm:px-6 -mt-4">
         <div className="bg-amber-50 border border-amber-200 rounded-2xl p-3 flex items-start gap-2 shadow-sm">
           <AlertTriangle className="h-5 w-5 text-amber-600 shrink-0 mt-0.5" />
-          <div className="text-[12px] text-amber-900 leading-relaxed">
+          <div className="text-xs text-amber-900 leading-relaxed">
             <p className="font-bold">কীটনাশক ব্যবহারে সতর্ক থাকুন</p>
             <p>লেবেলের নির্দেশিকা মেনে চলুন। অতিরিক্ত মাত্রা ক্ষতিকর।</p>
           </div>
         </div>
       </div>
 
-      <div className="px-4 mt-3 space-y-3">
+      <div className="mx-auto max-w-3xl px-4 sm:px-6 mt-3 space-y-3">
         <div className="bg-white rounded-2xl p-3 shadow-sm flex items-center gap-2">
           <Search className="h-5 w-5 text-gray-400 ml-1" />
           <input
@@ -227,7 +217,7 @@ function PesticidePage() {
           <div className="flex items-center justify-between gap-3">
             <div>
               <p className="text-xs font-bold text-emerald-950">আক্রান্তির মাত্রা</p>
-              <p className="mt-0.5 text-[11px] text-emerald-800">
+              <p className="mt-0.5 text-xs text-emerald-800">
                 সমাধান খুললে এই তথ্যটি সঙ্গে থাকবে
               </p>
             </div>
@@ -237,7 +227,7 @@ function PesticidePage() {
                   key={level}
                   type="button"
                   onClick={() => setSeverity(level)}
-                  className={`rounded-full px-2.5 py-1.5 text-[11px] font-bold ${severity === level ? "bg-emerald-700 text-white" : "bg-white text-emerald-800"}`}
+                  className={`rounded-full px-2.5 py-1.5 text-xs font-bold ${severity === level ? "bg-emerald-700 text-white" : "bg-white text-emerald-800"}`}
                 >
                   {SEVERITY_LABEL[level]}
                 </button>
@@ -274,12 +264,12 @@ function PesticidePage() {
             </span>
             <div className="min-w-0 flex-1">
               <p className="text-sm font-bold text-gray-900">AI দিয়ে ছবি বিশ্লেষণ করুন</p>
-              <p className="mt-0.5 text-[11px] leading-relaxed text-gray-500">
+              <p className="mt-0.5 text-xs leading-relaxed text-gray-500">
                 পাতার বা পোকার ছবি দিলে সম্ভাব্য রোগ/পোকা, লক্ষণ ও নিরাপদ পরবর্তী পদক্ষেপ দেখাবে।
                 এটি নিশ্চিত diagnosis নয়।
               </p>
               {photoName && (
-                <p className="mt-1 truncate text-[11px] font-semibold text-emerald-700">
+                <p className="mt-1 truncate text-xs font-semibold text-emerald-700">
                   {photoName}
                 </p>
               )}
@@ -371,7 +361,7 @@ function PesticidePage() {
         </div>
       </div>
 
-      <div className="px-4 mt-3">
+      <div className="mx-auto max-w-3xl px-4 sm:px-6 mt-3">
         <div className="bg-white rounded-2xl p-1 flex shadow-sm">
           {(["insect", "disease"] as const).map((t) => (
             <button
@@ -395,7 +385,7 @@ function PesticidePage() {
         </div>
       </div>
 
-      <section className="px-4 mt-4 space-y-3">
+      <section className="mx-auto max-w-3xl px-4 sm:px-6 mt-4 space-y-3">
         {filtered.map((p) => (
           <button
             key={p.id}
@@ -408,12 +398,12 @@ function PesticidePage() {
               </div>
               <div className="flex-1 min-w-0">
                 <h3 className="font-bold text-gray-900">{p.name}</h3>
-                <p className="text-[11px] text-gray-500 mt-0.5">ফসল: {p.crops}</p>
-                <p className="text-[12px] text-gray-700 mt-1 line-clamp-2">
+                <p className="text-xs text-gray-500 mt-0.5">ফসল: {p.crops}</p>
+                <p className="text-xs text-gray-700 mt-1 line-clamp-2">
                   <span className="text-gray-500">লক্ষণ: </span>
                   {p.symptoms}
                 </p>
-                <div className="mt-2 inline-flex items-center gap-1 text-[12px] font-bold text-green-700">
+                <div className="mt-2 inline-flex items-center gap-1 text-xs font-bold text-green-700">
                   সমাধান দেখুন <ChevronRight className="h-3.5 w-3.5" />
                 </div>
               </div>
@@ -468,16 +458,16 @@ function AiResultCard({
             <p className="text-sm font-extrabold text-gray-900">
               সম্ভাব্য ফলাফল: {result.diseaseName}
             </p>
-            <span className={`rounded-full px-2 py-1 text-[10px] font-bold ${severityColor}`}>
+            <span className={`rounded-full px-2 py-1 text-xs font-bold ${severityColor}`}>
               মাত্রা: {SEVERITY_LABEL[result.severity]}
             </span>
             {typeof result.confidence === "number" && (
-              <span className="rounded-full bg-sky-50 px-2 py-1 text-[10px] font-bold text-sky-700">
+              <span className="rounded-full bg-sky-50 px-2 py-1 text-xs font-bold text-sky-700">
                 নিশ্চয়তা: {toBn(String(result.confidence))}%
               </span>
             )}
           </div>
-          <p className="mt-1 text-[11px] text-gray-500">ফসল: {cropContext} • AI সহায়ক বিশ্লেষণ</p>
+          <p className="mt-1 text-xs text-gray-500">ফসল: {cropContext} • AI সহায়ক বিশ্লেষণ</p>
         </div>
       </div>
       <p className="mt-3 text-xs leading-relaxed text-gray-700">{result.description}</p>
@@ -497,12 +487,12 @@ function AiResultCard({
       {result.prevention.length > 0 && (
         <div className="mt-3 rounded-xl bg-sky-50 p-2.5">
           <p className="text-xs font-bold text-sky-900">পরবর্তী প্রতিরোধ</p>
-          <p className="mt-1 text-[11px] leading-relaxed text-sky-800">
+          <p className="mt-1 text-xs leading-relaxed text-sky-800">
             {result.prevention.slice(0, 2).join(" • ")}
           </p>
         </div>
       )}
-      <div className="mt-3 rounded-xl border border-amber-200 bg-amber-50 p-2.5 text-[11px] leading-relaxed text-amber-900">
+      <div className="mt-3 rounded-xl border border-amber-200 bg-amber-50 p-2.5 text-xs leading-relaxed text-amber-900">
         AI ফলাফল নিশ্চিত রোগ নির্ণয় নয়। রাসায়নিক ব্যবহারের আগে product label, PHI/PPE এবং
         স্থানীয় কৃষি কর্মকর্তার পরামর্শ যাচাই করুন।
       </div>
@@ -537,29 +527,19 @@ function SolutionDetail({
   onBack: () => void;
 }) {
   return (
-    <main className="min-h-screen bg-[#F0FFF4] md:max-w-[560px] md:mx-auto pb-10">
-      <header
-        className="px-5 pt-8 pb-8 rounded-b-3xl text-white"
-        style={{ background: "var(--gradient-brand)" }}
-      >
-        <button
-          onClick={onBack}
-          className="h-11 w-11 rounded-full bg-white/15 flex items-center justify-center"
-          aria-label="ফিরে যান"
-        >
-          <ArrowLeft className="h-5 w-5" />
-        </button>
-        <div className="mt-4 flex items-center gap-3">
-          <div className="text-4xl">{problem.emoji}</div>
-          <div>
-            <h1 className="text-2xl font-bold">{problem.name}</h1>
-            <p className="text-sm text-white/85">ফসল: {problem.crops}</p>
-            <span className="mt-2 inline-flex rounded-full bg-white/15 px-2.5 py-1 text-[11px] font-bold text-white">
-              আক্রান্তি: {SEVERITY_LABEL[severity]}
-            </span>
-          </div>
-        </div>
-      </header>
+    <main className="min-h-screen bg-background pb-28">
+      <PageHeader
+        overlap
+        title={problem.name}
+        subtitle={`ফসল: ${problem.crops}`}
+        onBack={onBack}
+        icon={<span className="text-3xl">{problem.emoji}</span>}
+        action={
+          <span className="shrink-0 rounded-full bg-white/15 px-2.5 py-1 text-xs font-bold text-white">
+            {SEVERITY_LABEL[severity]}
+          </span>
+        }
+      />
 
       {photoResult && cropContext && (
         <section className="px-4 mt-4">
@@ -572,7 +552,7 @@ function SolutionDetail({
         </section>
       )}
 
-      <section className="px-4 mt-4 space-y-3">
+      <section className="mx-auto max-w-3xl px-4 sm:px-6 mt-4 space-y-3">
         <div className="bg-white rounded-2xl p-4 border border-gray-100">
           <div className="flex items-center gap-2 mb-2">
             <CheckCircle2 className="h-4 w-4 text-emerald-700" />
@@ -580,14 +560,14 @@ function SolutionDetail({
           </div>
           <p className="text-sm leading-relaxed text-gray-800">{problem.symptoms}</p>
           {photoName && (
-            <p className="mt-2 truncate text-[11px] text-emerald-700">
+            <p className="mt-2 truncate text-xs text-emerald-700">
               ছবি যোগ করা হয়েছে: {photoName}
             </p>
           )}
         </div>
         <div className="rounded-2xl border border-sky-200 bg-sky-50 p-4">
           <p className="text-xs font-bold text-sky-900">৩ ধাপের নিরাপদ পদ্ধতি</p>
-          <div className="mt-3 grid grid-cols-3 gap-2 text-center text-[10px] font-bold text-sky-900">
+          <div className="mt-3 grid grid-cols-3 gap-2 text-center text-xs font-bold text-sky-900">
             <span className="rounded-xl bg-white/80 px-2 py-2">১. সমস্যা মিলান</span>
             <span className="rounded-xl bg-white/80 px-2 py-2">২. জৈব পদ্ধতি</span>
             <span className="rounded-xl bg-white/80 px-2 py-2">৩. লেবেল মেনে চলুন</span>
@@ -595,7 +575,7 @@ function SolutionDetail({
         </div>
       </section>
 
-      <section className="px-4 mt-4">
+      <section className="mx-auto max-w-3xl px-4 sm:px-6 mt-4">
         <div className="bg-green-50 border border-green-200 rounded-2xl p-4">
           <div className="flex items-center gap-2 mb-3">
             <Leaf className="h-5 w-5 text-green-700" />
@@ -612,7 +592,7 @@ function SolutionDetail({
         </div>
       </section>
 
-      <section className="px-4 mt-4">
+      <section className="mx-auto max-w-3xl px-4 sm:px-6 mt-4">
         <div className="bg-white rounded-2xl p-4 border border-gray-100">
           <div className="flex items-center gap-2 mb-3">
             <FlaskConical className="h-5 w-5 text-amber-600" />
@@ -628,7 +608,7 @@ function SolutionDetail({
                 <p className="flex items-center gap-1.5 font-bold text-sm text-gray-900">
                   <Pill className="h-4 w-4 shrink-0 text-primary" /> {c.name}
                 </p>
-                <div className="mt-1.5 grid grid-cols-2 gap-2 text-[12px]">
+                <div className="mt-1.5 grid grid-cols-2 gap-2 text-xs">
                   <div>
                     <p className="text-gray-500">মাত্রা</p>
                     <p className="text-gray-800 font-medium">{c.dose}</p>
@@ -644,7 +624,7 @@ function SolutionDetail({
         </div>
       </section>
 
-      <section className="px-4 mt-4">
+      <section className="mx-auto max-w-3xl px-4 sm:px-6 mt-4">
         <div className="bg-red-50 border border-red-200 rounded-2xl p-4">
           <div className="flex items-center gap-2 mb-2">
             <ShieldAlert className="h-5 w-5 text-red-600" />
@@ -672,13 +652,13 @@ function SolutionDetail({
             </li>
           </ul>
         </div>
-        <p className="text-[11px] text-gray-500 leading-relaxed px-1 pt-3">
+        <p className="text-xs text-gray-500 leading-relaxed px-1 pt-3">
           * তথ্যসূত্র: কৃষি সম্প্রসারণ অধিদপ্তর (DAE) অনুমোদিত তালিকা। ব্যবহারের পূর্বে স্থানীয়
           কৃষি কর্মকর্তার পরামর্শ নিন।
         </p>
       </section>
 
-      <div className="px-4 mt-4 grid grid-cols-2 gap-2.5">
+      <div className="mx-auto max-w-3xl px-4 sm:px-6 mt-4 grid grid-cols-2 gap-2.5">
         <button
           type="button"
           onClick={async () => {

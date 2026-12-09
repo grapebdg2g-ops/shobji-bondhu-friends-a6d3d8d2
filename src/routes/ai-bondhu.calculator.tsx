@@ -1,8 +1,8 @@
+import { PageHeader } from "@/components/krishi/page-header";
 import { CropIcon } from "@/components/krishi/crop-icon";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import {
-  ArrowLeft,
   ArrowRight,
   CalendarDays,
   Check,
@@ -100,40 +100,31 @@ function CalculatorPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#F0FFF4] md:max-w-[640px] md:mx-auto pb-10">
-      <header
-        className="px-5 pt-8 pb-10 rounded-b-3xl text-white"
-        style={{ background: "var(--gradient-brand)" }}
-      >
-        <div className="flex items-center justify-between">
-          <button
-            onClick={() =>
-              step === 1 ? navigate({ to: "/ai-bondhu" }) : setStep((step - 1) as 1 | 2)
-            }
-            className="h-11 w-11 rounded-full bg-white/15 flex items-center justify-center"
-            aria-label="ফিরে যান"
-          >
-            <ArrowLeft className="h-5 w-5" />
-          </button>
-          <div className="flex items-center gap-1.5">
+    <main className="min-h-screen bg-background pb-28">
+      <PageHeader
+        overlap
+        title="সার ক্যালকুলেটর"
+        subtitle={
+          step === 1
+            ? "ফসল বাছাই করুন"
+            : step === 2
+              ? "জমি, মাটি ও পর্যায়ের তথ্য দিন"
+              : "সারের সম্পূর্ণ হিসাব"
+        }
+        onBack={() => (step === 1 ? navigate({ to: "/ai-bondhu" }) : setStep((step - 1) as 1 | 2))}
+        action={
+          <div className="flex items-center gap-1.5" aria-label={`ধাপ ${step} / ৩`}>
             {[1, 2, 3].map((n) => (
               <span
                 key={n}
-                className={`h-2 rounded-full transition-all ${step >= n ? "bg-white w-6" : "bg-white/30 w-2"}`}
+                className={`h-2 rounded-full transition-all ${step >= n ? "w-6 bg-white" : "w-2 bg-white/30"}`}
               />
             ))}
           </div>
-          <span className="w-9" />
-        </div>
-        <h1 className="mt-5 text-2xl font-bold">সার ক্যালকুলেটর</h1>
-        <p className="text-sm text-white/85 mt-1">
-          {step === 1 && "ফসল বাছাই করুন"}
-          {step === 2 && "জমি, মাটি ও পর্যায়ের তথ্য দিন"}
-          {step === 3 && "সারের সম্পূর্ণ হিসাব"}
-        </p>
-      </header>
+        }
+      />
 
-      <section className="px-4 -mt-6">
+      <section className="mx-auto max-w-3xl px-4 sm:px-6 -mt-6">
         {step === 1 && <StepCrop cropId={cropId} setCropId={setCropId} onNext={() => setStep(2)} />}
         {step === 2 && (
           <StepLand
@@ -180,7 +171,7 @@ function StepCrop({
     <div className="space-y-4">
       <div className="bg-white rounded-2xl p-4 shadow-sm">
         <h2 className="font-bold text-gray-900 mb-1">কোন ফসলের সার হিসাব করবেন?</h2>
-        <p className="mb-3 text-[11px] leading-relaxed text-gray-500">
+        <p className="mb-3 text-xs leading-relaxed text-gray-500">
           সব ফসল বাছাই করা যাবে। যেসব ফসলের official BARC/BARI/BRRI dose mapping এখনো সম্পূর্ণ নয়,
           সেগুলোর হিসাব "প্রাথমিক হিসাব" হিসেবে দেখানো হবে—চূড়ান্ত প্রয়োগের আগে মাটি পরীক্ষা করুন।
         </p>
@@ -208,7 +199,7 @@ function StepCrop({
                 <span className="text-2xl">
                   <CropIcon crop={c.id} />
                 </span>
-                <span className="px-1 text-center text-[11px] font-semibold leading-tight text-gray-800">
+                <span className="px-1 text-center text-xs font-semibold leading-tight text-gray-800">
                   {c.label}
                 </span>
                 {preliminary && (
@@ -236,7 +227,7 @@ function StepCrop({
           </span>
           <span>
             <span className="block text-sm font-black text-gray-900">মাটির রিপোর্ট আছে?</span>
-            <span className="mt-0.5 block text-[11px] text-gray-500">
+            <span className="mt-0.5 block text-xs text-gray-500">
               মৃত্তিকা বিশ্লেষণে আপনার জমির মাপ অনুযায়ী সঠিক ডোজ জানুন
             </span>
           </span>
@@ -305,7 +296,7 @@ function StepLand({
 
       <div className="bg-white rounded-2xl p-4 shadow-sm">
         <h2 className="font-bold text-gray-900 mb-1">মাটির ধরন (তথ্য হিসেবে)</h2>
-        <p className="mb-3 text-[11px] leading-relaxed text-gray-500">
+        <p className="mb-3 text-xs leading-relaxed text-gray-500">
           মাটি নির্বাচনটি হিসাবের context হিসেবে রাখা হচ্ছে। FRG-2024 অনুযায়ী final dose-এর জন্য
           soil test report দরকার।
         </p>
@@ -329,7 +320,7 @@ function StepLand({
                 )}
                 <div className="text-2xl">{s.emoji}</div>
                 <div className="font-bold text-sm mt-1 text-gray-900">{s.label}</div>
-                <div className="text-[11px] text-gray-500 mt-0.5">{s.note}</div>
+                <div className="text-xs text-gray-500 mt-0.5">{s.note}</div>
               </button>
             );
           })}
@@ -352,7 +343,7 @@ function StepLand({
                 className={`rounded-xl border-2 p-3 text-left transition ${active ? "border-emerald-600 bg-emerald-50" : "border-gray-200 bg-gray-50 active:bg-gray-100"}`}
               >
                 <span className="block text-xs font-bold text-gray-900">{stage.label}</span>
-                <span className="mt-1 block text-[10px] leading-snug text-gray-500">
+                <span className="mt-1 block text-xs leading-snug text-gray-500">
                   {stage.note}
                 </span>
               </button>
@@ -476,7 +467,7 @@ function StepResult({
             </p>
           </div>
           <span
-            className={`text-[10px] font-bold px-2 py-1 rounded-full whitespace-nowrap ${crop.verified ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-800"}`}
+            className={`text-xs font-bold px-2 py-1 rounded-full whitespace-nowrap ${crop.verified ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-800"}`}
           >
             {crop.verified ? "BARC ২০২৪ ✓" : "প্রাথমিক হিসাব"}
           </span>
@@ -497,7 +488,7 @@ function StepResult({
               {crop.sourceTitle}
             </p>
             <p
-              className={`mt-1 text-[11px] leading-relaxed ${crop.verified ? "text-emerald-800" : "text-amber-900"}`}
+              className={`mt-1 text-xs leading-relaxed ${crop.verified ? "text-emerald-800" : "text-amber-900"}`}
             >
               {crop.sourceNote}
             </p>
@@ -505,7 +496,7 @@ function StepResult({
               href={crop.sourceUrl}
               target="_blank"
               rel="noreferrer"
-              className={`mt-2 inline-flex text-[11px] font-extrabold underline ${crop.verified ? "text-emerald-800" : "text-amber-900"}`}
+              className={`mt-2 inline-flex text-xs font-extrabold underline ${crop.verified ? "text-emerald-800" : "text-amber-900"}`}
             >
               official source দেখুন ↗
             </a>
@@ -539,7 +530,7 @@ function StepResult({
               {fmtBdt(result.totalCost)}
             </span>
           </div>
-          <p className="text-[11px] text-gray-500 mt-0.5">
+          <p className="text-xs text-gray-500 mt-0.5">
             সরকারি নির্ধারিত দামে; জৈব/অন্যান্য supplemental input-এর দাম এতে ধরা নেই
           </p>
         </div>
@@ -554,7 +545,7 @@ function StepResult({
                 <p className="text-xs font-bold text-lime-950">{item.name}</p>
                 <p className="mt-1 text-sm font-extrabold text-lime-900">{bn1(item.kg)} কেজি</p>
                 {item.note && (
-                  <p className="mt-0.5 text-[10px] leading-snug text-lime-800">{item.note}</p>
+                  <p className="mt-0.5 text-xs leading-snug text-lime-800">{item.note}</p>
                 )}
               </div>
             ))}
@@ -594,7 +585,7 @@ function StepResult({
         <ol className="relative border-l-2 border-emerald-200 ml-3 space-y-5">
           {result.schedule.map((s, i) => (
             <li key={i} className="pl-5">
-              <span className="absolute -left-[11px] h-5 w-5 rounded-full bg-emerald-600 text-white text-[10px] font-bold flex items-center justify-center">
+              <span className="absolute -left-[11px] h-5 w-5 rounded-full bg-emerald-600 text-white text-xs font-bold flex items-center justify-center">
                 {toBn(i + 1)}
               </span>
               <p className="font-bold text-sm text-gray-900">
@@ -606,7 +597,7 @@ function StepResult({
                 {s.amounts.map((a, j) => (
                   <span
                     key={j}
-                    className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700"
+                    className="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700"
                   >
                     {a.name} {bn1(a.kg)} কেজি
                   </span>
@@ -614,7 +605,7 @@ function StepResult({
               </div>
               <button
                 onClick={() => toast.success(`${s.when} — মনে করিয়ে দেওয়া হবে`)}
-                className="mt-2 inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold active:bg-emerald-100"
+                className="mt-2 inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold active:bg-emerald-100"
               >
                 <Bell className="h-3.5 w-3.5" /> মনে করিয়ে দিন
               </button>
