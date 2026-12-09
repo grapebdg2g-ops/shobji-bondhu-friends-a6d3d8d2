@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ChevronDown, ChevronUp, ExternalLink, ShieldAlert } from "lucide-react";
+import { Check, ChevronDown, ChevronUp, ExternalLink, ShieldAlert } from "lucide-react";
 import {
   TRIGGER_LABEL,
   threatById,
@@ -160,21 +160,25 @@ export function StageCard({
             loading="lazy"
             className="w-full h-40 object-cover"
           />
-          <figcaption className="absolute bottom-0 right-0 bg-black/50 text-white text-[10px] px-2 py-0.5">
+          <figcaption className="absolute bottom-0 right-0 bg-black/50 text-white text-xs px-2 py-0.5">
             ছবি: {guide.photo.credit} · {guide.photo.license}
           </figcaption>
         </figure>
-      ) : (
-        <div className="h-24 bg-gradient-to-br from-primary/80 to-emerald-700 flex items-center justify-center text-5xl">
-          <span aria-hidden>{stage.icon}</span>
-        </div>
-      )}
+      ) : null}
       <button
         data-guest-allow
         onClick={() => setOpen((o) => !o)}
         className="w-full min-h-11 p-4 flex items-start gap-3 text-left"
         aria-expanded={open}
       >
+        {!guide.photo && (
+          <span
+            aria-hidden
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-2xl"
+          >
+            {stage.icon}
+          </span>
+        )}
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
             <h3 className="font-bold text-foreground text-base">{stage.name}</h3>
@@ -203,7 +207,9 @@ export function StageCard({
           {guide.care.length > 0 && (
             <ul className="space-y-1 text-sm text-foreground/90">
               {guide.care.map((c) => (
-                <li key={c}>✅ {c}</li>
+                <li key={c} className="flex items-start gap-2">
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" /> {c}
+                </li>
               ))}
             </ul>
           )}
