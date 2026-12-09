@@ -38,12 +38,20 @@ function ReportsPage() {
   const counts = useQuery({
     queryKey: ["admin", "reports", "counts"],
     queryFn: async () => {
-      const { data } = await supabase.from("user_reports").select("status");
-      const c = { pending: 0, actioned: 0, dismissed: 0 };
-      (data ?? []).forEach((r: any) => {
-        if (r.status in c) (c as any)[r.status]++;
-      });
-      return c;
+      // Count on the server: fetching every row is capped at 1000 and gets slow.
+      const count = async (st: string) => {
+        const { count: n } = await supabase
+          .from("user_reports")
+          .select("id", { count: "exact", head: true })
+          .eq("status", st);
+        return n ?? 0;
+      };
+      const [pending, actioned, dismissed] = await Promise.all([
+        count("pending"),
+        count("actioned"),
+        count("dismissed"),
+      ]);
+      return { pending, actioned, dismissed };
     },
   });
 
@@ -81,13 +89,15 @@ function ReportsPage() {
           group_chat: "group_chats",
         };
         const tbl = tableMap[r.content_type];
-        if (tbl)
-          await supabase
+        if (tbl) {
+          const { error: delErr } = await supabase
             .from(tbl as any)
             .delete()
             .eq("id", r.content_id);
+          if (delErr) throw delErr;
+        }
       }
-      await supabase
+      const { error: repErr } = await supabase
         .from("user_reports")
         .update({
           status: "actioned",
@@ -95,6 +105,7 @@ function ReportsPage() {
           reviewed_at: new Date().toISOString(),
         })
         .eq("id", r.id);
+      if (repErr) throw repErr;
       if (user) {
         await supabase.from("admin_actions").insert({
           admin_id: user.id,
@@ -108,6 +119,7 @@ function ReportsPage() {
       toast.success("কন্টেন্ট মুছে ফেলা হয়েছে");
       qc.invalidateQueries({ queryKey: ["admin", "reports"] });
     },
+    onError: () => toast.error("মুছতে ব্যর্থ"),
   });
 
   return (

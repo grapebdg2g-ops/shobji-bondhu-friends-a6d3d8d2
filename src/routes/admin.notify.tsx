@@ -59,7 +59,7 @@ function NotifyPage() {
         const when = new Date(scheduledAt);
         if (isNaN(when.getTime()) || when.getTime() < Date.now())
           throw new Error("ভবিষ্যৎ সময় দিন");
-        await supabase.from("notification_broadcasts").insert({
+        const { error: schedErr } = await supabase.from("notification_broadcasts").insert({
           admin_id: user!.id,
           title,
           body,
@@ -70,6 +70,7 @@ function NotifyPage() {
           scheduled_at: when.toISOString(),
           sent_count: 0,
         });
+        if (schedErr) throw schedErr;
         await supabase.from("admin_actions").insert({
           admin_id: user!.id,
           action_type: "broadcast_scheduled",
@@ -77,14 +78,19 @@ function NotifyPage() {
         });
         return -1;
       }
-      // resolve target users
-      let q = supabase.from("profiles").select("id");
-      if (target === "district" && value) q = q.eq("district", value);
-      if (target === "upazila" && value) q = q.eq("upazila", value);
-      if (target === "crop" && value) q = q.contains("crops", [value]);
-      const { data: users, error: e1 } = await q;
-      if (e1) throw e1;
-      const ids = (users ?? []).map((u) => u.id);
+      // resolve target users, page by page: the API returns at most 1000 rows per request,
+      // so a single select would silently skip every farmer after the first 1000.
+      const ids: string[] = [];
+      for (let from = 0; ; from += 1000) {
+        let q = supabase.from("profiles").select("id");
+        if (target === "district" && value) q = q.eq("district", value);
+        if (target === "upazila" && value) q = q.eq("upazila", value);
+        if (target === "crop" && value) q = q.contains("crops", [value]);
+        const { data: users, error: e1 } = await q.order("id").range(from, from + 999);
+        if (e1) throw e1;
+        ids.push(...(users ?? []).map((u) => u.id));
+        if (!users || users.length < 1000) break;
+      }
 
       const rows = ids.map((id) => ({
         user_id: id,
@@ -93,9 +99,20 @@ function NotifyPage() {
         body,
         ref_type: "broadcast",
       }));
+      let delivered = 0;
       for (let i = 0; i < rows.length; i += 500) {
         const slice = rows.slice(i, i + 500);
-        if (slice.length) await supabase.from("notifications").insert(slice);
+        if (!slice.length) continue;
+        const { error: insErr } = await supabase.from("notifications").insert(slice);
+        if (insErr) {
+          // Say how far it got, so the admin doesn't resend to those who already have it.
+          throw new Error(
+            delivered > 0
+              ? `${toBn(delivered)} জনকে পাঠানো হয়েছে, বাকিদের পাঠানো যায়নি`
+              : "পাঠাতে ব্যর্থ",
+          );
+        }
+        delivered += slice.length;
       }
 
       await supabase.from("notification_broadcasts").insert({

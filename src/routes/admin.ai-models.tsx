@@ -144,9 +144,10 @@ function SettingCard({ row }: { row: AiSettingRow }) {
 }
 
 function AiModelsPage() {
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, refetch, isFetching } = useQuery({
     queryKey: ["admin", "ai-settings"],
     queryFn: () => listAiModelSettings(),
+    retry: 1,
   });
   const settings = data?.settings ?? [];
 
@@ -172,7 +173,20 @@ function AiModelsPage() {
 
       {isLoading && <p className="text-sm text-gray-400 py-8 text-center">লোড হচ্ছে…</p>}
       <NewsPreparationStatus />
-      {!isLoading && settings.length === 0 && (
+      {isError && (
+        <div className="text-sm text-red-600 py-6 text-center space-y-2">
+          <p>AI সেটিংস লোড করা যায়নি</p>
+          <button
+            type="button"
+            onClick={() => refetch()}
+            disabled={isFetching}
+            className="px-3 py-1.5 rounded-lg border border-red-200 text-xs font-semibold disabled:opacity-50"
+          >
+            {isFetching ? "চেষ্টা হচ্ছে…" : "আবার চেষ্টা করুন"}
+          </button>
+        </div>
+      )}
+      {!isLoading && !isError && settings.length === 0 && (
         <p className="text-sm text-gray-400 py-8 text-center">কোনো সেটিং পাওয়া যায়নি</p>
       )}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">

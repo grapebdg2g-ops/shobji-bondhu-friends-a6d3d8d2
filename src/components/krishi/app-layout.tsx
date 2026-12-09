@@ -7,7 +7,7 @@ import { useUser } from "@/contexts/user-context";
 
 // Pages that render their own back button or are top-level tabs.
 const MAIN_TABS = ["/dashboard", "/prices", "/messages", "/profile", "/feed", "/ai-bondhu"];
-const NEEDS_BACK = ["/connections", "/ai-bondhu/disease", "/admin"];
+const NEEDS_BACK = ["/connections", "/ai-bondhu/disease"];
 
 const HIDDEN_ON = new Set<string>(["/", "/login", "/register", "/offline", "/onboarding"]);
 const ACTION_SELECTOR = 'button, [role="button"], input, textarea, select, [type="submit"]';
@@ -17,7 +17,10 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
   const { user, loading } = useUser();
   const { collapsed, setCollapsed, isMobile } = useSidebar();
   const router = useRouter();
-  const hide = HIDDEN_ON.has(pathname) || pathname.startsWith("/groups/");
+  // The admin panel brings its own sidebar, header and "back to app" link; inside the app
+  // chrome its fixed sidebar covered the back button and its layout was squeezed off-centre.
+  const isAdmin = pathname === "/admin" || pathname.startsWith("/admin/");
+  const hide = HIDDEN_ON.has(pathname) || pathname.startsWith("/groups/") || isAdmin;
 
   // Guests can view everything; any action (button/input) sends them to login.
   useEffect(() => {
