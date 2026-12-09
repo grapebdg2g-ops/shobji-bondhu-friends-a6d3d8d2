@@ -15,6 +15,8 @@ import {
   Crown,
   Film,
   Bot,
+  Menu,
+  Home,
 } from "lucide-react";
 import { useState } from "react";
 
@@ -109,6 +111,8 @@ export function AdminSidebar({ onNavigate }: { onNavigate?: () => void } = {}) {
 
 export function AdminLayoutShell({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const current = ITEMS.find((it) => (it.exact ? pathname === it.to : pathname.startsWith(it.to)));
   return (
     <div className="min-h-screen flex bg-gray-50">
       {/* Desktop sidebar */}
@@ -133,14 +137,28 @@ export function AdminLayoutShell({ children }: { children: React.ReactNode }) {
 
       <div className="flex-1 min-w-0 flex flex-col">
         <header className="h-12 sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-gray-200 flex items-center px-3 md:px-5 gap-3">
+          {/* On phones the section list lives in this drawer, so the button must be obvious. */}
           <button
             onClick={() => setOpen(true)}
-            className="md:hidden h-8 w-8 rounded-md border border-gray-200 flex items-center justify-center"
-            aria-label="মেনু"
+            className="md:hidden h-9 px-2.5 rounded-lg border border-gray-200 flex items-center gap-1.5 text-xs font-semibold text-gray-700"
+            aria-label="অ্যাডমিন মেনু খুলুন"
           >
-            <Settings2 className="h-4 w-4" />
+            <Menu className="h-4 w-4" /> মেনু
           </button>
-          <p className="text-sm font-bold text-gray-900">অ্যাডমিন প্যানেল</p>
+          <p className="text-sm font-bold text-gray-900 truncate">
+            অ্যাডমিন প্যানেল
+            {current && (
+              <span className="md:hidden font-semibold text-gray-500"> · {current.label}</span>
+            )}
+          </p>
+          <Link
+            to="/dashboard"
+            className="md:hidden ml-auto h-9 w-9 rounded-lg border border-gray-200 flex items-center justify-center text-emerald-700"
+            aria-label="মূল অ্যাপে যান"
+            title="মূল অ্যাপে যান"
+          >
+            <Home className="h-4 w-4" />
+          </Link>
         </header>
         <main className="flex-1 p-3 md:p-6">{children}</main>
       </div>
