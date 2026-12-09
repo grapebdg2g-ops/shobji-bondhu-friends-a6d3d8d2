@@ -17,7 +17,7 @@ import { DirectMessagePopup } from "@/components/krishi/direct-message-popup";
 import { LazyImage } from "@/components/krishi/lazy-image";
 import { useDirectThreads, type DirectThread } from "@/hooks/use-direct-messages";
 
-export const Route = createFileRoute("/messages")({
+export const Route = createFileRoute("/messages/")({
   component: MessagesPage,
   head: () => ({
     meta: [

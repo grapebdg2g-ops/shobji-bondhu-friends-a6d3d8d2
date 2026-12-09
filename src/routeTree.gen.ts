@@ -28,7 +28,6 @@ import { Route as KrishokBartaRouteImport } from './routes/krishok-barta'
 import { Route as LiveDiagnosisRouteImport } from './routes/live-diagnosis'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as McpRouteImport } from './routes/mcp'
-import { Route as MessagesRouteImport } from './routes/messages'
 import { Route as ModerationRouteImport } from './routes/moderation'
 import { Route as NotificationsRouteImport } from './routes/notifications'
 import { Route as OfflineRouteImport } from './routes/offline'
@@ -65,6 +64,7 @@ import { Route as CropPlannerMyPlansRouteImport } from './routes/crop-planner.my
 import { Route as CropProtectionIndexRouteImport } from './routes/crop-protection.index'
 import { Route as CropProtectionCropRouteImport } from './routes/crop-protection.$crop'
 import { Route as GroupsGroupIdRouteImport } from './routes/groups.$groupId'
+import { Route as MessagesIndexRouteImport } from './routes/messages.index'
 import { Route as MessagesUserIdRouteImport } from './routes/messages.$userId'
 import { Route as PricePredictionIndexRouteImport } from './routes/price-prediction.index'
 import { Route as PricePredictionHistoryRouteImport } from './routes/price-prediction.history'
@@ -184,11 +184,6 @@ const LoginRoute = LoginRouteImport.update({
 const McpRoute = McpRouteImport.update({
   id: '/mcp',
   path: '/mcp',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MessagesRoute = MessagesRouteImport.update({
-  id: '/messages',
-  path: '/messages',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ModerationRoute = ModerationRouteImport.update({
@@ -373,10 +368,15 @@ const GroupsGroupIdRoute = GroupsGroupIdRouteImport.update({
   path: '/groups/$groupId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MessagesIndexRoute = MessagesIndexRouteImport.update({
+  id: '/messages/',
+  path: '/messages/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MessagesUserIdRoute = MessagesUserIdRouteImport.update({
-  id: '/$userId',
-  path: '/$userId',
-  getParentRoute: () => MessagesRoute,
+  id: '/messages/$userId',
+  path: '/messages/$userId',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const PricePredictionIndexRoute = PricePredictionIndexRouteImport.update({
   id: '/price-prediction/',
@@ -530,7 +530,6 @@ export interface FileRoutesByFullPath {
   '/live-diagnosis': typeof LiveDiagnosisRoute
   '/login': typeof LoginRoute
   '/mcp': typeof McpRoute
-  '/messages': typeof MessagesRouteWithChildren
   '/moderation': typeof ModerationRoute
   '/notifications': typeof NotificationsRoute
   '/offline': typeof OfflineRoute
@@ -573,6 +572,7 @@ export interface FileRoutesByFullPath {
   '/ai-bondhu/': typeof AiBondhuIndexRoute
   '/crop-guide/': typeof CropGuideIndexRoute
   '/crop-protection/': typeof CropProtectionIndexRoute
+  '/messages/': typeof MessagesIndexRoute
   '/price-prediction/': typeof PricePredictionIndexRoute
   '/profile/': typeof ProfileIndexRoute
   '/vegetable-guide/': typeof VegetableGuideIndexRoute
@@ -611,7 +611,6 @@ export interface FileRoutesByTo {
   '/live-diagnosis': typeof LiveDiagnosisRoute
   '/login': typeof LoginRoute
   '/mcp': typeof McpRoute
-  '/messages': typeof MessagesRouteWithChildren
   '/moderation': typeof ModerationRoute
   '/notifications': typeof NotificationsRoute
   '/offline': typeof OfflineRoute
@@ -654,6 +653,7 @@ export interface FileRoutesByTo {
   '/ai-bondhu': typeof AiBondhuIndexRoute
   '/crop-guide': typeof CropGuideIndexRoute
   '/crop-protection': typeof CropProtectionIndexRoute
+  '/messages': typeof MessagesIndexRoute
   '/price-prediction': typeof PricePredictionIndexRoute
   '/profile': typeof ProfileIndexRoute
   '/vegetable-guide': typeof VegetableGuideIndexRoute
@@ -695,7 +695,6 @@ export interface FileRoutesById {
   '/live-diagnosis': typeof LiveDiagnosisRoute
   '/login': typeof LoginRoute
   '/mcp': typeof McpRoute
-  '/messages': typeof MessagesRouteWithChildren
   '/moderation': typeof ModerationRoute
   '/notifications': typeof NotificationsRoute
   '/offline': typeof OfflineRoute
@@ -738,6 +737,7 @@ export interface FileRoutesById {
   '/ai-bondhu/': typeof AiBondhuIndexRoute
   '/crop-guide/': typeof CropGuideIndexRoute
   '/crop-protection/': typeof CropProtectionIndexRoute
+  '/messages/': typeof MessagesIndexRoute
   '/price-prediction/': typeof PricePredictionIndexRoute
   '/profile/': typeof ProfileIndexRoute
   '/vegetable-guide/': typeof VegetableGuideIndexRoute
@@ -780,7 +780,6 @@ export interface FileRouteTypes {
     | '/live-diagnosis'
     | '/login'
     | '/mcp'
-    | '/messages'
     | '/moderation'
     | '/notifications'
     | '/offline'
@@ -823,6 +822,7 @@ export interface FileRouteTypes {
     | '/ai-bondhu/'
     | '/crop-guide/'
     | '/crop-protection/'
+    | '/messages/'
     | '/price-prediction/'
     | '/profile/'
     | '/vegetable-guide/'
@@ -861,7 +861,6 @@ export interface FileRouteTypes {
     | '/live-diagnosis'
     | '/login'
     | '/mcp'
-    | '/messages'
     | '/moderation'
     | '/notifications'
     | '/offline'
@@ -904,6 +903,7 @@ export interface FileRouteTypes {
     | '/ai-bondhu'
     | '/crop-guide'
     | '/crop-protection'
+    | '/messages'
     | '/price-prediction'
     | '/profile'
     | '/vegetable-guide'
@@ -944,7 +944,6 @@ export interface FileRouteTypes {
     | '/live-diagnosis'
     | '/login'
     | '/mcp'
-    | '/messages'
     | '/moderation'
     | '/notifications'
     | '/offline'
@@ -987,6 +986,7 @@ export interface FileRouteTypes {
     | '/ai-bondhu/'
     | '/crop-guide/'
     | '/crop-protection/'
+    | '/messages/'
     | '/price-prediction/'
     | '/profile/'
     | '/vegetable-guide/'
@@ -1028,7 +1028,6 @@ export interface RootRouteChildren {
   LiveDiagnosisRoute: typeof LiveDiagnosisRoute
   LoginRoute: typeof LoginRoute
   McpRoute: typeof McpRoute
-  MessagesRoute: typeof MessagesRouteWithChildren
   ModerationRoute: typeof ModerationRoute
   NotificationsRoute: typeof NotificationsRoute
   OfflineRoute: typeof OfflineRoute
@@ -1048,6 +1047,7 @@ export interface RootRouteChildren {
   CropFinancePlanIdRoute: typeof CropFinancePlanIdRoute
   CropProtectionCropRoute: typeof CropProtectionCropRoute
   GroupsGroupIdRoute: typeof GroupsGroupIdRoute
+  MessagesUserIdRoute: typeof MessagesUserIdRoute
   PricePredictionHistoryRoute: typeof PricePredictionHistoryRoute
   ProfileDiseaseHistoryRoute: typeof ProfileDiseaseHistoryRoute
   SeasonReportPlanIdRoute: typeof SeasonReportPlanIdRoute
@@ -1055,6 +1055,7 @@ export interface RootRouteChildren {
   VegetableGuideSlugRoute: typeof VegetableGuideSlugRoute
   AiBondhuIndexRoute: typeof AiBondhuIndexRoute
   CropProtectionIndexRoute: typeof CropProtectionIndexRoute
+  MessagesIndexRoute: typeof MessagesIndexRoute
   PricePredictionIndexRoute: typeof PricePredictionIndexRoute
   ProfileIndexRoute: typeof ProfileIndexRoute
   VegetableGuideIndexRoute: typeof VegetableGuideIndexRoute
@@ -1207,13 +1208,6 @@ declare module '@tanstack/react-router' {
       path: '/mcp'
       fullPath: '/mcp'
       preLoaderRoute: typeof McpRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/messages': {
-      id: '/messages'
-      path: '/messages'
-      fullPath: '/messages'
-      preLoaderRoute: typeof MessagesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/moderation': {
@@ -1468,12 +1462,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GroupsGroupIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/messages/': {
+      id: '/messages/'
+      path: '/messages'
+      fullPath: '/messages/'
+      preLoaderRoute: typeof MessagesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/messages/$userId': {
       id: '/messages/$userId'
-      path: '/$userId'
+      path: '/messages/$userId'
       fullPath: '/messages/$userId'
       preLoaderRoute: typeof MessagesUserIdRouteImport
-      parentRoute: typeof MessagesRoute
+      parentRoute: typeof rootRouteImport
     }
     '/price-prediction/': {
       id: '/price-prediction/'
@@ -1708,18 +1709,6 @@ const CropPlannerRouteWithChildren = CropPlannerRoute._addFileChildren(
   CropPlannerRouteChildren,
 )
 
-interface MessagesRouteChildren {
-  MessagesUserIdRoute: typeof MessagesUserIdRoute
-}
-
-const MessagesRouteChildren: MessagesRouteChildren = {
-  MessagesUserIdRoute: MessagesUserIdRoute,
-}
-
-const MessagesRouteWithChildren = MessagesRoute._addFileChildren(
-  MessagesRouteChildren,
-)
-
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRouteWithChildren,
@@ -1740,7 +1729,6 @@ const rootRouteChildren: RootRouteChildren = {
   LiveDiagnosisRoute: LiveDiagnosisRoute,
   LoginRoute: LoginRoute,
   McpRoute: McpRoute,
-  MessagesRoute: MessagesRouteWithChildren,
   ModerationRoute: ModerationRoute,
   NotificationsRoute: NotificationsRoute,
   OfflineRoute: OfflineRoute,
@@ -1761,6 +1749,7 @@ const rootRouteChildren: RootRouteChildren = {
   CropFinancePlanIdRoute: CropFinancePlanIdRoute,
   CropProtectionCropRoute: CropProtectionCropRoute,
   GroupsGroupIdRoute: GroupsGroupIdRoute,
+  MessagesUserIdRoute: MessagesUserIdRoute,
   PricePredictionHistoryRoute: PricePredictionHistoryRoute,
   ProfileDiseaseHistoryRoute: ProfileDiseaseHistoryRoute,
   SeasonReportPlanIdRoute: SeasonReportPlanIdRoute,
@@ -1768,6 +1757,7 @@ const rootRouteChildren: RootRouteChildren = {
   VegetableGuideSlugRoute: VegetableGuideSlugRoute,
   AiBondhuIndexRoute: AiBondhuIndexRoute,
   CropProtectionIndexRoute: CropProtectionIndexRoute,
+  MessagesIndexRoute: MessagesIndexRoute,
   PricePredictionIndexRoute: PricePredictionIndexRoute,
   ProfileIndexRoute: ProfileIndexRoute,
   VegetableGuideIndexRoute: VegetableGuideIndexRoute,
