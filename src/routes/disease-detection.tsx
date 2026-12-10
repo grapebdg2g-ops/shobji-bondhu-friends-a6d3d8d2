@@ -1,7 +1,7 @@
 import { PageHeader } from "@/components/krishi/page-header";
 import { createFileRoute, Link, useNavigate, useRouter } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { useEffect, useReducer, useRef, useState } from "react";
+import { useEffect, useMemo, useReducer, useRef, useState } from "react";
 import {
   ArrowLeft,
   Camera,
@@ -31,6 +31,8 @@ import { analyzeDisease, type DiseaseResult } from "@/lib/disease.functions";
 import { toBn } from "@/lib/bn";
 import { supabase } from "@/integrations/supabase/client";
 import { AI_CROP_LABELS } from "@/lib/crop-options";
+import { StoreSuggestions } from "@/components/store/store-suggestions";
+import { recommendationsFromText } from "@/lib/store-tags";
 import { optimizeImage, fileToBase64, fileToRawBase64 } from "@/lib/image-optimizer";
 
 export const Route = createFileRoute("/disease-detection")({
@@ -543,6 +545,7 @@ function ResultScreen({
   onShare: () => void;
 }) {
   const sev = SEVERITY[result.severity];
+  const storeRecs = useMemo(() => recommendationsFromText(result.treatments), [result.treatments]);
   return (
     <div className="px-5 pt-4 space-y-4">
       <div className="rounded-2xl bg-card border border-border p-4 shadow-sm flex gap-3">
@@ -590,6 +593,11 @@ function ResultScreen({
           ))}
         </ol>
       </Section>
+
+      {/* Store products only for a confident diagnosis, and only for ingredients the advice names. */}
+      {result.detected && (typeof result.confidence !== "number" || result.confidence >= 60) && (
+        <StoreSuggestions recs={storeRecs} surface="disease" />
+      )}
 
       <Section icon={ShieldCheck} title="প্রতিরোধ ব্যবস্থা">
         <ul className="text-sm text-foreground space-y-2">

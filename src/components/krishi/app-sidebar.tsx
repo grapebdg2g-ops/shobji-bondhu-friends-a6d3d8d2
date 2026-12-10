@@ -21,6 +21,10 @@ import {
   Landmark,
   Store,
   Archive,
+  ShoppingBag,
+  Sprout,
+  ClipboardList,
+  Bot,
 } from "lucide-react";
 import { useUser } from "@/contexts/user-context";
 import { useNotifications } from "@/hooks/use-notifications";
@@ -32,6 +36,10 @@ type Item = {
   label: string;
   to:
     | "/dashboard"
+    | "/store"
+    | "/crop-guide"
+    | "/crop-planner"
+    | "/ai-bondhu"
     | "/prices"
     | "/exchange"
     | "/disease-detection"
@@ -107,7 +115,11 @@ export function AppSidebar({
 
   const primary: Item[] = [
     { label: "হোম", to: "/dashboard", icon: Home },
+    { label: "স্টোর", to: "/store", icon: ShoppingBag },
     { label: "বাজার দর", to: "/prices", icon: TrendingUp },
+    { label: "আমার ফসল", to: "/crop-guide", icon: Sprout },
+    { label: "ফসল পরিকল্পনা", to: "/crop-planner", icon: ClipboardList },
+    { label: "AI বন্ধু", to: "/ai-bondhu", icon: Bot },
     { label: "বিনিময়", to: "/exchange", icon: Repeat2 },
     { label: "রোগ শনাক্ত", to: "/disease-detection", icon: Bug },
     { label: "কমিউনিটি", to: "/feed", icon: Newspaper },

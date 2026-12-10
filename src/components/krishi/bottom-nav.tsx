@@ -1,22 +1,10 @@
-import { useState, type CSSProperties } from "react";
+import type { CSSProperties } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import {
-  Home,
-  Newspaper,
-  User,
-  Plus,
-  ScanSearch,
-  MessageSquareText,
-  TrendingUp,
-  UserRoundPlus,
-  Users,
-  MessageCircle,
-  Sprout,
-  NotebookPen,
-  ClipboardList,
-} from "lucide-react";
+import { Home, User, TrendingUp, MessageCircle, ShoppingBag } from "lucide-react";
 import { useDirectThreads } from "@/hooks/use-direct-messages";
 import { useGroupThreads } from "@/hooks/use-group-chats";
+import { useCartCount } from "@/lib/store";
+import { toBn } from "@/lib/bn";
 
 type Tab = {
   to: "/dashboard" | "/prices" | "/messages" | "/profile";
@@ -33,17 +21,6 @@ const RIGHT: Tab[] = [
   { to: "/messages", label: "মেসেজ", Icon: MessageCircle },
   { to: "/profile", label: "প্রোফাইল", Icon: User },
 ];
-
-const QUICK_ACTIONS = [
-  { to: "/crop-guide", label: "আমার ফসল", Icon: Sprout },
-  { to: "/crop-planner", label: "ফসল পরিকল্পনা", Icon: ClipboardList },
-  { to: "/crop-diary", label: "ফসল ডায়েরি", Icon: NotebookPen },
-  { to: "/disease-detection", label: "রোগ শনাক্ত", Icon: ScanSearch },
-  { to: "/ai-bondhu/chat", label: "AI বন্ধুকে জিজ্ঞেস করুন", Icon: MessageSquareText },
-  { to: "/feed", label: "কমিউনিটিতে যান", Icon: Newspaper },
-  { to: "/farmers", label: "সকল কৃষক", Icon: Users },
-  { to: "/connections", label: "সংযোগ অনুরোধ", Icon: UserRoundPlus },
-] as const;
 
 // Center notch (circle cutout with curved edges flowing into the top & bottom
 // borders) carved out of the bar background via an SVG mask. The 160x64 SVG
@@ -65,11 +42,12 @@ const notchMaskStyle: CSSProperties = {
 
 export function BottomNav() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const [open, setOpen] = useState(false);
+  const cartCount = useCartCount();
   const { unreadCount: dmUnread } = useDirectThreads();
   const { unreadCount: groupUnread } = useGroupThreads();
   const msgUnread = dmUnread + groupUnread;
   const isActive = (to: string) => pathname === to || pathname.startsWith(to + "/");
+  const storeActive = isActive("/store");
 
   return (
     <nav aria-label="মূল মেনু" className="md:hidden fixed bottom-0 inset-x-0 z-40">
@@ -101,37 +79,22 @@ export function BottomNav() {
           ))}
 
           <div className="flex justify-center">
-            {open && (
-              <div className="absolute bottom-[4.5rem] left-1/2 -translate-x-1/2 w-[min(18rem,calc(100vw-2rem))] rounded-2xl border border-border/70 bg-card/95 p-2 shadow-2xl backdrop-blur-xl animate-fade-in">
-                <p className="px-3 pt-1 pb-2 text-[11px] font-bold uppercase tracking-wide text-muted-foreground">
-                  দ্রুত কাজ
-                </p>
-                {QUICK_ACTIONS.map((action) => (
-                  <Link
-                    key={action.to}
-                    to={action.to}
-                    onClick={() => setOpen(false)}
-                    className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-foreground transition hover:bg-muted active:scale-[0.98]"
-                  >
-                    <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-secondary text-primary">
-                      <action.Icon className="h-4.5 w-4.5" />
-                    </span>
-                    {action.label}
-                  </Link>
-                ))}
-              </div>
-            )}
-            <button
-              type="button"
-              onClick={() => setOpen((value) => !value)}
-              aria-label="দ্রুত কাজের মেনু"
-              aria-expanded={open}
-              className={`absolute left-1/2 top-1 h-14 w-14 -translate-x-1/2 rounded-full flex flex-col items-center justify-center text-white shadow-lg transition duration-200 active:scale-95 ${open ? "rotate-45" : ""}`}
+            {/* The store sits in the raised centre slot: the one place every screen can reach. */}
+            <Link
+              to="/store"
+              aria-label={cartCount ? `স্টোর, কার্টে ${cartCount}টি পণ্য` : "স্টোর"}
+              aria-current={storeActive ? "page" : undefined}
+              className={`absolute left-1/2 top-1 h-14 w-14 -translate-x-1/2 rounded-full flex flex-col items-center justify-center text-white shadow-lg ring-4 transition duration-200 active:scale-95 ${storeActive ? "ring-primary/25" : "ring-transparent"}`}
               style={{ background: "var(--gradient-brand)" }}
             >
-              <Plus className="h-5 w-5" strokeWidth={2.5} />
-              <span className="text-[9px] font-bold mt-0.5 leading-none">নতুন কাজ</span>
-            </button>
+              <ShoppingBag className="h-5 w-5" strokeWidth={2.4} />
+              <span className="text-[10px] font-bold mt-0.5 leading-none">স্টোর</span>
+              {cartCount > 0 && (
+                <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-orange-500 px-1 text-[10px] font-black leading-none text-white ring-2 ring-card">
+                  {cartCount > 99 ? "৯৯+" : toBn(cartCount)}
+                </span>
+              )}
+            </Link>
           </div>
 
           {RIGHT.map((t) => (

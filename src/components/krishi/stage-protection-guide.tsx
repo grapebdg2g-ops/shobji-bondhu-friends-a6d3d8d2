@@ -10,6 +10,7 @@ import {
 import type { FarmingStage } from "@/data/farming-guide";
 import { toBn } from "@/lib/bn";
 import { addDays, formatBnDate } from "@/lib/bn-date";
+import { StoreIngredientLink } from "@/components/store/store-suggestions";
 
 const TRIGGER_STYLE: Record<Threat["trigger"], string> = {
   preventive: "bg-sky-100 text-sky-800",
@@ -80,9 +81,12 @@ export function ThreatCard({
                     key={`${s.ingredient}-${s.dose}`}
                     className="rounded-lg bg-card ring-1 ring-border px-3 py-2"
                   >
-                    <p className="font-semibold text-foreground">
-                      {s.ingredient}
-                      {s.formulation ? ` ${s.formulation}` : ""}
+                    <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-semibold text-foreground">
+                      <span>
+                        {s.ingredient}
+                        {s.formulation ? ` ${s.formulation}` : ""}
+                      </span>
+                      <StoreIngredientLink text={s.ingredient} surface="protection" />
                     </p>
                     <p className="text-[15px] font-bold text-primary mt-0.5">{s.dose}</p>
                     {s.interval && <p className="text-foreground/80">⏱ {s.interval}</p>}

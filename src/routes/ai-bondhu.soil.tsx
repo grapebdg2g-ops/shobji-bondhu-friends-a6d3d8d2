@@ -30,6 +30,8 @@ import {
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
+import { StoreSuggestions } from "@/components/store/store-suggestions";
+import { recommendationsFromText } from "@/lib/store-tags";
 import {
   analyzeSoil,
   extractSoilReport,
@@ -725,6 +727,12 @@ function NutrientSelect({
 }
 
 function ResultView({ result, onReset }: { result: SoilAnalysisResult; onReset: () => void }) {
+  // What the soil plan asks the farmer to apply: low nutrients first, then the main doses.
+  const storeRecs = recommendationsFromText([
+    ...result.secondaryNutrients.filter((n) => n.status !== "পর্যাপ্ত").map((n) => n.dose),
+    ...(result.limeAdvice.needed ? ["চুন"] : []),
+    ...result.computedDoses.map((d) => d.name),
+  ]);
   const colors = scoreColor(result.healthScore);
   const dash = 2 * Math.PI * 42;
   const [saving, setSaving] = useState(false);
@@ -990,6 +998,8 @@ function ResultView({ result, onReset }: { result: SoilAnalysisResult; onReset: 
           ))}
         </div>
       </div>
+
+      <StoreSuggestions recs={storeRecs} surface="soil" />
 
       {/* Organic & management */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
