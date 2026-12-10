@@ -161,6 +161,9 @@ import o3_cauli_curd_rot from "@/assets/pests/cauli-curd-rot.webp";
 import o3_garlic_tip_blight from "@/assets/pests/garlic-tip-blight.webp";
 import o3_capsicum_dieback from "@/assets/pests/capsicum-dieback.webp";
 import o3_potato_dry_rot from "@/assets/pests/potato-dry-rot.webp";
+import o4_groundnut_anthracnose from "@/assets/pests/groundnut-anthracnose.webp";
+import o4_sesame_bacterial_blight from "@/assets/pests/sesame-bacterial-blight.webp";
+import o4_chilli_soft_rot from "@/assets/pests/chilli-soft-rot.webp";
 import o3_cucurbit_mosaic from "@/assets/pests/cucurbit-mosaic.webp";
 import o3_bean_mosaic from "@/assets/pests/bean-mosaic.webp";
 import o3_tomato_leaf_curl from "@/assets/pests/tomato-leaf-curl.webp";
@@ -358,6 +361,9 @@ const PHOTO_META: Record<string, PestPhoto> = {
   "potato-scab": { src: o3_potato_scab, credit: `${OWNER_CREDIT} · উৎস: smnh.tau.ac.il`, license: "", url: "" },
   "potato-soft-rot": { src: o3_potato_soft_rot, credit: `${OWNER_CREDIT} · উৎস: invasive.org`, license: "", url: "" },
   "capsicum-bacterial-wilt": { src: o3_capsicum_bacterial_wilt, credit: `${OWNER_CREDIT} · উৎস: ipmimages.org`, license: "", url: "" },
+  "groundnut-anthracnose": { src: o4_groundnut_anthracnose, credit: `${OWNER_CREDIT} · উৎস: krishokerjanala.gov.bd`, license: "", url: "" },
+  "sesame-bacterial-blight": { src: o4_sesame_bacterial_blight, credit: OWNER_CREDIT, license: "", url: "" },
+  "chilli-soft-rot": { src: o4_chilli_soft_rot, credit: OWNER_CREDIT, license: "", url: "" },
 };
 
 /** Threat id (stage-protection) → photo key. */
@@ -371,6 +377,9 @@ const THREAT_PHOTO: Record<string, string> = {
   "root-rot-sclerotium": "root-rot-sclerotium",
   "brinjal-wilt": "brinjal-wilt",
   "chilli-wilt": "chilli-wilt",
+  "groundnut-anthracnose": "groundnut-anthracnose",
+  "sesame-bacterial-blight": "sesame-bacterial-blight",
+  "chilli-soft-rot": "chilli-soft-rot",
   "cucumber-wilt": "cucumber-wilt",
   "bottle-leaf-blight": "bottle-leaf-blight",
   "pointed-sooty-mold": "pointed-sooty-mold",

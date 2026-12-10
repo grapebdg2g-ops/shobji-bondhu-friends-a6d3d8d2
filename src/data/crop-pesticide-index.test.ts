@@ -34,7 +34,7 @@ describe("crop pesticide index", () => {
 describe("pest photos", () => {
   test("every photo is a freely licensed Commons file with a credit", () => {
     const withPhoto = CROP_PEST_INDEX.filter((e) => e.photo);
-    expect(withPhoto.length).toBeGreaterThan(185);
+    expect(withPhoto.length).toBe(CROP_PEST_INDEX.length);
     for (const e of withPhoto) {
       expect(e.photo!.src).toBeTruthy();
       if (!e.photo!.url) {
