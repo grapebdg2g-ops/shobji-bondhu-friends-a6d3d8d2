@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import { StoreSearchHint } from "@/components/store/store-suggestions";
 import { useNavigate } from "@tanstack/react-router";
 import { ArrowUp, Loader2, Mic, Search, Square, Video } from "lucide-react";
 import { useVoiceInput } from "@/hooks/use-voice-input";
@@ -97,6 +98,7 @@ export function HomeAiSearch({ className = "" }: { className?: string }) {
           </>
         )}
       </form>
+      {text.trim().length >= 3 && !busy && <StoreSearchHint text={text} />}
       <p className="mt-2 flex items-center gap-1.5 px-1 text-xs text-white/75">
         <Mic className="h-3.5 w-3.5" aria-hidden /> বলে প্রশ্ন করুন
         <span aria-hidden>·</span>

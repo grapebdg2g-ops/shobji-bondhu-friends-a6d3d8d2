@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { StoreIngredientLink } from "@/components/store/store-suggestions";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { getWeatherForecast } from "@/lib/weather.functions";
@@ -254,7 +255,8 @@ export function SprayScheduleSection({
                   return (
                     <div key={c.name} className="text-[13px] space-y-0.5">
                       <p>
-                        <strong>{c.name}</strong> — {c.dose} ({c.method})
+                        <strong>{c.name}</strong> — {c.dose} ({c.method}){" "}
+                        <StoreIngredientLink text={c.name} surface="spray" />
                       </p>
                       {info.map((a) => (
                         <div key={a.id} className="space-y-0.5">

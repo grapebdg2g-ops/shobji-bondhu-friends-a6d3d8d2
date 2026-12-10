@@ -1,4 +1,5 @@
 import { PageHeader } from "@/components/krishi/page-header";
+import { StoreSuggestions } from "@/components/store/store-suggestions";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import {
@@ -57,6 +58,16 @@ const TABS: { key: OrganicFertilizerKey; label: string; icon: string }[] = [
   { key: "greenManure", label: "সবুজ সার", icon: "🌿" },
   { key: "biopesticide", label: "জৈব বালাইনাশক", icon: "🌶️" },
 ];
+
+/** What the store can sell for each organic guide tab. */
+const ORGANIC_STORE_TAGS: Record<OrganicFertilizerKey, string[][]> = {
+  goborSar: [["compost"]],
+  compost: [["compost"]],
+  vermicompost: [["vermicompost"]],
+  trichoCompost: [["tricho-compost"], ["trichoderma"]],
+  greenManure: [],
+  biopesticide: [["neem"], ["trichoderma"], ["pheromone"], ["npv"]],
+};
 
 const CALC_KEYS: Record<OrganicFertilizerKey, keyof typeof ORGANIC_APPLICATION_RATES | null> = {
   goborSar: "gobor",
@@ -187,6 +198,8 @@ function OrganicFertilizerPage() {
             </p>
           </div>
         )}
+
+        <StoreSuggestions recs={ORGANIC_STORE_TAGS[active]} surface="organic" />
 
         {/* SECTION 5 — Videos */}
         {videos.length > 0 && (

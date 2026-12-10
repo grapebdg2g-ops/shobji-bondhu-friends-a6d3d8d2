@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { StoreSuggestions } from "@/components/store/store-suggestions";
+import { recommendationsFromText } from "@/lib/store-tags";
 import { Link } from "@tanstack/react-router";
 import { ScanSearch, Leaf, X, ChevronDown } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -229,6 +231,10 @@ function ResultModal({ row, onClose }: { row: HistoryRow; onClose: () => void })
                 ))}
               </ol>
             </Section>
+          )}
+
+          {r?.treatments?.length > 0 && (
+            <StoreSuggestions recs={recommendationsFromText(r.treatments)} surface="history" />
           )}
 
           {r?.prevention?.length > 0 && (

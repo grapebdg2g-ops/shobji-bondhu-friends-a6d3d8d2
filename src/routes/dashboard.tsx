@@ -47,6 +47,7 @@ const CreatePostSheet = lazy(() =>
 import { CommentsSection } from "@/components/krishi/comments-section";
 import { PostSocialActions } from "@/components/krishi/post-social-actions";
 import { PostPhotoViewer } from "@/components/krishi/post-photo-viewer";
+const StoreNowCard = lazy(() => import("@/components/store/store-now-card"));
 const CropAdvisoryWidget = lazy(() =>
   import("@/components/krishi/crop-advisory-widget").then((m) => ({
     default: m.CropAdvisoryWidget,
@@ -221,6 +222,7 @@ function Dashboard() {
       {/* Crop Advisory urgent tasks */}
       <Suspense fallback={null}>
         <CropAdvisoryWidget />
+        <StoreNowCard />
       </Suspense>
 
       {/* SECTION 3 — AI কৃষি সমাধান */}

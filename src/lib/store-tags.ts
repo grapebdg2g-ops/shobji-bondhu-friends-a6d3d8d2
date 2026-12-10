@@ -246,5 +246,13 @@ export const STORE_SURFACES = {
   protection: "ফসল সুরক্ষা ও ধাপের গাইড",
   calculator: "সার ক্যালকুলেটর",
   soil: "মাটি পরীক্ষা",
+  chat: "AI চ্যাটের উত্তর",
+  live: "লাইভ ক্যামেরা নির্ণয়",
+  history: "রোগ নির্ণয়ের ইতিহাস",
+  vegguide: "সবজি গাইডের সার অংশ",
+  organic: "জৈব সার গাইড",
+  search: "হোমের AI খোঁজ",
+  spray: "স্প্রে সময়সূচি",
+  dashboard: "ড্যাশবোর্ড: এখন যা লাগবে",
 } as const;
 export type StoreSurface = keyof typeof STORE_SURFACES;
