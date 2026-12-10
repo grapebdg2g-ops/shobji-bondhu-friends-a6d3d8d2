@@ -170,3 +170,11 @@ Web photos collected by the owner (source page below); licence not verified, the
 - `potato-scab.webp`: http://smnh.tau.ac.il/discover/variation/
 - `potato-soft-rot.webp`: https://www.invasive.org/browse/image/1573277
 - `capsicum-bacterial-wilt.webp`: http://www.ipmimages.org/browse/detail.cfm?imgnum=1576471
+
+## Fourth batch supplied by the project owner (Dec 10, 2026)
+
+Web photos sent by the project owner, who chose to use them on their own responsibility; licence not verified.
+
+- `groundnut-anthracnose.webp`: watermark "কৃষকের জানালা / farmer's window DAE" (krishokerjanala.gov.bd)
+- `sesame-bacterial-blight.webp`: source not given
+- `chilli-soft-rot.webp`: source not given
