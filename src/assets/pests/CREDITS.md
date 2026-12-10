@@ -124,3 +124,49 @@ Web photos collected by the owner (source page below); licence not verified, the
 - `garlic-downy.webp`: https://www.ipmimages.org/browse/image/1571937
 - `papaya-wilt.webp`: https://ccari.res.in/dss/papaya.html
 - `papaya-sooty-mold.webp`: https://plantix.net/ta/community/questions/papaya/20200825/bppali-sedeail-idu-bonr-badippukl-kanppdukinrn/
+- `rice-foot-rot.webp`: https://images.bugwood.org/series.cfm?coll=113113
+
+## Third batch supplied by the project owner (Dec 10, 2026)
+Web photos collected by the owner (source page below); licence not verified, the owner is responsible for their usage rights. Resized to at most 720 px WebP.
+
+- `rice-black-beetle.webp`: https://hmong.in.th/wiki/Black_beetle_virus
+- `stink-bug.webp`: https://en.tripleperformance.ag/wiki/Pentatomidae
+- `sesame-hawk-moth.webp`: https://i0.wp.com/butterflies.spnl.org/wp-content/uploads/2019/05/Acherontia-styx-Daniel-Kruger.jpg?fit=816%2C612&ssl=1
+- `ginger-rhizome-borer.webp`: https://www.celkau.in/crops/spices/ginger/rhizomemaggot.php
+- `onion-ghora-poka.webp`: https://www.krishokerjanala.gov.bd/crop-problem/614
+- `root-rot-sclerotium.webp`: https://hgic.clemson.edu/category/in-the-garden/page/32/?display=masonry
+- `brinjal-wilt.webp`: http://ephytia.inra.fr/en/D/13248
+- `chilli-wilt.webp`: https://infonet-biovision.org/flag/flag/bookmark/28486?destination=/plant_pests/fusarium-wilt&token=zGolyNsc5g3vJy8dvl8hupfVCzxPVL140c3ZG4HpbGs
+- `cucumber-wilt.webp`: https://hortoinfo.es/fusariosis-vascular-pepino-fusarium-oxysporum/
+- `bottle-leaf-blight.webp`: https://agrostar.in/issue/bottle-gourd-dudhi-yellow-brown-spotting/7545efe6-c8ce-447b-816d-e3a1cc09222b?language=en&state=karnataka
+- `pointed-sooty-mold.webp`: https://www.hortasbiologicas.pt/pragas-mosca-branca/
+- `bean-southern-blight.webp`: https://dishcuss.com/post/68549C2FA627A39262ABAA0E24868A905FB7F182/Agroathelia-Rolfsii-Soybean
+- `cauli-curd-rot.webp`: https://gardenerspath.com/plants/vegetables/cauliflower-diseases/
+- `garlic-tip-blight.webp`: https://factpedia.org/index.php?title=File%3A%E5%A4%A7%E8%92%9C%E5%8F%B6%E6%9E%AF%E7%97%851.jpg&variant=zh
+- `capsicum-dieback.webp`: https://greenwaymyanmar.com/articles/plantdiseases/Chilli_Dieback
+- `potato-dry-rot.webp`: https://spudsmart.com/beware-of-potato-diseases-which-are-soil-borne-yield-robbers/
+- `cucurbit-mosaic.webp`: https://thegardeningcook.com/veggie-harvest-may/
+- `bean-mosaic.webp`: https://mtvernon.wsu.edu/path_team/photo-gallery-of-vegetable-problems/bean/
+- `tomato-leaf-curl.webp`: https://igrowtomatoes.com/tomato-leaves-curling/
+- `chilli-leaf-curl.webp`: https://kisanwala.com/chilli-disease-management/
+- `cucurbit-leaf-curl.webp`: https://ask.ifas.ufl.edu/publication/IN994
+- `papaya-mosaic.webp`: https://cms.ctahr.hawaii.edu/uhmgpd/Diagnose/Fruits/Papaya/Spots-on-fruit
+- `papaya-leaf-curl.webp`: https://www.agrifocuszambia.com/2020/10/03/papaya-leaf-curl-disease-is-caused-by-papaya-leaf-curl-virus-palcuv-a-begomovirus-naturally-transmitted-through-whitefly-bemisia-tabaci/
+- `okra-yvmv.webp`: https://www.invasive.org/browse/image/5579641
+- `alfalfa-mosaic.webp`: https://agsci.colostate.edu/agbio/ipm-pests/alfalfa-mosaic-virus-amv/
+- `yellow-virus.webp`: https://www.wikidata.org/wiki/Q882236
+- `tomato-bushy-stunt.webp`: https://www.insectimages.org/browse/subject/22628?tab=subject-info
+- `rice-tungro.webp`: https://pondokdaunfarm.com/database-hama-penyakit/tungro
+- `rice-blb.webp`: http://www.knowledgebank.irri.org/decision-tools/rice-doctor/rice-doctor-fact-sheets/item/bacterial-blight
+- `rice-leaf-streak.webp`: http://www.knowledgebank.irri.org/training/fact-sheets/pest-management/diseases/item/bacterial-leaf-streak
+- `rice-ufra.webp`: https://mekongfarm.asia/sitemap.xml/guidelines/issues/24
+- `black-rot.webp`: http://www.ipmimages.org/browse/detail.cfm?imgnum=1574933
+- `brinjal-little-leaf.webp`: https://agritech.tnau.ac.in/ta/crop_protection/brinjal/brinjal_6.html
+- `sesame-phyllody.webp`: https://celkau.in/ecropdoctor/oilseeds/Sesamum/phyllody.php
+- `chilli-bacterial-leaf-spot.webp`: https://ag.purdue.edu/department/arge/swpap/pepper-diseases.html
+- `cucumber-angular-leaf-spot.webp`: https://www.vrogue.co/post/angular-leaf-spot-farmonaut
+- `bean-bacterial-blight.webp`: https://drybeanagronomy.ca/bacterial-blights-common-bacterial-blight-cbb-halo-blight-and-bacterial-brown-spot-bbs/
+- `potato-bacterial-wilt.webp`: https://www.dpird.wa.gov.au/businesses/pests-weeds-and-diseases/plant/plant-diseases/bacterial-wilt-of-potato/
+- `potato-scab.webp`: http://smnh.tau.ac.il/discover/variation/
+- `potato-soft-rot.webp`: https://www.invasive.org/browse/image/1573277
+- `capsicum-bacterial-wilt.webp`: http://www.ipmimages.org/browse/detail.cfm?imgnum=1576471
