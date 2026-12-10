@@ -75,7 +75,7 @@ function buildFromStageProtection(cropType: string): SprayEvent[] | null {
     if (!sp) continue;
     const threats = sp.watch
       .map((id) => threatById(prot, id))
-      .filter((t): t is Threat => !!t && t.sprays.length > 0);
+      .filter((t): t is Threat => !!t && t.sprays.length > 0 && !t.secondary);
     const span = Math.max(1, stage.endDay - stage.startDay);
     threats.forEach((t, i) => {
       const offset = Math.min(span - 1, Math.round(((i + 1) * span) / (threats.length + 1)));

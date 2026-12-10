@@ -13,6 +13,7 @@
 // - Stage ids match master-crop-data.ts so day ranges come from one place.
 
 import { MORE_CROPS } from "./stage-protection-more";
+import { applyExtraThreats } from "./stage-protection-extra";
 
 export type SourceRef = { label: string; url: string };
 
@@ -57,6 +58,12 @@ export interface Threat {
   /** Days to wait after a spray before picking, when a source states it. */
   harvestGapDays?: number;
   sources: SourceRef[];
+  /**
+   * Less common threat (third batch, stage-protection-extra.ts): shown in the
+   * stage guides and the pesticide page, but it gets no spray reminder of its own,
+   * so plan schedules stay focused on the main threats.
+   */
+  secondary?: boolean;
 }
 
 export interface StagePhoto {
@@ -126,6 +133,7 @@ export const SOURCE_DECISIONS: string[] = [
   "ধানের ব্লাস্ট: DAE-র একটি পাতায় ট্রাইসাইক্লাজল ২ গ্রাম/লিটার, ব্রি-র সতর্কবার্তায় ৫০ গ্রাম/৬৪ লিটার (প্রায় ০.৮ গ্রাম/লিটার) — ব্রি-র মাত্রা নেওয়া হয়েছে।",
   "আলুর নাবি ধসা: DAE মেটালাক্সিল গ্রুপ বলেছে, বারি বলেছে প্রতিরোধী জীবাণুর কারণে মেটালাক্সিল গ্রুপ দেওয়া যাবে না — বারির সুপারিশ নেওয়া হয়েছে।",
   "পুরনো সূত্রে থাকা এন্ডোসালফান (নিষিদ্ধ) ও কার্বোফুরান (অতি বিষাক্ত) বাদ দেওয়া হয়েছে।",
+  "তৃতীয় ধাপে যোগ হওয়া কম দেখা রোগ-পোকায় DAE পাতার যে ওষুধের উপাদান বলা নেই, মাপ গুঁড়া ওষুধের জন্য 'মিলি' লেখা, মাত্রা স্বাভাবিকের প্রায় দ্বিগুণ, বা রোগের ধরনের সাথে মেলে না — সেগুলো বাদ দিয়ে কারণ লেখা হয়েছে।",
   "কিছু ক্ষেত্রে গবেষণা প্রতিষ্ঠানের মাত্রা আর প্যাকেটের নিবন্ধিত মাত্রা আলাদা — প্যাকেটের লেবেলে আলাদা লেখা থাকলে লেবেল মানুন।",
 ];
 
@@ -1860,7 +1868,7 @@ const CAULIFLOWER_CROP: CropProtection = {
 };
 
 export const STAGE_PROTECTION: Record<string, CropProtection> = Object.fromEntries(
-  [
+  applyExtraThreats([
     BORO,
     AMAN,
     POTATO_CROP,
@@ -1871,7 +1879,7 @@ export const STAGE_PROTECTION: Record<string, CropProtection> = Object.fromEntri
     CAULIFLOWER_CROP,
     AUS,
     ...MORE_CROPS,
-  ].map((c) => [c.cropName, c]),
+  ]).map((c) => [c.cropName, c]),
 );
 
 export function getStageProtection(cropName: string): CropProtection | null {

@@ -162,6 +162,21 @@ const PHOTO_META: Record<string, PestPhoto> = {
 
 /** Threat id (stage-protection) → photo key. */
 const THREAT_PHOTO: Record<string, string> = {
+  // Third batch (stage-protection-extra.ts): same pest, same photo.
+  "leaf-miner": "leaf-miner",
+  "epilachna-legume": "epilachna",
+  "jassid-field": "jassid",
+  "yardlong-mite": "red-spider-mite",
+  "whitefly-veg": "whitefly",
+  "mustard-hairy-caterpillar": "hairy-caterpillar",
+  "bean-hairy-caterpillar": "hairy-caterpillar",
+  "tobacco-caterpillar": "spodoptera-litura",
+  "cucurbit-gummy-stem": "gummy-stem",
+  "aphid-veg": "cotton-aphid",
+  "mustard-cutworm": "cutworm",
+  "onion-cutworm": "cutworm",
+  "capsicum-damping-off": "damping-off",
+  "papaya-damping-off": "damping-off",
   "rice-stem-borer": "rice-stem-borer",
   "rice-bph": "rice-bph",
   "rice-leaf-roller": "rice-leaf-roller",
