@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { PackageCheck, RotateCcw, Truck } from "lucide-react";
+import { PackageCheck, RotateCcw, Star, Truck } from "lucide-react";
 import { toast } from "sonner";
 import { PageHeader } from "@/components/krishi/page-header";
 import { GuestPrompt } from "@/components/krishi/guest-prompt";
@@ -159,6 +159,12 @@ function OrdersPage() {
                       <span className="whitespace-nowrap">{taka(it.line_total)}</span>
                     </li>
                   ))}
+                  {(o.discount ?? 0) > 0 && (
+                    <li className="flex justify-between gap-2 text-emerald-700">
+                      <span>{o.discount_note?.includes("kit") ? "কিট ছাড়" : "Pro সদস্য ছাড়"}</span>
+                      <span>-{taka(o.discount ?? 0)}</span>
+                    </li>
+                  )}
                   <li className="flex justify-between gap-2 text-muted-foreground">
                     <span>ডেলিভারি</span>
                     <span>{o.delivery_fee ? taka(o.delivery_fee) : "ফ্রি"}</span>
@@ -196,6 +202,15 @@ function OrdersPage() {
                     >
                       বাতিল করুন
                     </button>
+                  )}
+                  {o.status === "delivered" && o.store_order_items[0]?.product_id && (
+                    <Link
+                      to="/store/p/$productId"
+                      params={{ productId: o.store_order_items[0].product_id }}
+                      className="inline-flex min-h-10 items-center gap-1.5 rounded-full px-4 text-sm font-bold text-amber-800 ring-1 ring-amber-200"
+                    >
+                      <Star className="h-4 w-4" /> রিভিউ দিন
+                    </Link>
                   )}
                   {(o.status === "delivered" || o.status === "cancelled") && (
                     <button

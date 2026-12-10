@@ -14,9 +14,12 @@ import { cn } from "@/lib/utils";
 import {
   PAYMENT_LABEL,
   cart,
+  estimateDiscount,
   storeDb,
   taka,
   useCart,
+  useIsPro,
+  useStoreBundles,
   useStoreProducts,
   useStoreSettings,
   type DeliveryZone,
@@ -56,6 +59,8 @@ function CartPage() {
   const items = useCart();
   const { data: products = [], isLoading } = useStoreProducts();
   const { data: settings } = useStoreSettings();
+  const { data: bundles = [] } = useStoreBundles();
+  const { data: isPro = false } = useIsPro(user?.id);
   const { data: zones = [] } = useQuery({
     queryKey: ["store", "zones"],
     queryFn: async () => {
@@ -95,6 +100,14 @@ function CartPage() {
   const zone = zones.find((z) => z.district === district);
   let fee = zone ? zone.fee : (settings?.default_delivery_fee ?? 0);
   if (settings?.free_delivery_over && subtotal >= settings.free_delivery_over) fee = 0;
+  const proPct = isPro ? (settings?.pro_discount_pct ?? 0) : 0;
+  const proDelivery = isPro && !!settings?.pro_free_delivery;
+  if (proDelivery) fee = 0;
+  const disc = estimateDiscount(
+    lines.map((l) => ({ productId: l.p.id, qty: l.qty, bundleId: l.bundleId, price: l.p.price })),
+    bundles,
+    proPct,
+  );
   const codOk = (settings?.cod_enabled ?? true) && (zone ? zone.cod_enabled : true);
   const bkash = settings?.bkash_number;
   const nagad = settings?.nagad_number;
@@ -112,7 +125,7 @@ function CartPage() {
       : method === "nagad"
         ? settings?.nagad_number
         : null;
-  const total = subtotal + fee;
+  const total = subtotal - disc.off + fee;
   const overStock = lines.find((l) => l.qty > l.p.stock);
 
   useEffect(() => {
@@ -137,7 +150,11 @@ function CartPage() {
     if (overStock) return toast.error(`${overStock.p.name}: স্টকে ${toBn(overStock.p.stock)}টি আছে`);
     setBusy(true);
     const { data, error } = await storeDb.rpc("place_store_order", {
-      p_items: lines.map((l) => ({ product_id: l.p.id, qty: l.qty })),
+      p_items: lines.map((l) => ({
+        product_id: l.p.id,
+        qty: l.qty,
+        ...(l.bundleId ? { bundle_id: l.bundleId } : {}),
+      })),
       p_name: name.trim(),
       p_phone: ph,
       p_district: district,
@@ -155,7 +172,7 @@ function CartPage() {
       qc.invalidateQueries({ queryKey: ["store", "products"] });
       return;
     }
-    const res = data as { order_no: number };
+    const res = data as { order_no: number; total?: number };
     cart.clear();
     qc.invalidateQueries({ queryKey: ["store", "orders"] });
     toast.success(`অর্ডার #${toBn(res.order_no)} নেওয়া হয়েছে। আমরা ফোন করে নিশ্চিত করব।`);
@@ -365,9 +382,15 @@ function CartPage() {
                     k={`পণ্য (${toBn(lines.reduce((s, l) => s + l.qty, 0))}টি)`}
                     v={taka(subtotal)}
                   />
+                  {disc.off > 0 && (
+                    <Row
+                      k={disc.kit ? "কিট ছাড়" : `Pro সদস্য ছাড় (${toBn(proPct)}%)`}
+                      v={<span className="text-emerald-700">-{taka(disc.off)}</span>}
+                    />
+                  )}
                   <Row
                     k={`ডেলিভারি${district ? ` (${district})` : ""}${zone?.days ? ` · ${zone.days}` : ""}`}
-                    v={fee === 0 ? "ফ্রি" : taka(fee)}
+                    v={fee === 0 ? (proDelivery ? "ফ্রি (Pro)" : "ফ্রি") : taka(fee)}
                   />
                   {settings?.free_delivery_over && fee > 0 && (
                     <p className="text-xs text-muted-foreground">

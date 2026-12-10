@@ -19,6 +19,8 @@ function urlFor(n: { type: string; ref_type: string | null; ref_id: string | nul
   if (n.ref_type === "price") return "/prices";
   if (n.ref_type === "store_order") return "/store/orders";
   if (n.ref_type === "store_admin") return "/admin/store";
+  if (n.ref_type === "store_offer") return "/store";
+  if (n.ref_type === "store_product" && n.ref_id) return `/store/p/${n.ref_id}`;
   if (n.ref_type === "weather") return "/weather";
   return "/notifications";
 }
