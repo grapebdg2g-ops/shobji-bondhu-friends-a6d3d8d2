@@ -1,6 +1,6 @@
 import { collectNewsPreview } from "@/lib/news-preview.server";
 import { newsPostPreview } from "@/lib/news-preview";
-import { isDhakaNewsToday, parseNewsRanking, choosePickWithImage, dhakaDate, preparationReceipt, staleJobBlock, type NewsPick } from "@/lib/krishok-barta";
+import { isRecentNews, parseNewsRanking, choosePickWithImage, dhakaDate, preparationReceipt, staleJobBlock, type NewsPick } from "@/lib/krishok-barta";
 import type { supabaseAdmin } from "@/integrations/supabase/client.server";
 
 // "কৃষক বার্তা": daily at 08:00 Dhaka, analyses today's agri news across Bangladesh
@@ -114,6 +114,7 @@ export async function prepareKrishokBarta(): Promise<Response> {
   if (!lock.data) return Response.json({ ok: true, skipped: "prepared, paused or already attempted" });
   let failure: string | null = null;
   let skipped = false;
+  let noNews = false;
   try {
     const queries: string[] = [];
     for (let i = 0; i < PAPERS.length; i += 6) {
@@ -127,12 +128,13 @@ export async function prepareKrishokBarta(): Promise<Response> {
     if (seen.error) throw new Error("আগের সংবাদ যাচাই করা যায়নি");
     const seenSet = new Set((seen.data ?? []).flatMap((r) => [r.source_url, r.title]));
     const fresh = all.filter((n) => {
-      if (!isDhakaNewsToday(n.pubDate) || seenSet.has(n.link) || seenSet.has(n.title)) return false;
+      if (!isRecentNews(n.pubDate) || seenSet.has(n.link) || seenSet.has(n.title)) return false;
       seenSet.add(n.link); seenSet.add(n.title); return true;
     }).slice(0, 30);
     if (!fresh.length) {
       failure = "আজকের নতুন কৃষি সংবাদ পাওয়া যায়নি";
       skipped = true;
+      noNews = true;
       return Response.json({ ok: true, prepared: 0, reason: "no news" });
     }
     const list = fresh.map((n, i) => `${i + 1}. ${n.title} (${n.source || "সংবাদ"})`).join("\n");
@@ -182,6 +184,12 @@ export async function prepareKrishokBarta(): Promise<Response> {
       p_token: token, ...preparationReceipt({ failure, skipped }),
     });
     if (finished.error) console.error("News preparation receipt failed:", finished.error.message);
+    // No AI was called when no news was found, so let the 08:00 run try the feeds once more.
+    if (noNews && !finished.error) {
+      const reopened = await admin.from("krishok_barta_job_state").update({ attempt_date: null })
+        .eq("id", true).eq("attempt_date", date).is("lease_token", null);
+      if (reopened.error) console.error("News retry reopen failed:", reopened.error.message);
+    }
   }
 }
 
