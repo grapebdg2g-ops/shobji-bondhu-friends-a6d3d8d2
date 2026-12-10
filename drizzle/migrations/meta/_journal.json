@@ -239,6 +239,13 @@
       "when": 1796822788564,
       "tag": "0033_apply_pending_0026_0032",
       "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "7",
+      "when": 1796881347149,
+      "tag": "0034_scope_expert_questions_and_shops_reads",
+      "breakpoints": true
     }
   ]
 }
