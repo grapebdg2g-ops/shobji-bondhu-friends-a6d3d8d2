@@ -1824,6 +1824,308 @@ export type Database = {
           },
         ]
       }
+      store_delivery_zones: {
+        Row: {
+          cod_enabled: boolean
+          days: string | null
+          district: string
+          fee: number
+          is_active: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          cod_enabled?: boolean
+          days?: string | null
+          district: string
+          fee: number
+          is_active?: boolean
+        }
+        Update: {
+          cod_enabled?: boolean
+          days?: string | null
+          district?: string
+          fee?: number
+          is_active?: boolean
+        }
+        Relationships: []
+      }
+      store_order_events: {
+        Row: {
+          actor: string | null
+          created_at: string
+          from_status: string | null
+          id: string
+          note: string | null
+          order_id: string
+          to_status: string
+        }
+        ComputedFields: never
+        Insert: {
+          actor?: string | null
+          created_at?: string
+          from_status?: string | null
+          id?: string
+          note?: string | null
+          order_id: string
+          to_status: string
+        }
+        Update: {
+          actor?: string | null
+          created_at?: string
+          from_status?: string | null
+          id?: string
+          note?: string | null
+          order_id?: string
+          to_status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "store_order_events_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "store_orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      store_order_items: {
+        Row: {
+          id: string
+          line_total: number
+          name: string
+          order_id: string
+          pack_size: string
+          product_id: string | null
+          qty: number
+          unit_price: number
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          line_total: number
+          name: string
+          order_id: string
+          pack_size: string
+          product_id?: string | null
+          qty: number
+          unit_price: number
+        }
+        Update: {
+          id?: string
+          line_total?: number
+          name?: string
+          order_id?: string
+          pack_size?: string
+          product_id?: string | null
+          qty?: number
+          unit_price?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "store_order_items_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "store_orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "store_order_items_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "store_products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      store_orders: {
+        Row: {
+          address: string
+          admin_note: string | null
+          created_at: string
+          customer_name: string
+          delivery_fee: number
+          district: string
+          id: string
+          note: string | null
+          order_no: number
+          payer_phone: string | null
+          payment_method: string
+          payment_status: string
+          phone: string
+          source: string | null
+          status: string
+          stock_taken: boolean
+          subtotal: number
+          total: number
+          tracking: string | null
+          trx_id: string | null
+          upazila: string | null
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          address: string
+          admin_note?: string | null
+          created_at?: string
+          customer_name: string
+          delivery_fee: number
+          district: string
+          id?: string
+          note?: string | null
+          order_no?: number
+          payer_phone?: string | null
+          payment_method: string
+          payment_status?: string
+          phone: string
+          source?: string | null
+          status?: string
+          stock_taken?: boolean
+          subtotal: number
+          total: number
+          tracking?: string | null
+          trx_id?: string | null
+          upazila?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          address?: string
+          admin_note?: string | null
+          created_at?: string
+          customer_name?: string
+          delivery_fee?: number
+          district?: string
+          id?: string
+          note?: string | null
+          order_no?: number
+          payer_phone?: string | null
+          payment_method?: string
+          payment_status?: string
+          phone?: string
+          source?: string | null
+          status?: string
+          stock_taken?: boolean
+          subtotal?: number
+          total?: number
+          tracking?: string | null
+          trx_id?: string | null
+          upazila?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      store_products: {
+        Row: {
+          brand: string | null
+          category: string
+          created_at: string
+          crops: string[]
+          dae_reg_no: string | null
+          description: string
+          id: string
+          image_url: string | null
+          ingredient_ids: string[]
+          ingredient_label: string | null
+          is_active: boolean
+          mrp: number | null
+          name: string
+          pack_grams: number | null
+          pack_size: string
+          phi_days: number | null
+          pin: number
+          price: number
+          stock: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          brand?: string | null
+          category: string
+          created_at?: string
+          crops?: string[]
+          dae_reg_no?: string | null
+          description?: string
+          id?: string
+          image_url?: string | null
+          ingredient_ids?: string[]
+          ingredient_label?: string | null
+          is_active?: boolean
+          mrp?: number | null
+          name: string
+          pack_grams?: number | null
+          pack_size: string
+          phi_days?: number | null
+          pin?: number
+          price: number
+          stock?: number
+          updated_at?: string
+        }
+        Update: {
+          brand?: string | null
+          category?: string
+          created_at?: string
+          crops?: string[]
+          dae_reg_no?: string | null
+          description?: string
+          id?: string
+          image_url?: string | null
+          ingredient_ids?: string[]
+          ingredient_label?: string | null
+          is_active?: boolean
+          mrp?: number | null
+          name?: string
+          pack_grams?: number | null
+          pack_size?: string
+          phi_days?: number | null
+          pin?: number
+          price?: number
+          stock?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      store_settings: {
+        Row: {
+          bkash_number: string | null
+          cod_enabled: boolean
+          default_delivery_fee: number
+          free_delivery_over: number | null
+          id: number
+          is_open: boolean
+          nagad_number: string | null
+          support_phone: string | null
+          surfaces: NonNullable<Json>
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          bkash_number?: string | null
+          cod_enabled?: boolean
+          default_delivery_fee?: number
+          free_delivery_over?: number | null
+          id?: number
+          is_open?: boolean
+          nagad_number?: string | null
+          support_phone?: string | null
+          surfaces?: NonNullable<Json>
+          updated_at?: string
+        }
+        Update: {
+          bkash_number?: string | null
+          cod_enabled?: boolean
+          default_delivery_fee?: number
+          free_delivery_over?: number | null
+          id?: number
+          is_open?: boolean
+          nagad_number?: string | null
+          support_phone?: string | null
+          surfaces?: NonNullable<Json>
+          updated_at?: string
+        }
+        Relationships: []
+      }
       user_crop_plans: {
         Row: {
           created_at: string
@@ -1981,6 +2283,16 @@ export type Database = {
           phone: string
         }[]
       }
+      admin_update_store_order: {
+        Args: {
+          p_note: string
+          p_order: string
+          p_payment_status: string
+          p_status: string
+          p_tracking: string
+        }
+        Returns: undefined
+      }
       are_friends: { Args: { _a: string; _b: string }; Returns: boolean }
       bn_digits: { Args: { _v: number }; Returns: string }
       bn_price: { Args: { _v: number }; Returns: string }
@@ -2001,6 +2313,7 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      cancel_my_store_order: { Args: { p_order: string }; Returns: undefined }
       cleanup_ai_chat_cache: {
         Args: Record<PropertyKey, never>
         Returns: undefined
@@ -2135,6 +2448,22 @@ export type Database = {
         Returns: number
       }
       mark_group_read: { Args: { _group_id: string }; Returns: undefined }
+      place_store_order: {
+        Args: {
+          p_address: string
+          p_district: string
+          p_items: Json
+          p_name: string
+          p_note: string
+          p_payer_phone: string
+          p_payment_method: string
+          p_phone: string
+          p_source: string
+          p_trx_id: string
+          p_upazila: string
+        }
+        Returns: Json
+      }
       publish_krishok_barta_draft: { Args: { p_date: string }; Returns: string }
       record_cache_feedback: {
         Args: { _helpful: boolean; _id: string }
