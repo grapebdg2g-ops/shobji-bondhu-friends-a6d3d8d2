@@ -34,11 +34,11 @@ describe("crop pesticide index", () => {
 describe("pest photos", () => {
   test("every photo is a freely licensed Commons file with a credit", () => {
     const withPhoto = CROP_PEST_INDEX.filter((e) => e.photo);
-    expect(withPhoto.length).toBeGreaterThan(105);
+    expect(withPhoto.length).toBeGreaterThan(185);
     for (const e of withPhoto) {
       expect(e.photo!.src).toBeTruthy();
       if (!e.photo!.url) {
-        expect(e.photo!.credit).toBe("প্রকল্প মালিকের দেওয়া ছবি");
+        expect(e.photo!.credit).toMatch(/^প্রকল্প মালিকের দেওয়া ছবি( · উৎস: \S+)?$/);
         continue;
       }
       expect(e.photo!.url).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
