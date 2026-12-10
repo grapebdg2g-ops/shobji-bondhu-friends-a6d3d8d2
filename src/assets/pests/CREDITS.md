@@ -124,3 +124,4 @@ Web photos collected by the owner (source page below); licence not verified, the
 - `garlic-downy.webp`: https://www.ipmimages.org/browse/image/1571937
 - `papaya-wilt.webp`: https://ccari.res.in/dss/papaya.html
 - `papaya-sooty-mold.webp`: https://plantix.net/ta/community/questions/papaya/20200825/bppali-sedeail-idu-bonr-badippukl-kanppdukinrn/
+- `rice-foot-rot.webp`: https://images.bugwood.org/series.cfm?coll=113113

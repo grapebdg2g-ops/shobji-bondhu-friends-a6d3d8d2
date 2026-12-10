@@ -142,6 +142,7 @@ import o2_garlic_rust from "@/assets/pests/garlic-rust.webp";
 import o2_garlic_downy from "@/assets/pests/garlic-downy.webp";
 import o2_papaya_wilt from "@/assets/pests/papaya-wilt.webp";
 import o2_papaya_sooty_mold from "@/assets/pests/papaya-sooty-mold.webp";
+import o2_rice_foot_rot from "@/assets/pests/rice-foot-rot.webp";
 
 const OWNER_CREDIT = "প্রকল্প মালিকের দেওয়া ছবি";
 
@@ -272,11 +273,13 @@ const PHOTO_META: Record<string, PestPhoto> = {
   "garlic-downy": { src: o2_garlic_downy, credit: `${OWNER_CREDIT} · উৎস: ipmimages.org`, license: "", url: "" },
   "papaya-wilt": { src: o2_papaya_wilt, credit: `${OWNER_CREDIT} · উৎস: ccari.res.in`, license: "", url: "" },
   "papaya-sooty-mold": { src: o2_papaya_sooty_mold, credit: `${OWNER_CREDIT} · উৎস: plantix.net`, license: "", url: "" },
+  "rice-foot-rot": { src: o2_rice_foot_rot, credit: `${OWNER_CREDIT} · উৎস: images.bugwood.org`, license: "", url: "" },
 };
 
 /** Threat id (stage-protection) → photo key. */
 const THREAT_PHOTO: Record<string, string> = {
   // Third batch (stage-protection-extra.ts): same pest, same photo.
+  "rice-foot-rot": "rice-foot-rot",
   "flea-beetle": "flea-beetle",
   "leaf-roller": "leaf-roller",
   "grasshopper-veg": "grasshopper-veg",
