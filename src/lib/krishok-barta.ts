@@ -1,11 +1,12 @@
 import { z } from "zod";
 import newsField from "@/assets/krishok-barta-field.webp.asset.json";
 
-export function isDhakaNewsToday(pubDate: string, now = new Date()): boolean {
+/** News from the last 24 hours. A "today since midnight" window left only ~7 hours of news at
+ * the 07:00 run and often found nothing; repeats are still blocked by the 14-day URL/title check. */
+export function isRecentNews(pubDate: string, now = new Date(), hours = 24): boolean {
   const date = new Date(pubDate);
   if (!Number.isFinite(date.getTime()) || date > now) return false;
-  const format = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Dhaka" });
-  return format.format(date) === format.format(now);
+  return now.getTime() - date.getTime() <= hours * 3600_000;
 }
 
 export function parseNewsSelection(raw: string, count: number) {

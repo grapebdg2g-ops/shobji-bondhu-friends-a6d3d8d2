@@ -1,12 +1,13 @@
 import { expect, test } from "bun:test";
-import { isDhakaNewsToday, parseNewsSelection, parseNewsRanking, choosePickWithImage, KRISHOK_BARTA_FALLBACK_IMAGE, NEWS_PREPARATION_CRON, NEWS_PUBLICATION_CRON, dhakaDate, preparationReceipt, staleJobBlock } from "./krishok-barta";
+import { isRecentNews, parseNewsSelection, parseNewsRanking, choosePickWithImage, KRISHOK_BARTA_FALLBACK_IMAGE, NEWS_PREPARATION_CRON, NEWS_PUBLICATION_CRON, dhakaDate, preparationReceipt, staleJobBlock } from "./krishok-barta";
 
-test("daily news uses today's Bangladesh date, not the previous 24 hours", () => {
-  const now = new Date("2026-11-14T02:00:00Z");
-  expect(isDhakaNewsToday("2026-11-13T18:01:00Z", now)).toBe(true);
-  expect(isDhakaNewsToday("2026-11-13T17:59:00Z", now)).toBe(false);
-  expect(isDhakaNewsToday("invalid", now)).toBe(false);
-  expect(isDhakaNewsToday("2026-11-14T03:00:00Z", now)).toBe(false);
+test("daily news accepts the last 24 hours, not only since Dhaka midnight", () => {
+  const now = new Date("2026-12-10T01:00:00Z"); // 07:00 Dhaka
+  expect(isRecentNews("2026-12-09T18:01:00Z", now)).toBe(true); // after midnight Dhaka
+  expect(isRecentNews("2026-12-09T08:00:00Z", now)).toBe(true); // yesterday 14:00 Dhaka
+  expect(isRecentNews("2026-12-09T00:59:00Z", now)).toBe(false); // older than 24 h
+  expect(isRecentNews("invalid", now)).toBe(false);
+  expect(isRecentNews("2026-12-10T03:00:00Z", now)).toBe(false); // future
 });
 
 test("news selection must identify one of the supplied headlines", () => {
