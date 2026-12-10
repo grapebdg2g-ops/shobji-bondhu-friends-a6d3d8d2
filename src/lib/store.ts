@@ -46,6 +46,7 @@ export type StoreSettings = {
   surfaces: Partial<Record<StoreSurface, boolean>>;
   pro_discount_pct?: number;
   pro_free_delivery?: boolean;
+  online_pay_enabled?: boolean;
 };
 
 export type DeliveryZone = {
@@ -57,8 +58,8 @@ export type DeliveryZone = {
 };
 
 export type OrderStatus = "pending" | "confirmed" | "shipped" | "delivered" | "cancelled";
-export type PaymentStatus = "unpaid" | "submitted" | "verified" | "rejected";
-export type PaymentMethod = "cod" | "bkash" | "nagad";
+export type PaymentStatus = "unpaid" | "submitted" | "verified" | "rejected" | "awaiting";
+export type PaymentMethod = "cod" | "bkash" | "nagad" | "online";
 
 export type StoreOrder = {
   id: string;
@@ -106,12 +107,14 @@ export const PAYMENT_LABEL: Record<PaymentMethod, string> = {
   cod: "পণ্য হাতে পেয়ে টাকা",
   bkash: "বিকাশ",
   nagad: "নগদ",
+  online: "অনলাইনে পেমেন্ট",
 };
 export const PAYMENT_STATUS_LABEL: Record<PaymentStatus, string> = {
   unpaid: "টাকা বাকি",
   submitted: "TrxID যাচাই বাকি",
   verified: "টাকা পাওয়া গেছে",
   rejected: "TrxID মেলেনি",
+  awaiting: "অনলাইন পেমেন্ট বাকি",
 };
 
 // "*" so the newer optional columns (0037) appear when present without

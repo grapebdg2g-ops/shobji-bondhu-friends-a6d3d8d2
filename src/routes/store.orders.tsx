@@ -1,4 +1,6 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { startOnlinePayment } from "@/lib/store-pay.functions";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { PackageCheck, RotateCcw, Star, Truck } from "lucide-react";
 import { toast } from "sonner";
@@ -21,6 +23,8 @@ import { toBn } from "@/lib/bn";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/store/orders")({
+  validateSearch: (s: Record<string, unknown>): { pay?: "ok" | "fail" | "cancel" } =>
+    s.pay === "ok" || s.pay === "fail" || s.pay === "cancel" ? { pay: s.pay } : {},
   head: () => ({ meta: [{ title: "আমার অর্ডার — কৃষক বন্ধু স্টোর" }] }),
   component: OrdersPage,
 });
@@ -30,6 +34,27 @@ const STEPS: OrderStatus[] = ["pending", "confirmed", "shipped", "delivered"];
 function OrdersPage() {
   const { user } = useUser();
   const qc = useQueryClient();
+  const { pay } = Route.useSearch();
+  const navigate = useNavigate({ from: "/store/orders" });
+  const [paying, setPaying] = useState<string | null>(null);
+  useEffect(() => {
+    if (!pay) return;
+    if (pay === "ok") toast.success("টাকা পাওয়া গেছে। ধন্যবাদ!");
+    else if (pay === "cancel") toast("পেমেন্ট বাতিল করেছেন। চাইলে আবার চেষ্টা করুন।");
+    else toast.error("পেমেন্ট হয়নি। আবার চেষ্টা করুন বা অর্ডার বাতিল করুন।");
+    qc.invalidateQueries({ queryKey: ["store", "orders"] });
+    navigate({ search: {}, replace: true });
+  }, [pay, qc, navigate]);
+  const payNow = async (id: string) => {
+    setPaying(id);
+    const res = await startOnlinePayment({ data: { orderId: id } }).catch(() => null);
+    if (res?.ok) {
+      window.location.href = res.url;
+      return;
+    }
+    setPaying(null);
+    toast.error("পেমেন্ট পাতা খোলা যায়নি, একটু পরে চেষ্টা করুন");
+  };
   const { data: products = [] } = useStoreProducts();
   const { data: orders = [], isLoading } = useQuery({
     queryKey: ["store", "orders", user?.id],
@@ -184,7 +209,8 @@ function OrdersPage() {
                         : "text-muted-foreground",
                     )}
                   >
-                    TrxID {o.trx_id} · {PAYMENT_STATUS_LABEL[o.payment_status]}
+                    {o.trx_id ? `TrxID ${o.trx_id} · ` : ""}
+                    {PAYMENT_STATUS_LABEL[o.payment_status]}
                   </p>
                 )}
                 {o.tracking && (
@@ -194,6 +220,18 @@ function OrdersPage() {
                 )}
 
                 <div className="mt-3 flex flex-wrap gap-2">
+                  {o.status === "pending" &&
+                    o.payment_method === "online" &&
+                    o.payment_status === "awaiting" && (
+                      <button
+                        type="button"
+                        disabled={paying === o.id}
+                        onClick={() => payNow(o.id)}
+                        className="min-h-10 rounded-full bg-orange-600 px-4 text-sm font-bold text-white disabled:opacity-60"
+                      >
+                        {paying === o.id ? "খুলছে..." : `এখন টাকা দিন · ${taka(o.total)}`}
+                      </button>
+                    )}
                   {o.status === "pending" && (
                     <button
                       type="button"

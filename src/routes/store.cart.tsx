@@ -9,6 +9,7 @@ import { DistrictUpazilaPicker } from "@/components/krishi/district-upazila-pick
 import { ProductThumb } from "@/components/store/product-thumb";
 import { useUser } from "@/contexts/user-context";
 import { normalizeBdPhone } from "@/lib/bd-phone";
+import { getOnlinePayAvailable, startOnlinePayment } from "@/lib/store-pay.functions";
 import { toBn } from "@/lib/bn";
 import { cn } from "@/lib/utils";
 import {
@@ -66,6 +67,13 @@ function CartPage() {
   const { data: isPro = false } = useIsPro(user?.id);
   const { data: agentInfo } = useMyAgent(user?.id);
   const myAgent = agentInfo?.dash?.agent.is_active ? agentInfo.dash.agent : null;
+  const { data: gateway } = useQuery({
+    queryKey: ["store", "gateway"],
+    enabled: !!settings?.online_pay_enabled,
+    staleTime: 10 * 60_000,
+    queryFn: () => getOnlinePayAvailable(),
+  });
+  const onlineOk = !!settings?.online_pay_enabled && !!gateway?.configured;
   const { data: zones = [] } = useQuery({
     queryKey: ["store", "zones"],
     queryFn: async () => {
@@ -125,8 +133,9 @@ function CartPage() {
       ...(codOk ? (["cod"] as const) : []),
       ...(bkash ? (["bkash"] as const) : []),
       ...(nagad ? (["nagad"] as const) : []),
+      ...(onlineOk ? (["online"] as const) : []),
     ],
-    [codOk, bkash, nagad],
+    [codOk, bkash, nagad, onlineOk],
   );
   const payNumber =
     method === "bkash"
@@ -154,7 +163,7 @@ function CartPage() {
     if (!ph) return toast.error("সঠিক মোবাইল নম্বর লিখুন");
     if (!district) return toast.error("জেলা বাছাই করুন");
     if (address.trim().length < 3) return toast.error("গ্রাম/বাজার সহ ঠিকানা লিখুন");
-    if (method !== "cod" && !/^[A-Za-z0-9]{6,20}$/.test(trx.trim()))
+    if ((method === "bkash" || method === "nagad") && !/^[A-Za-z0-9]{6,20}$/.test(trx.trim()))
       return toast.error("TrxID ঠিকমতো লিখুন");
     if (overStock) return toast.error(`${overStock.p.name}: স্টকে ${toBn(overStock.p.stock)}টি আছে`);
     const code = agentInfo?.enabled ? agentCode.trim().toUpperCase() : "";
@@ -174,8 +183,8 @@ function CartPage() {
       p_address: address.trim(),
       p_note: note.trim() || null,
       p_payment_method: method,
-      p_trx_id: method === "cod" ? null : trx.trim().toUpperCase(),
-      p_payer_phone: method === "cod" ? null : (localPhone(payer) ?? null),
+      p_trx_id: method === "bkash" || method === "nagad" ? trx.trim().toUpperCase() : null,
+      p_payer_phone: method === "bkash" || method === "nagad" ? (localPhone(payer) ?? null) : null,
       p_source: lines[0]?.source ?? "store",
     });
     setBusy(false);
@@ -184,9 +193,21 @@ function CartPage() {
       qc.invalidateQueries({ queryKey: ["store", "products"] });
       return;
     }
-    const res = data as { order_no: number; total?: number };
+    const res = data as { id: string; order_no: number; total?: number };
     cart.clear();
     qc.invalidateQueries({ queryKey: ["store", "orders"] });
+    if (method === "online") {
+      setBusy(true);
+      const pay = await startOnlinePayment({ data: { orderId: res.id } }).catch(() => null);
+      if (pay?.ok) {
+        window.location.href = pay.url;
+        return;
+      }
+      setBusy(false);
+      toast.error("পেমেন্ট পাতা খোলা যায়নি। আমার অর্ডার থেকে আবার চেষ্টা করুন।");
+      navigate({ to: "/store/orders" });
+      return;
+    }
     toast.success(`অর্ডার #${toBn(res.order_no)} নেওয়া হয়েছে। আমরা ফোন করে নিশ্চিত করব।`);
     navigate({ to: "/store/orders" });
   };
@@ -358,14 +379,20 @@ function CartPage() {
                               ? "#e2136e"
                               : m === "nagad"
                                 ? "#f6921e"
-                                : "var(--primary)",
+                                : m === "online"
+                                  ? "#1d4ed8"
+                                  : "var(--primary)",
                         }}
                         aria-hidden
                       />
                       <span>
                         <b className="block text-sm">{PAYMENT_LABEL[m]}</b>
                         <span className="text-xs text-muted-foreground">
-                          {m === "cod" ? "ক্যাশ অন ডেলিভারি" : "সেন্ড মানি করে TrxID দিন"}
+                          {m === "cod"
+                            ? "ক্যাশ অন ডেলিভারি"
+                            : m === "online"
+                              ? "কার্ড, বিকাশ, নগদ, রকেট (SSLCommerz)"
+                              : "সেন্ড মানি করে TrxID দিন"}
                         </span>
                       </span>
                     </label>

@@ -14,6 +14,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { useUser } from "@/contexts/user-context";
+import { getOnlinePayAvailable } from "@/lib/store-pay.functions";
 import { uploadOptimizedImage } from "@/lib/upload-image";
 import { ProductThumb } from "@/components/store/product-thumb";
 import { AdminAgents, AdminKits, AdminOffer, AdminReports } from "@/components/store/admin-extras";
@@ -832,6 +833,9 @@ function SettingsTab() {
           nagad_number: phone(s.nagad_number),
           support_phone: phone(s.support_phone),
           surfaces: s.surfaces ?? {},
+          ...(s.online_pay_enabled !== undefined
+            ? { online_pay_enabled: s.online_pay_enabled }
+            : {}),
           ...(s.pro_discount_pct !== undefined
             ? {
                 pro_discount_pct: Math.min(30, Math.max(0, Math.round(s.pro_discount_pct || 0))),
@@ -922,6 +926,8 @@ function SettingsTab() {
           </F>
         </div>
       </section>
+
+      {s.online_pay_enabled !== undefined && <OnlinePayToggle s={s} up={up} />}
 
       {s.pro_discount_pct !== undefined && (
         <section className="space-y-3 rounded-xl bg-white p-4 ring-1 ring-gray-200">
@@ -1034,6 +1040,42 @@ function SettingsTab() {
         </ul>
       </section>
     </div>
+  );
+}
+
+function OnlinePayToggle({
+  s,
+  up,
+}: {
+  s: StoreSettings;
+  up: <K extends keyof StoreSettings>(k: K, v: StoreSettings[K]) => void;
+}) {
+  const { data } = useQuery({
+    queryKey: ["store", "gateway"],
+    queryFn: () => getOnlinePayAvailable(),
+  });
+  return (
+    <section className="space-y-3 rounded-xl bg-white p-4 ring-1 ring-gray-200">
+      <h3 className="font-bold">অনলাইন পেমেন্ট (SSLCommerz)</h3>
+      <p className="text-xs text-gray-500">
+        ট্রেড লাইসেন্স দিয়ে SSLCommerz মার্চেন্ট অ্যাকাউন্ট খোলার পর সার্ভারে SSLCOMMERZ_STORE_ID ও
+        SSLCOMMERZ_STORE_PASSWORD বসাতে হবে (আসল লেনদেনের জন্য SSLCOMMERZ_LIVE=true)। তারপর এখানে চালু
+        করলে কৃষক কার্ড, বিকাশ, নগদ, রকেট দিয়ে টাকা দিতে পারবে। টাকা যাচাই হয় স্বয়ংক্রিয়ভাবে।
+      </p>
+      <p
+        className={cn(
+          "text-xs font-bold",
+          data?.configured ? "text-emerald-700" : "text-amber-700",
+        )}
+      >
+        সার্ভার: {data?.configured ? "SSLCommerz যুক্ত আছে" : "এখনো যুক্ত হয়নি"}
+      </p>
+      <Toggle
+        label="অনলাইন পেমেন্ট চালু"
+        checked={!!s.online_pay_enabled}
+        onChange={(v) => up("online_pay_enabled", v)}
+      />
+    </section>
   );
 }
 
