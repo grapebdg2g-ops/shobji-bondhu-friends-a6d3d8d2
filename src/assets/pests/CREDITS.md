@@ -64,3 +64,63 @@ Photos under CC BY-SA keep that licence for these resized copies.
 `chilli-anthracnose.webp`, `cowpea-rust.webp`, `leaf-miner.webp`, `okra-powdery.webp`, `purple-blotch.webp`, `rhizome-rot.webp`, `rice-bakanae.webp`, `rice-gall-midge.webp`, `rice-sheath-blight.webp`, `sesame-stem-rot.webp`, `sunflower-alternaria.webp`, `turmeric-leaf-spot.webp`
 
 Provided by the owner; resized to at most 720 px WebP. The owner is responsible for their usage rights.
+
+## Second batch supplied by the project owner (Dec 10, 2026)
+Web photos collected by the owner (source page below); licence not verified, the owner is responsible for their usage rights. Resized to at most 720 px WebP.
+
+- `flea-beetle.webp`: https://extension.sdstate.edu/dealing-flea-beetles
+- `leaf-roller.webp`: https://databases.nbair.res.in/insectpests/Syllepte-derogata.php
+- `grasshopper-veg.webp`: https://pnwhandbooks.org/insect/vegetable/vegetable-pests/hosts-pests/bean-dry-grasshopper
+- `grasshopper-field.webp`: https://orthoptera.speciesfile.org/otus/819726/inaturalist
+- `mole-cricket.webp`: https://eymaps.com/en/Wikipedia:Featured_picture_candidates/February-2007
+- `shoot-borer-zingiber.webp`: https://celkau.in/crops/spices/Turmeric/shootborer.php
+- `eriophyid-mite.webp`: http://www.ipmimages.org/browse/detail.cfm?imgnum=5362733
+- `rice-caseworm.webp`: https://pestsofbhutan.nppc.gov.bt/category/crops/wheat/
+- `rice-whorl-maggot.webp`: http://www.knowledgebank.irri.org/training/fact-sheets/pest-management/insects/item/rice-whorl-maggot
+- `rice-leaf-caterpillars.webp`: https://picmasa.com/explore/batubulan-bali
+- `rice-ear-cutting-caterpillar.webp`: https://kids.kiddle.co/Image:Mythimna_separata.png
+- `rice-mealybug.webp`: https://www.insectimages.org/browse/image/5113044
+- `rice-long-horned-cricket.webp`: https://digitani.ipb.ac.id/kenali-10-predator-yang-serang-hama-padi-di-sawah/
+- `rice-thrips.webp`: https://plantwiseplusknowledgebank.org/doi/full/10.1079/pwkb.20197800045?cookieSet=1
+- `wheat-stem-borer.webp`: https://mungart.com/search/G%20Sesamia
+- `maize-leaf-roller.webp`: https://report.unilife.co.th/?agricultural_knowledge_group=%E0%B9%80%E0%B8%81%E0%B8%A9%E0%B8%95%E0%B8%A3&paged=12
+- `maize-japanese-beetle.webp`: https://en.wikibooks.org/wiki/A_Wikimanual_of_Gardening/Popillia_japonica
+- `maize-sugarcane-beetle.webp`: https://fieldreport.caes.uga.edu/publications/C1257/sugarcane-beetle-an-emerging-insect-pest-in-georgia-turfgrass/
+- `groundnut-termite.webp`: https://commons.wikimedia.org/wiki/File:Termites_rush_to_damaged_portion_of_mound.jpg
+- `mustard-sawfly.webp`: https://krishisewa.com/crop-disease/ipc-cruciferous/
+- `pointed-scale.webp`: https://en.tripleperformance.ag/wiki/Coccus_viridis
+- `bean-looper.webp`: https://www.forestryimages.org/browse/image/5506407
+- `white-mold.webp`: https://dehaat.in/en/crop/4/problem/sclerotinia-stem-rot-in-mustard-after-75-days
+- `choanephora-blight.webp`: https://www.Invasive.org/browse/detail.cfm?imgnum=5628750
+- `powdery-solanum.webp`: https://www.epicgardening.com/lantana-plant/
+- `sooty-mold.webp`: https://plantix.net/en/community/questions/okra/20190714/what-kind-of-fungus-is-this/
+- `legume-leaf-spot.webp`: https://tfrotk.terryfox.org/rfq-template-free-599-315-293/
+- `wilt-root-rot.webp`: https://agriplaza.in/diseases.php?id=42
+- `cucurbit-scab.webp`: https://veggiescout.mgcafe.uky.edu/scab-cucurbit-crops
+- `fruit-rot-soil.webp`: https://extension.usu.edu/planthealth/ipm/images/agricultural/vegetables/pythium-fruit-rot1.jpg
+- `rice-seedling-blight.webp`: https://www.ricefarming.com/departments/rice-fungicide-seed-treatment-to-apply-or-not-apply/
+- `rice-narrow-brown-spot.webp`: http://www.knowledgebank.irri.org/training/fact-sheets/pest-management/diseases/item/narrow-brown-spot
+- `rice-leaf-scald.webp`: https://plantix.net/es/library/plant-diseases/100182/leaf-scald-of-rice/
+- `rice-sheath-rot.webp`: http://www.invasive.org/browse/detail.cfm?imgnum=5390549
+- `rice-stem-rot.webp`: https://rainyweathers.com/b-rice-b-b-diseases-b-b-and-b-b-pests-b-b-description-b-b-uses-b-b-propagation-b-
+- `groundnut-wilt.webp`: https://ameblo.jp/mizu-92679/entry-12820139413.html
+- `sesame-wilt.webp`: https://agritech.tnau.ac.in/crop_protection/sesame_diseases/sesame_6.html
+- `sunflower-downy.webp`: http://www.IPMImages.org/browse/detail.cfm?imgnum=5498163
+- `brinjal-verticillium-wilt.webp`: https://www.invasive.org/browse/image/1577170
+- `brinjal-white-mold.webp`: https://ephytia.inra.fr/es/D/2877
+- `okra-leaf-spot.webp`: http://scgrower.com/2022/08/23/cercospora-leaf-spot-on-okra-looks-different-than-other-cercospora-leaf-spots/
+- `okra-early-blight.webp`: https://plantix.net/id/library/plant-diseases/100121/alternaria-brown-spot/
+- `bottle-leaf-spot.webp`: https://agrostar.in/issue/bottle-gourd-dudhi-yellow-brown-spotting/7545efe6-c8ce-447b-816d-e3a1cc09222b?language=en&state=karnataka
+- `bottle-gray-mold.webp`: https://publiagro.com.bo/2025/11/moho-gris-en-el-zapallo-el-hongo-botrytis-cinerea-acecha-las-cucurbitaceas-bolivianas/
+- `pumpkin-wilt.webp`: https://pestadvisories.usu.edu/2019/08/22/fusarium-wilt-in-cucurbits-iron-chlorosis-on-squash-and-tomato-abiotic-problems/
+- `tomato-buckeye-rot.webp`: https://blogs.cornell.edu/livegpath/gallery/tomato/tomato-buckeye-fruit-rot/
+- `chilli-stem-rot.webp`: https://hgic.clemson.edu/sc-fruit-and-vegetable-field-report-july-10-2023/
+- `chilli-leaf-spot.webp`: https://kb.gramophone.in/category/gram-salah/page/665/?lang=en
+- `chilli-blight.webp`: https://veggiescout.mgcafe.uky.edu/phytophthora-blight-pepper
+- `onion-neck-rot.webp`: https://onionworld.net/2018/07/27/botrytis-basics/
+- `onion-leaf-diseases.webp`: http://www.forestryimages.org/browse/detail.cfm?imgnum=5435813
+- `onion-white-rot.webp`: https://cropscience.bayer.co.uk/agronomy-id/diseases/onion-and-leek-diseases/white-rot-leeks/onions
+- `garlic-rust.webp`: https://gardenbetty.com/grrr-garlic-rust-and-how-to-deal/
+- `garlic-downy.webp`: https://www.ipmimages.org/browse/image/1571937
+- `papaya-wilt.webp`: https://ccari.res.in/dss/papaya.html
+- `papaya-sooty-mold.webp`: https://plantix.net/ta/community/questions/papaya/20200825/bppali-sedeail-idu-bonr-badippukl-kanppdukinrn/
