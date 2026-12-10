@@ -85,6 +85,64 @@ import o_sesame_stem_rot from "@/assets/pests/sesame-stem-rot.webp";
 import o_sunflower_alternaria from "@/assets/pests/sunflower-alternaria.webp";
 import o_turmeric_leaf_spot from "@/assets/pests/turmeric-leaf-spot.webp";
 
+// Second owner batch (Dec 10, 2026): web photos the owner collected; the owner is responsible for their usage rights.
+import o2_flea_beetle from "@/assets/pests/flea-beetle.webp";
+import o2_leaf_roller from "@/assets/pests/leaf-roller.webp";
+import o2_grasshopper_veg from "@/assets/pests/grasshopper-veg.webp";
+import o2_grasshopper_field from "@/assets/pests/grasshopper-field.webp";
+import o2_mole_cricket from "@/assets/pests/mole-cricket.webp";
+import o2_shoot_borer_zingiber from "@/assets/pests/shoot-borer-zingiber.webp";
+import o2_eriophyid_mite from "@/assets/pests/eriophyid-mite.webp";
+import o2_rice_caseworm from "@/assets/pests/rice-caseworm.webp";
+import o2_rice_whorl_maggot from "@/assets/pests/rice-whorl-maggot.webp";
+import o2_rice_leaf_caterpillars from "@/assets/pests/rice-leaf-caterpillars.webp";
+import o2_rice_ear_cutting_caterpillar from "@/assets/pests/rice-ear-cutting-caterpillar.webp";
+import o2_rice_mealybug from "@/assets/pests/rice-mealybug.webp";
+import o2_rice_long_horned_cricket from "@/assets/pests/rice-long-horned-cricket.webp";
+import o2_rice_thrips from "@/assets/pests/rice-thrips.webp";
+import o2_wheat_stem_borer from "@/assets/pests/wheat-stem-borer.webp";
+import o2_maize_leaf_roller from "@/assets/pests/maize-leaf-roller.webp";
+import o2_maize_japanese_beetle from "@/assets/pests/maize-japanese-beetle.webp";
+import o2_maize_sugarcane_beetle from "@/assets/pests/maize-sugarcane-beetle.webp";
+import o2_groundnut_termite from "@/assets/pests/groundnut-termite.webp";
+import o2_mustard_sawfly from "@/assets/pests/mustard-sawfly.webp";
+import o2_pointed_scale from "@/assets/pests/pointed-scale.webp";
+import o2_bean_looper from "@/assets/pests/bean-looper.webp";
+import o2_white_mold from "@/assets/pests/white-mold.webp";
+import o2_choanephora_blight from "@/assets/pests/choanephora-blight.webp";
+import o2_powdery_solanum from "@/assets/pests/powdery-solanum.webp";
+import o2_sooty_mold from "@/assets/pests/sooty-mold.webp";
+import o2_legume_leaf_spot from "@/assets/pests/legume-leaf-spot.webp";
+import o2_wilt_root_rot from "@/assets/pests/wilt-root-rot.webp";
+import o2_cucurbit_scab from "@/assets/pests/cucurbit-scab.webp";
+import o2_fruit_rot_soil from "@/assets/pests/fruit-rot-soil.webp";
+import o2_rice_seedling_blight from "@/assets/pests/rice-seedling-blight.webp";
+import o2_rice_narrow_brown_spot from "@/assets/pests/rice-narrow-brown-spot.webp";
+import o2_rice_leaf_scald from "@/assets/pests/rice-leaf-scald.webp";
+import o2_rice_sheath_rot from "@/assets/pests/rice-sheath-rot.webp";
+import o2_rice_stem_rot from "@/assets/pests/rice-stem-rot.webp";
+import o2_groundnut_wilt from "@/assets/pests/groundnut-wilt.webp";
+import o2_sesame_wilt from "@/assets/pests/sesame-wilt.webp";
+import o2_sunflower_downy from "@/assets/pests/sunflower-downy.webp";
+import o2_brinjal_verticillium_wilt from "@/assets/pests/brinjal-verticillium-wilt.webp";
+import o2_brinjal_white_mold from "@/assets/pests/brinjal-white-mold.webp";
+import o2_okra_leaf_spot from "@/assets/pests/okra-leaf-spot.webp";
+import o2_okra_early_blight from "@/assets/pests/okra-early-blight.webp";
+import o2_bottle_leaf_spot from "@/assets/pests/bottle-leaf-spot.webp";
+import o2_bottle_gray_mold from "@/assets/pests/bottle-gray-mold.webp";
+import o2_pumpkin_wilt from "@/assets/pests/pumpkin-wilt.webp";
+import o2_tomato_buckeye_rot from "@/assets/pests/tomato-buckeye-rot.webp";
+import o2_chilli_stem_rot from "@/assets/pests/chilli-stem-rot.webp";
+import o2_chilli_leaf_spot from "@/assets/pests/chilli-leaf-spot.webp";
+import o2_chilli_blight from "@/assets/pests/chilli-blight.webp";
+import o2_onion_neck_rot from "@/assets/pests/onion-neck-rot.webp";
+import o2_onion_leaf_diseases from "@/assets/pests/onion-leaf-diseases.webp";
+import o2_onion_white_rot from "@/assets/pests/onion-white-rot.webp";
+import o2_garlic_rust from "@/assets/pests/garlic-rust.webp";
+import o2_garlic_downy from "@/assets/pests/garlic-downy.webp";
+import o2_papaya_wilt from "@/assets/pests/papaya-wilt.webp";
+import o2_papaya_sooty_mold from "@/assets/pests/papaya-sooty-mold.webp";
+
 const OWNER_CREDIT = "প্রকল্প মালিকের দেওয়া ছবি";
 
 /** Photo key → photo and credit. The key is also the asset file name. */
@@ -158,11 +216,123 @@ const PHOTO_META: Record<string, PestPhoto> = {
   "sesame-stem-rot": { src: o_sesame_stem_rot, credit: OWNER_CREDIT, license: "", url: "" },
   "sunflower-alternaria": { src: o_sunflower_alternaria, credit: OWNER_CREDIT, license: "", url: "" },
   "turmeric-leaf-spot": { src: o_turmeric_leaf_spot, credit: OWNER_CREDIT, license: "", url: "" },
+  "flea-beetle": { src: o2_flea_beetle, credit: `${OWNER_CREDIT} · উৎস: extension.sdstate.edu`, license: "", url: "" },
+  "leaf-roller": { src: o2_leaf_roller, credit: `${OWNER_CREDIT} · উৎস: databases.nbair.res.in`, license: "", url: "" },
+  "grasshopper-veg": { src: o2_grasshopper_veg, credit: `${OWNER_CREDIT} · উৎস: pnwhandbooks.org`, license: "", url: "" },
+  "grasshopper-field": { src: o2_grasshopper_field, credit: `${OWNER_CREDIT} · উৎস: orthoptera.speciesfile.org`, license: "", url: "" },
+  "mole-cricket": { src: o2_mole_cricket, credit: `${OWNER_CREDIT} · উৎস: eymaps.com`, license: "", url: "" },
+  "shoot-borer-zingiber": { src: o2_shoot_borer_zingiber, credit: `${OWNER_CREDIT} · উৎস: celkau.in`, license: "", url: "" },
+  "eriophyid-mite": { src: o2_eriophyid_mite, credit: `${OWNER_CREDIT} · উৎস: ipmimages.org`, license: "", url: "" },
+  "rice-caseworm": { src: o2_rice_caseworm, credit: `${OWNER_CREDIT} · উৎস: pestsofbhutan.nppc.gov.bt`, license: "", url: "" },
+  "rice-whorl-maggot": { src: o2_rice_whorl_maggot, credit: `${OWNER_CREDIT} · উৎস: knowledgebank.irri.org`, license: "", url: "" },
+  "rice-leaf-caterpillars": { src: o2_rice_leaf_caterpillars, credit: `${OWNER_CREDIT} · উৎস: picmasa.com`, license: "", url: "" },
+  "rice-ear-cutting-caterpillar": { src: o2_rice_ear_cutting_caterpillar, credit: `${OWNER_CREDIT} · উৎস: kids.kiddle.co`, license: "", url: "" },
+  "rice-mealybug": { src: o2_rice_mealybug, credit: `${OWNER_CREDIT} · উৎস: insectimages.org`, license: "", url: "" },
+  "rice-long-horned-cricket": { src: o2_rice_long_horned_cricket, credit: `${OWNER_CREDIT} · উৎস: digitani.ipb.ac.id`, license: "", url: "" },
+  "rice-thrips": { src: o2_rice_thrips, credit: `${OWNER_CREDIT} · উৎস: plantwiseplusknowledgebank.org`, license: "", url: "" },
+  "wheat-stem-borer": { src: o2_wheat_stem_borer, credit: `${OWNER_CREDIT} · উৎস: mungart.com`, license: "", url: "" },
+  "maize-leaf-roller": { src: o2_maize_leaf_roller, credit: `${OWNER_CREDIT} · উৎস: report.unilife.co.th`, license: "", url: "" },
+  "maize-japanese-beetle": { src: o2_maize_japanese_beetle, credit: `${OWNER_CREDIT} · উৎস: en.wikibooks.org`, license: "", url: "" },
+  "maize-sugarcane-beetle": { src: o2_maize_sugarcane_beetle, credit: `${OWNER_CREDIT} · উৎস: fieldreport.caes.uga.edu`, license: "", url: "" },
+  "groundnut-termite": { src: o2_groundnut_termite, credit: `${OWNER_CREDIT} · উৎস: commons.wikimedia.org`, license: "", url: "" },
+  "mustard-sawfly": { src: o2_mustard_sawfly, credit: `${OWNER_CREDIT} · উৎস: krishisewa.com`, license: "", url: "" },
+  "pointed-scale": { src: o2_pointed_scale, credit: `${OWNER_CREDIT} · উৎস: en.tripleperformance.ag`, license: "", url: "" },
+  "bean-looper": { src: o2_bean_looper, credit: `${OWNER_CREDIT} · উৎস: forestryimages.org`, license: "", url: "" },
+  "white-mold": { src: o2_white_mold, credit: `${OWNER_CREDIT} · উৎস: dehaat.in`, license: "", url: "" },
+  "choanephora-blight": { src: o2_choanephora_blight, credit: `${OWNER_CREDIT} · উৎস: Invasive.org`, license: "", url: "" },
+  "powdery-solanum": { src: o2_powdery_solanum, credit: `${OWNER_CREDIT} · উৎস: epicgardening.com`, license: "", url: "" },
+  "sooty-mold": { src: o2_sooty_mold, credit: `${OWNER_CREDIT} · উৎস: plantix.net`, license: "", url: "" },
+  "legume-leaf-spot": { src: o2_legume_leaf_spot, credit: `${OWNER_CREDIT} · উৎস: tfrotk.terryfox.org`, license: "", url: "" },
+  "wilt-root-rot": { src: o2_wilt_root_rot, credit: `${OWNER_CREDIT} · উৎস: agriplaza.in`, license: "", url: "" },
+  "cucurbit-scab": { src: o2_cucurbit_scab, credit: `${OWNER_CREDIT} · উৎস: veggiescout.mgcafe.uky.edu`, license: "", url: "" },
+  "fruit-rot-soil": { src: o2_fruit_rot_soil, credit: `${OWNER_CREDIT} · উৎস: extension.usu.edu`, license: "", url: "" },
+  "rice-seedling-blight": { src: o2_rice_seedling_blight, credit: `${OWNER_CREDIT} · উৎস: ricefarming.com`, license: "", url: "" },
+  "rice-narrow-brown-spot": { src: o2_rice_narrow_brown_spot, credit: `${OWNER_CREDIT} · উৎস: knowledgebank.irri.org`, license: "", url: "" },
+  "rice-leaf-scald": { src: o2_rice_leaf_scald, credit: `${OWNER_CREDIT} · উৎস: plantix.net`, license: "", url: "" },
+  "rice-sheath-rot": { src: o2_rice_sheath_rot, credit: `${OWNER_CREDIT} · উৎস: invasive.org`, license: "", url: "" },
+  "rice-stem-rot": { src: o2_rice_stem_rot, credit: `${OWNER_CREDIT} · উৎস: rainyweathers.com`, license: "", url: "" },
+  "groundnut-wilt": { src: o2_groundnut_wilt, credit: `${OWNER_CREDIT} · উৎস: ameblo.jp`, license: "", url: "" },
+  "sesame-wilt": { src: o2_sesame_wilt, credit: `${OWNER_CREDIT} · উৎস: agritech.tnau.ac.in`, license: "", url: "" },
+  "sunflower-downy": { src: o2_sunflower_downy, credit: `${OWNER_CREDIT} · উৎস: IPMImages.org`, license: "", url: "" },
+  "brinjal-verticillium-wilt": { src: o2_brinjal_verticillium_wilt, credit: `${OWNER_CREDIT} · উৎস: invasive.org`, license: "", url: "" },
+  "brinjal-white-mold": { src: o2_brinjal_white_mold, credit: `${OWNER_CREDIT} · উৎস: ephytia.inra.fr`, license: "", url: "" },
+  "okra-leaf-spot": { src: o2_okra_leaf_spot, credit: `${OWNER_CREDIT} · উৎস: scgrower.com`, license: "", url: "" },
+  "okra-early-blight": { src: o2_okra_early_blight, credit: `${OWNER_CREDIT} · উৎস: plantix.net`, license: "", url: "" },
+  "bottle-leaf-spot": { src: o2_bottle_leaf_spot, credit: `${OWNER_CREDIT} · উৎস: agrostar.in`, license: "", url: "" },
+  "bottle-gray-mold": { src: o2_bottle_gray_mold, credit: `${OWNER_CREDIT} · উৎস: publiagro.com.bo`, license: "", url: "" },
+  "pumpkin-wilt": { src: o2_pumpkin_wilt, credit: `${OWNER_CREDIT} · উৎস: pestadvisories.usu.edu`, license: "", url: "" },
+  "tomato-buckeye-rot": { src: o2_tomato_buckeye_rot, credit: `${OWNER_CREDIT} · উৎস: blogs.cornell.edu`, license: "", url: "" },
+  "chilli-stem-rot": { src: o2_chilli_stem_rot, credit: `${OWNER_CREDIT} · উৎস: hgic.clemson.edu`, license: "", url: "" },
+  "chilli-leaf-spot": { src: o2_chilli_leaf_spot, credit: `${OWNER_CREDIT} · উৎস: kb.gramophone.in`, license: "", url: "" },
+  "chilli-blight": { src: o2_chilli_blight, credit: `${OWNER_CREDIT} · উৎস: veggiescout.mgcafe.uky.edu`, license: "", url: "" },
+  "onion-neck-rot": { src: o2_onion_neck_rot, credit: `${OWNER_CREDIT} · উৎস: onionworld.net`, license: "", url: "" },
+  "onion-leaf-diseases": { src: o2_onion_leaf_diseases, credit: `${OWNER_CREDIT} · উৎস: forestryimages.org`, license: "", url: "" },
+  "onion-white-rot": { src: o2_onion_white_rot, credit: `${OWNER_CREDIT} · উৎস: cropscience.bayer.co.uk`, license: "", url: "" },
+  "garlic-rust": { src: o2_garlic_rust, credit: `${OWNER_CREDIT} · উৎস: gardenbetty.com`, license: "", url: "" },
+  "garlic-downy": { src: o2_garlic_downy, credit: `${OWNER_CREDIT} · উৎস: ipmimages.org`, license: "", url: "" },
+  "papaya-wilt": { src: o2_papaya_wilt, credit: `${OWNER_CREDIT} · উৎস: ccari.res.in`, license: "", url: "" },
+  "papaya-sooty-mold": { src: o2_papaya_sooty_mold, credit: `${OWNER_CREDIT} · উৎস: plantix.net`, license: "", url: "" },
 };
 
 /** Threat id (stage-protection) → photo key. */
 const THREAT_PHOTO: Record<string, string> = {
   // Third batch (stage-protection-extra.ts): same pest, same photo.
+  "flea-beetle": "flea-beetle",
+  "leaf-roller": "leaf-roller",
+  "grasshopper-veg": "grasshopper-veg",
+  "grasshopper-field": "grasshopper-field",
+  "mole-cricket": "mole-cricket",
+  "shoot-borer-zingiber": "shoot-borer-zingiber",
+  "eriophyid-mite": "eriophyid-mite",
+  "rice-caseworm": "rice-caseworm",
+  "rice-whorl-maggot": "rice-whorl-maggot",
+  "rice-leaf-caterpillars": "rice-leaf-caterpillars",
+  "rice-ear-cutting-caterpillar": "rice-ear-cutting-caterpillar",
+  "rice-mealybug": "rice-mealybug",
+  "rice-long-horned-cricket": "rice-long-horned-cricket",
+  "rice-thrips": "rice-thrips",
+  "wheat-stem-borer": "wheat-stem-borer",
+  "maize-leaf-roller": "maize-leaf-roller",
+  "maize-japanese-beetle": "maize-japanese-beetle",
+  "maize-sugarcane-beetle": "maize-sugarcane-beetle",
+  "groundnut-termite": "groundnut-termite",
+  "mustard-sawfly": "mustard-sawfly",
+  "pointed-scale": "pointed-scale",
+  "bean-looper": "bean-looper",
+  "white-mold": "white-mold",
+  "choanephora-blight": "choanephora-blight",
+  "powdery-solanum": "powdery-solanum",
+  "sooty-mold": "sooty-mold",
+  "legume-leaf-spot": "legume-leaf-spot",
+  "wilt-root-rot": "wilt-root-rot",
+  "cucurbit-scab": "cucurbit-scab",
+  "fruit-rot-soil": "fruit-rot-soil",
+  "rice-seedling-blight": "rice-seedling-blight",
+  "rice-narrow-brown-spot": "rice-narrow-brown-spot",
+  "rice-leaf-scald": "rice-leaf-scald",
+  "rice-sheath-rot": "rice-sheath-rot",
+  "rice-stem-rot": "rice-stem-rot",
+  "groundnut-wilt": "groundnut-wilt",
+  "sesame-wilt": "sesame-wilt",
+  "sunflower-downy": "sunflower-downy",
+  "brinjal-verticillium-wilt": "brinjal-verticillium-wilt",
+  "brinjal-white-mold": "brinjal-white-mold",
+  "okra-leaf-spot": "okra-leaf-spot",
+  "okra-early-blight": "okra-early-blight",
+  "bottle-leaf-spot": "bottle-leaf-spot",
+  "bottle-gray-mold": "bottle-gray-mold",
+  "pumpkin-wilt": "pumpkin-wilt",
+  "tomato-buckeye-rot": "tomato-buckeye-rot",
+  "chilli-stem-rot": "chilli-stem-rot",
+  "chilli-leaf-spot": "chilli-leaf-spot",
+  "chilli-blight": "chilli-blight",
+  "onion-neck-rot": "onion-neck-rot",
+  "onion-leaf-diseases": "onion-leaf-diseases",
+  "onion-white-rot": "onion-white-rot",
+  "garlic-rust": "garlic-rust",
+  "garlic-downy": "garlic-downy",
+  "papaya-wilt": "papaya-wilt",
+  "papaya-sooty-mold": "papaya-sooty-mold",
   "leaf-miner": "leaf-miner",
   "epilachna-legume": "epilachna",
   "jassid-field": "jassid",
