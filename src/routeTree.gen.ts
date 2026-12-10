@@ -73,6 +73,7 @@ import { Route as ProfileIndexRouteImport } from './routes/profile.index'
 import { Route as ProfileDiseaseHistoryRouteImport } from './routes/profile.disease-history'
 import { Route as SeasonReportPlanIdRouteImport } from './routes/season-report.$planId'
 import { Route as StoreIndexRouteImport } from './routes/store.index'
+import { Route as StoreAgentRouteImport } from './routes/store.agent'
 import { Route as StoreCartRouteImport } from './routes/store.cart'
 import { Route as StoreOrdersRouteImport } from './routes/store.orders'
 import { Route as UUserIdRouteImport } from './routes/u.$userId'
@@ -418,6 +419,11 @@ const StoreIndexRoute = StoreIndexRouteImport.update({
   path: '/store/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StoreAgentRoute = StoreAgentRouteImport.update({
+  id: '/store/agent',
+  path: '/store/agent',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const StoreCartRoute = StoreCartRouteImport.update({
   id: '/store/cart',
   path: '/store/cart',
@@ -597,6 +603,7 @@ export interface FileRoutesByFullPath {
   '/price-prediction/history': typeof PricePredictionHistoryRoute
   '/profile/disease-history': typeof ProfileDiseaseHistoryRoute
   '/season-report/$planId': typeof SeasonReportPlanIdRoute
+  '/store/agent': typeof StoreAgentRoute
   '/store/cart': typeof StoreCartRoute
   '/store/orders': typeof StoreOrdersRoute
   '/u/$userId': typeof UUserIdRoute
@@ -683,6 +690,7 @@ export interface FileRoutesByTo {
   '/price-prediction/history': typeof PricePredictionHistoryRoute
   '/profile/disease-history': typeof ProfileDiseaseHistoryRoute
   '/season-report/$planId': typeof SeasonReportPlanIdRoute
+  '/store/agent': typeof StoreAgentRoute
   '/store/cart': typeof StoreCartRoute
   '/store/orders': typeof StoreOrdersRoute
   '/u/$userId': typeof UUserIdRoute
@@ -772,6 +780,7 @@ export interface FileRoutesById {
   '/price-prediction/history': typeof PricePredictionHistoryRoute
   '/profile/disease-history': typeof ProfileDiseaseHistoryRoute
   '/season-report/$planId': typeof SeasonReportPlanIdRoute
+  '/store/agent': typeof StoreAgentRoute
   '/store/cart': typeof StoreCartRoute
   '/store/orders': typeof StoreOrdersRoute
   '/u/$userId': typeof UUserIdRoute
@@ -862,6 +871,7 @@ export interface FileRouteTypes {
     | '/price-prediction/history'
     | '/profile/disease-history'
     | '/season-report/$planId'
+    | '/store/agent'
     | '/store/cart'
     | '/store/orders'
     | '/u/$userId'
@@ -948,6 +958,7 @@ export interface FileRouteTypes {
     | '/price-prediction/history'
     | '/profile/disease-history'
     | '/season-report/$planId'
+    | '/store/agent'
     | '/store/cart'
     | '/store/orders'
     | '/u/$userId'
@@ -1036,6 +1047,7 @@ export interface FileRouteTypes {
     | '/price-prediction/history'
     | '/profile/disease-history'
     | '/season-report/$planId'
+    | '/store/agent'
     | '/store/cart'
     | '/store/orders'
     | '/u/$userId'
@@ -1111,6 +1123,7 @@ export interface RootRouteChildren {
   PricePredictionHistoryRoute: typeof PricePredictionHistoryRoute
   ProfileDiseaseHistoryRoute: typeof ProfileDiseaseHistoryRoute
   SeasonReportPlanIdRoute: typeof SeasonReportPlanIdRoute
+  StoreAgentRoute: typeof StoreAgentRoute
   StoreCartRoute: typeof StoreCartRoute
   StoreOrdersRoute: typeof StoreOrdersRoute
   UUserIdRoute: typeof UUserIdRoute
@@ -1589,6 +1602,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StoreIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/store/agent': {
+      id: '/store/agent'
+      path: '/store/agent'
+      fullPath: '/store/agent'
+      preLoaderRoute: typeof StoreAgentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/store/cart': {
       id: '/store/cart'
       path: '/store/cart'
@@ -1854,6 +1874,7 @@ const rootRouteChildren: RootRouteChildren = {
   PricePredictionHistoryRoute: PricePredictionHistoryRoute,
   ProfileDiseaseHistoryRoute: ProfileDiseaseHistoryRoute,
   SeasonReportPlanIdRoute: SeasonReportPlanIdRoute,
+  StoreAgentRoute: StoreAgentRoute,
   StoreCartRoute: StoreCartRoute,
   StoreOrdersRoute: StoreOrdersRoute,
   UUserIdRoute: UUserIdRoute,

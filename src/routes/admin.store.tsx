@@ -16,7 +16,7 @@ import {
 import { useUser } from "@/contexts/user-context";
 import { uploadOptimizedImage } from "@/lib/upload-image";
 import { ProductThumb } from "@/components/store/product-thumb";
-import { AdminKits, AdminOffer, AdminReports } from "@/components/store/admin-extras";
+import { AdminAgents, AdminKits, AdminOffer, AdminReports } from "@/components/store/admin-extras";
 import {
   ORDER_STATUS_LABEL,
   PAYMENT_LABEL,
@@ -46,7 +46,7 @@ import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/admin/store")({ component: AdminStorePage });
 
-type Tab = "orders" | "products" | "kits" | "offer" | "reports" | "settings";
+type Tab = "orders" | "products" | "kits" | "agents" | "offer" | "reports" | "settings";
 
 function AdminStorePage() {
   const [tab, setTab] = useState<Tab>("orders");
@@ -58,6 +58,7 @@ function AdminStorePage() {
             ["orders", "অর্ডার"],
             ["products", "পণ্য"],
             ["kits", "কিট"],
+            ["agents", "এজেন্ট"],
             ["offer", "অফার পাঠান"],
             ["reports", "রিপোর্ট"],
             ["settings", "সেটিংস ও ডেলিভারি"],
@@ -79,6 +80,7 @@ function AdminStorePage() {
       {tab === "orders" && <OrdersTab />}
       {tab === "products" && <ProductsTab />}
       {tab === "kits" && <AdminKits />}
+      {tab === "agents" && <AdminAgents />}
       {tab === "offer" && <AdminOffer />}
       {tab === "reports" && <AdminReports />}
       {tab === "settings" && <SettingsTab />}
