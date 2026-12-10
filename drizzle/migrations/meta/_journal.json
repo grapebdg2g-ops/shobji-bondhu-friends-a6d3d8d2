@@ -246,6 +246,13 @@
       "when": 1796881347149,
       "tag": "0034_scope_expert_questions_and_shops_reads",
       "breakpoints": true
+    },
+    {
+      "idx": 35,
+      "version": "7",
+      "when": 1796920800000,
+      "tag": "0035_store",
+      "breakpoints": true
     }
   ]
 }

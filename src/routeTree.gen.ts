@@ -51,6 +51,7 @@ import { Route as AdminOrganicVideosRouteImport } from './routes/admin.organic-v
 import { Route as AdminPricesRouteImport } from './routes/admin.prices'
 import { Route as AdminProRouteImport } from './routes/admin.pro'
 import { Route as AdminReportsRouteImport } from './routes/admin.reports'
+import { Route as AdminStoreRouteImport } from './routes/admin.store'
 import { Route as AdminUsersRouteImport } from './routes/admin.users'
 import { Route as AiBondhuIndexRouteImport } from './routes/ai-bondhu.index'
 import { Route as AiBondhuCalculatorRouteImport } from './routes/ai-bondhu.calculator'
@@ -71,6 +72,9 @@ import { Route as PricePredictionHistoryRouteImport } from './routes/price-predi
 import { Route as ProfileIndexRouteImport } from './routes/profile.index'
 import { Route as ProfileDiseaseHistoryRouteImport } from './routes/profile.disease-history'
 import { Route as SeasonReportPlanIdRouteImport } from './routes/season-report.$planId'
+import { Route as StoreIndexRouteImport } from './routes/store.index'
+import { Route as StoreCartRouteImport } from './routes/store.cart'
+import { Route as StoreOrdersRouteImport } from './routes/store.orders'
 import { Route as UUserIdRouteImport } from './routes/u.$userId'
 import { Route as VegetableGuideIndexRouteImport } from './routes/vegetable-guide.index'
 import { Route as VegetableGuideSlugRouteImport } from './routes/vegetable-guide.$slug'
@@ -80,6 +84,7 @@ import { Route as AiBondhuChatIndexRouteImport } from './routes/ai-bondhu.chat.i
 import { Route as AiBondhuChatSessionIdRouteImport } from './routes/ai-bondhu.chat.$sessionId'
 import { Route as CropGuideNewCropRouteImport } from './routes/crop-guide.new.$crop'
 import { Route as CropGuidePlanPlanIdRouteImport } from './routes/crop-guide.plan.$planId'
+import { Route as StorePProductIdRouteImport } from './routes/store.p.$productId'
 import { Route as ApiPublicHooksCheckPredictionAccuracyRouteImport } from './routes/api/public/hooks/check-prediction-accuracy'
 import { Route as ApiPublicHooksCropRemindersRouteImport } from './routes/api/public/hooks/crop-reminders'
 import { Route as ApiPublicHooksFetchGovtPricesRouteImport } from './routes/api/public/hooks/fetch-govt-prices'
@@ -303,6 +308,11 @@ const AdminReportsRoute = AdminReportsRouteImport.update({
   path: '/reports',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminStoreRoute = AdminStoreRouteImport.update({
+  id: '/store',
+  path: '/store',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminUsersRoute = AdminUsersRouteImport.update({
   id: '/users',
   path: '/users',
@@ -403,6 +413,21 @@ const SeasonReportPlanIdRoute = SeasonReportPlanIdRouteImport.update({
   path: '/season-report/$planId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StoreIndexRoute = StoreIndexRouteImport.update({
+  id: '/store/',
+  path: '/store/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StoreCartRoute = StoreCartRouteImport.update({
+  id: '/store/cart',
+  path: '/store/cart',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StoreOrdersRoute = StoreOrdersRouteImport.update({
+  id: '/store/orders',
+  path: '/store/orders',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const UUserIdRoute = UUserIdRouteImport.update({
   id: '/u/$userId',
   path: '/u/$userId',
@@ -448,6 +473,11 @@ const CropGuidePlanPlanIdRoute = CropGuidePlanPlanIdRouteImport.update({
   id: '/plan/$planId',
   path: '/plan/$planId',
   getParentRoute: () => CropGuideRoute,
+} as any)
+const StorePProductIdRoute = StorePProductIdRouteImport.update({
+  id: '/store/p/$productId',
+  path: '/store/p/$productId',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicHooksCheckPredictionAccuracyRoute =
   ApiPublicHooksCheckPredictionAccuracyRouteImport.update({
@@ -552,6 +582,7 @@ export interface FileRoutesByFullPath {
   '/admin/prices': typeof AdminPricesRoute
   '/admin/pro': typeof AdminProRoute
   '/admin/reports': typeof AdminReportsRoute
+  '/admin/store': typeof AdminStoreRoute
   '/admin/users': typeof AdminUsersRoute
   '/ai-bondhu/calculator': typeof AiBondhuCalculatorRoute
   '/ai-bondhu/calendar': typeof AiBondhuCalendarRoute
@@ -566,6 +597,8 @@ export interface FileRoutesByFullPath {
   '/price-prediction/history': typeof PricePredictionHistoryRoute
   '/profile/disease-history': typeof ProfileDiseaseHistoryRoute
   '/season-report/$planId': typeof SeasonReportPlanIdRoute
+  '/store/cart': typeof StoreCartRoute
+  '/store/orders': typeof StoreOrdersRoute
   '/u/$userId': typeof UUserIdRoute
   '/vegetable-guide/$slug': typeof VegetableGuideSlugRoute
   '/admin/': typeof AdminIndexRoute
@@ -575,12 +608,14 @@ export interface FileRoutesByFullPath {
   '/messages/': typeof MessagesIndexRoute
   '/price-prediction/': typeof PricePredictionIndexRoute
   '/profile/': typeof ProfileIndexRoute
+  '/store/': typeof StoreIndexRoute
   '/vegetable-guide/': typeof VegetableGuideIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
   '/ai-bondhu/chat/$sessionId': typeof AiBondhuChatSessionIdRoute
   '/crop-guide/new/$crop': typeof CropGuideNewCropRoute
   '/crop-guide/plan/$planId': typeof CropGuidePlanPlanIdRoute
+  '/store/p/$productId': typeof StorePProductIdRoute
   '/ai-bondhu/chat/': typeof AiBondhuChatIndexRoute
   '/api/public/hooks/check-prediction-accuracy': typeof ApiPublicHooksCheckPredictionAccuracyRoute
   '/api/public/hooks/crop-reminders': typeof ApiPublicHooksCropRemindersRoute
@@ -633,6 +668,7 @@ export interface FileRoutesByTo {
   '/admin/prices': typeof AdminPricesRoute
   '/admin/pro': typeof AdminProRoute
   '/admin/reports': typeof AdminReportsRoute
+  '/admin/store': typeof AdminStoreRoute
   '/admin/users': typeof AdminUsersRoute
   '/ai-bondhu/calculator': typeof AiBondhuCalculatorRoute
   '/ai-bondhu/calendar': typeof AiBondhuCalendarRoute
@@ -647,6 +683,8 @@ export interface FileRoutesByTo {
   '/price-prediction/history': typeof PricePredictionHistoryRoute
   '/profile/disease-history': typeof ProfileDiseaseHistoryRoute
   '/season-report/$planId': typeof SeasonReportPlanIdRoute
+  '/store/cart': typeof StoreCartRoute
+  '/store/orders': typeof StoreOrdersRoute
   '/u/$userId': typeof UUserIdRoute
   '/vegetable-guide/$slug': typeof VegetableGuideSlugRoute
   '/admin': typeof AdminIndexRoute
@@ -656,12 +694,14 @@ export interface FileRoutesByTo {
   '/messages': typeof MessagesIndexRoute
   '/price-prediction': typeof PricePredictionIndexRoute
   '/profile': typeof ProfileIndexRoute
+  '/store': typeof StoreIndexRoute
   '/vegetable-guide': typeof VegetableGuideIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
   '/ai-bondhu/chat/$sessionId': typeof AiBondhuChatSessionIdRoute
   '/crop-guide/new/$crop': typeof CropGuideNewCropRoute
   '/crop-guide/plan/$planId': typeof CropGuidePlanPlanIdRoute
+  '/store/p/$productId': typeof StorePProductIdRoute
   '/ai-bondhu/chat': typeof AiBondhuChatIndexRoute
   '/api/public/hooks/check-prediction-accuracy': typeof ApiPublicHooksCheckPredictionAccuracyRoute
   '/api/public/hooks/crop-reminders': typeof ApiPublicHooksCropRemindersRoute
@@ -717,6 +757,7 @@ export interface FileRoutesById {
   '/admin/prices': typeof AdminPricesRoute
   '/admin/pro': typeof AdminProRoute
   '/admin/reports': typeof AdminReportsRoute
+  '/admin/store': typeof AdminStoreRoute
   '/admin/users': typeof AdminUsersRoute
   '/ai-bondhu/calculator': typeof AiBondhuCalculatorRoute
   '/ai-bondhu/calendar': typeof AiBondhuCalendarRoute
@@ -731,6 +772,8 @@ export interface FileRoutesById {
   '/price-prediction/history': typeof PricePredictionHistoryRoute
   '/profile/disease-history': typeof ProfileDiseaseHistoryRoute
   '/season-report/$planId': typeof SeasonReportPlanIdRoute
+  '/store/cart': typeof StoreCartRoute
+  '/store/orders': typeof StoreOrdersRoute
   '/u/$userId': typeof UUserIdRoute
   '/vegetable-guide/$slug': typeof VegetableGuideSlugRoute
   '/admin/': typeof AdminIndexRoute
@@ -740,12 +783,14 @@ export interface FileRoutesById {
   '/messages/': typeof MessagesIndexRoute
   '/price-prediction/': typeof PricePredictionIndexRoute
   '/profile/': typeof ProfileIndexRoute
+  '/store/': typeof StoreIndexRoute
   '/vegetable-guide/': typeof VegetableGuideIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
   '/ai-bondhu/chat/$sessionId': typeof AiBondhuChatSessionIdRoute
   '/crop-guide/new/$crop': typeof CropGuideNewCropRoute
   '/crop-guide/plan/$planId': typeof CropGuidePlanPlanIdRoute
+  '/store/p/$productId': typeof StorePProductIdRoute
   '/ai-bondhu/chat/': typeof AiBondhuChatIndexRoute
   '/api/public/hooks/check-prediction-accuracy': typeof ApiPublicHooksCheckPredictionAccuracyRoute
   '/api/public/hooks/crop-reminders': typeof ApiPublicHooksCropRemindersRoute
@@ -802,6 +847,7 @@ export interface FileRouteTypes {
     | '/admin/prices'
     | '/admin/pro'
     | '/admin/reports'
+    | '/admin/store'
     | '/admin/users'
     | '/ai-bondhu/calculator'
     | '/ai-bondhu/calendar'
@@ -816,6 +862,8 @@ export interface FileRouteTypes {
     | '/price-prediction/history'
     | '/profile/disease-history'
     | '/season-report/$planId'
+    | '/store/cart'
+    | '/store/orders'
     | '/u/$userId'
     | '/vegetable-guide/$slug'
     | '/admin/'
@@ -825,12 +873,14 @@ export interface FileRouteTypes {
     | '/messages/'
     | '/price-prediction/'
     | '/profile/'
+    | '/store/'
     | '/vegetable-guide/'
     | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
     | '/ai-bondhu/chat/$sessionId'
     | '/crop-guide/new/$crop'
     | '/crop-guide/plan/$planId'
+    | '/store/p/$productId'
     | '/ai-bondhu/chat/'
     | '/api/public/hooks/check-prediction-accuracy'
     | '/api/public/hooks/crop-reminders'
@@ -883,6 +933,7 @@ export interface FileRouteTypes {
     | '/admin/prices'
     | '/admin/pro'
     | '/admin/reports'
+    | '/admin/store'
     | '/admin/users'
     | '/ai-bondhu/calculator'
     | '/ai-bondhu/calendar'
@@ -897,6 +948,8 @@ export interface FileRouteTypes {
     | '/price-prediction/history'
     | '/profile/disease-history'
     | '/season-report/$planId'
+    | '/store/cart'
+    | '/store/orders'
     | '/u/$userId'
     | '/vegetable-guide/$slug'
     | '/admin'
@@ -906,12 +959,14 @@ export interface FileRouteTypes {
     | '/messages'
     | '/price-prediction'
     | '/profile'
+    | '/store'
     | '/vegetable-guide'
     | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
     | '/ai-bondhu/chat/$sessionId'
     | '/crop-guide/new/$crop'
     | '/crop-guide/plan/$planId'
+    | '/store/p/$productId'
     | '/ai-bondhu/chat'
     | '/api/public/hooks/check-prediction-accuracy'
     | '/api/public/hooks/crop-reminders'
@@ -966,6 +1021,7 @@ export interface FileRouteTypes {
     | '/admin/prices'
     | '/admin/pro'
     | '/admin/reports'
+    | '/admin/store'
     | '/admin/users'
     | '/ai-bondhu/calculator'
     | '/ai-bondhu/calendar'
@@ -980,6 +1036,8 @@ export interface FileRouteTypes {
     | '/price-prediction/history'
     | '/profile/disease-history'
     | '/season-report/$planId'
+    | '/store/cart'
+    | '/store/orders'
     | '/u/$userId'
     | '/vegetable-guide/$slug'
     | '/admin/'
@@ -989,12 +1047,14 @@ export interface FileRouteTypes {
     | '/messages/'
     | '/price-prediction/'
     | '/profile/'
+    | '/store/'
     | '/vegetable-guide/'
     | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
     | '/ai-bondhu/chat/$sessionId'
     | '/crop-guide/new/$crop'
     | '/crop-guide/plan/$planId'
+    | '/store/p/$productId'
     | '/ai-bondhu/chat/'
     | '/api/public/hooks/check-prediction-accuracy'
     | '/api/public/hooks/crop-reminders'
@@ -1051,6 +1111,8 @@ export interface RootRouteChildren {
   PricePredictionHistoryRoute: typeof PricePredictionHistoryRoute
   ProfileDiseaseHistoryRoute: typeof ProfileDiseaseHistoryRoute
   SeasonReportPlanIdRoute: typeof SeasonReportPlanIdRoute
+  StoreCartRoute: typeof StoreCartRoute
+  StoreOrdersRoute: typeof StoreOrdersRoute
   UUserIdRoute: typeof UUserIdRoute
   VegetableGuideSlugRoute: typeof VegetableGuideSlugRoute
   AiBondhuIndexRoute: typeof AiBondhuIndexRoute
@@ -1058,10 +1120,12 @@ export interface RootRouteChildren {
   MessagesIndexRoute: typeof MessagesIndexRoute
   PricePredictionIndexRoute: typeof PricePredictionIndexRoute
   ProfileIndexRoute: typeof ProfileIndexRoute
+  StoreIndexRoute: typeof StoreIndexRoute
   VegetableGuideIndexRoute: typeof VegetableGuideIndexRoute
   DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
   Char91DotmcpChar93InvokeToolToolRoute: typeof Char91DotmcpChar93InvokeToolToolRoute
   AiBondhuChatSessionIdRoute: typeof AiBondhuChatSessionIdRoute
+  StorePProductIdRoute: typeof StorePProductIdRoute
   AiBondhuChatIndexRoute: typeof AiBondhuChatIndexRoute
   ApiPublicHooksCheckPredictionAccuracyRoute: typeof ApiPublicHooksCheckPredictionAccuracyRoute
   ApiPublicHooksCropRemindersRoute: typeof ApiPublicHooksCropRemindersRoute
@@ -1371,6 +1435,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminReportsRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/store': {
+      id: '/admin/store'
+      path: '/store'
+      fullPath: '/admin/store'
+      preLoaderRoute: typeof AdminStoreRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/users': {
       id: '/admin/users'
       path: '/users'
@@ -1511,6 +1582,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SeasonReportPlanIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/store/': {
+      id: '/store/'
+      path: '/store'
+      fullPath: '/store/'
+      preLoaderRoute: typeof StoreIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/store/cart': {
+      id: '/store/cart'
+      path: '/store/cart'
+      fullPath: '/store/cart'
+      preLoaderRoute: typeof StoreCartRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/store/orders': {
+      id: '/store/orders'
+      path: '/store/orders'
+      fullPath: '/store/orders'
+      preLoaderRoute: typeof StoreOrdersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/u/$userId': {
       id: '/u/$userId'
       path: '/u/$userId'
@@ -1573,6 +1665,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/crop-guide/plan/$planId'
       preLoaderRoute: typeof CropGuidePlanPlanIdRouteImport
       parentRoute: typeof CropGuideRoute
+    }
+    '/store/p/$productId': {
+      id: '/store/p/$productId'
+      path: '/store/p/$productId'
+      fullPath: '/store/p/$productId'
+      preLoaderRoute: typeof StorePProductIdRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/api/public/hooks/check-prediction-accuracy': {
       id: '/api/public/hooks/check-prediction-accuracy'
@@ -1659,6 +1758,7 @@ interface AdminRouteChildren {
   AdminPricesRoute: typeof AdminPricesRoute
   AdminProRoute: typeof AdminProRoute
   AdminReportsRoute: typeof AdminReportsRoute
+  AdminStoreRoute: typeof AdminStoreRoute
   AdminUsersRoute: typeof AdminUsersRoute
   AdminIndexRoute: typeof AdminIndexRoute
 }
@@ -1675,6 +1775,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminPricesRoute: AdminPricesRoute,
   AdminProRoute: AdminProRoute,
   AdminReportsRoute: AdminReportsRoute,
+  AdminStoreRoute: AdminStoreRoute,
   AdminUsersRoute: AdminUsersRoute,
   AdminIndexRoute: AdminIndexRoute,
 }
@@ -1753,6 +1854,8 @@ const rootRouteChildren: RootRouteChildren = {
   PricePredictionHistoryRoute: PricePredictionHistoryRoute,
   ProfileDiseaseHistoryRoute: ProfileDiseaseHistoryRoute,
   SeasonReportPlanIdRoute: SeasonReportPlanIdRoute,
+  StoreCartRoute: StoreCartRoute,
+  StoreOrdersRoute: StoreOrdersRoute,
   UUserIdRoute: UUserIdRoute,
   VegetableGuideSlugRoute: VegetableGuideSlugRoute,
   AiBondhuIndexRoute: AiBondhuIndexRoute,
@@ -1760,10 +1863,12 @@ const rootRouteChildren: RootRouteChildren = {
   MessagesIndexRoute: MessagesIndexRoute,
   PricePredictionIndexRoute: PricePredictionIndexRoute,
   ProfileIndexRoute: ProfileIndexRoute,
+  StoreIndexRoute: StoreIndexRoute,
   VegetableGuideIndexRoute: VegetableGuideIndexRoute,
   DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
   Char91DotmcpChar93InvokeToolToolRoute: Char91DotmcpChar93InvokeToolToolRoute,
   AiBondhuChatSessionIdRoute: AiBondhuChatSessionIdRoute,
+  StorePProductIdRoute: StorePProductIdRoute,
   AiBondhuChatIndexRoute: AiBondhuChatIndexRoute,
   ApiPublicHooksCheckPredictionAccuracyRoute:
     ApiPublicHooksCheckPredictionAccuracyRoute,

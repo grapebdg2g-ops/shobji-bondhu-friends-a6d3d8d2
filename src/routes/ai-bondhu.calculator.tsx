@@ -32,6 +32,8 @@ import { CALCULATOR_CROP_OPTIONS } from "@/lib/crop-options";
 import { getAllCrops } from "@/data/master-crop-data";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
+import { StoreSuggestions } from "@/components/store/store-suggestions";
+import { tagsInText } from "@/lib/store-tags";
 
 export const Route = createFileRoute("/ai-bondhu/calculator")({
   component: CalculatorPage,
@@ -393,6 +395,21 @@ function StepResult({
     { key: "gypsum", name: "জিপসাম", kg: result.gypsum, color: "bg-blue-500" },
     { key: "zinc", name: "জিংক সালফেট", kg: result.zinc, color: "bg-pink-500" },
   ];
+  // Kg needed per store tag, so suggested products come with a pack count.
+  const storeNeeds = (() => {
+    const needs: Record<string, number> = {};
+    for (const r of rows) if (r.kg > 0) needs[r.key] = (needs[r.key] ?? 0) + r.kg;
+    for (const item of result.supplemental) {
+      const tag = tagsInText(item.name)[0];
+      if (tag && item.kg > 0) needs[tag] = (needs[tag] ?? 0) + item.kg;
+    }
+    // Micronutrients and organic inputs first: those are what the store sells most.
+    const order = ["zinc", "boron", "magnesium", "gypsum", "vermicompost", "compost"];
+    const recs = Object.keys(needs)
+      .sort((a, b) => (order.indexOf(a) + 1 || 99) - (order.indexOf(b) + 1 || 99))
+      .map((t) => [t]);
+    return { needs, recs };
+  })();
   const max = Math.max(...rows.map((r) => r.kg));
 
   async function handleSave() {
@@ -552,6 +569,8 @@ function StepResult({
           </div>
         </div>
       )}
+
+      <StoreSuggestions recs={storeNeeds.recs} needs={storeNeeds.needs} surface="calculator" />
 
       {/* STAGE GUIDANCE */}
       <div className="bg-sky-50 border border-sky-200 rounded-2xl p-4">

@@ -1,4 +1,6 @@
 import { PageHeader } from "@/components/krishi/page-header";
+import { StoreSuggestions } from "@/components/store/store-suggestions";
+import { recommendationsFromText } from "@/lib/store-tags";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState, useMemo, useRef } from "react";
 import { useServerFn } from "@tanstack/react-start";
@@ -824,6 +826,13 @@ function SolutionDetail({
               </div>
             ))}
           </div>
+          {problem.chemicals.length > 0 && (
+            <StoreSuggestions
+              className="mt-3"
+              surface="pesticide"
+              recs={recommendationsFromText(problem.chemicals.map((c) => c.name))}
+            />
+          )}
         </div>
       </section>
 
