@@ -5,6 +5,7 @@ import { ShieldCheck, Minus, Plus, ShoppingCart } from "lucide-react";
 import { PageHeader } from "@/components/krishi/page-header";
 import { LoadingSpinner } from "@/components/krishi/loading-spinner";
 import { ProductThumb } from "@/components/store/product-thumb";
+import { ProductReviews } from "@/components/store/product-reviews";
 import { PRODUCT_COLUMNS, cart, storeDb, taka, useCartCount, type StoreProduct } from "@/lib/store";
 import { STORE_CATEGORIES, tagLabel, tagsInText } from "@/lib/store-tags";
 import { getChemicalInfo } from "@/data/crop-knowledge";
@@ -153,6 +154,8 @@ function ProductPage() {
             </ul>
           </section>
         )}
+
+        <ProductReviews productId={p.id} />
 
         {p.dae_reg_no && (
           <p className="text-center text-xs text-muted-foreground">

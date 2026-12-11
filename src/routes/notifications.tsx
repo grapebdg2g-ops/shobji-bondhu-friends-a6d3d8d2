@@ -71,6 +71,9 @@ function NotificationsPage() {
     else if (n.ref_type === "price") navigate({ to: "/prices" });
     else if (n.ref_type === "store_order") navigate({ to: "/store/orders" });
     else if (n.ref_type === "store_admin") navigate({ to: "/admin/store" });
+    else if (n.ref_type === "store_offer") navigate({ to: "/store" });
+    else if (n.ref_type === "store_product" && n.ref_id)
+      navigate({ to: "/store/p/$productId", params: { productId: n.ref_id } });
     else if (n.ref_type === "expert_question" && n.ref_id)
       navigate({ to: "/ask-officer", search: { q: n.ref_id } });
     else if (n.ref_type === "crop_reminder" || n.ref_type === "crop_plan_task")

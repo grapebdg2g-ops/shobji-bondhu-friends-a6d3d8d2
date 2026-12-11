@@ -6,9 +6,12 @@ import { LoadingSpinner } from "@/components/krishi/loading-spinner";
 import { ErrorMessage } from "@/components/krishi/error-message";
 import { ProductThumb, CATEGORY_STYLE } from "@/components/store/product-thumb";
 import { AddToCartButton } from "@/components/store/add-to-cart";
+import { KitCard } from "@/components/store/kit-card";
+import { Stars } from "@/components/store/stars";
 import {
   taka,
   useCartCount,
+  useStoreBundles,
   useStoreProducts,
   useStoreSettings,
   type StoreProduct,
@@ -48,6 +51,7 @@ function StorePage() {
   const navigate = useNavigate({ from: "/store/" });
   const { data: products = [], isLoading, isError, refetch } = useStoreProducts();
   const { data: settings } = useStoreSettings();
+  const { data: kits = [] } = useStoreBundles();
   const cartCount = useCartCount();
   const [q, setQ] = useState("");
   const [withMixes, setWithMixes] = useState(false);
@@ -202,6 +206,18 @@ function StorePage() {
           </div>
         )}
 
+        {kits.length > 0 && !tagList.length && !cat && !q.trim() && (
+          <section className="mt-4">
+            <h2 className="text-sm font-bold text-foreground">মৌসুমের কিট</h2>
+            <p className="text-xs text-muted-foreground">এক সাথে কিনলে কম দামে</p>
+            <ul className="-mx-4 mt-2 flex gap-3 overflow-x-auto px-4 pb-1">
+              {kits.map((k) => (
+                <KitCard key={k.id} kit={k} products={products} />
+              ))}
+            </ul>
+          </section>
+        )}
+
         <section className="mt-4">
           {isLoading ? (
             <LoadingSpinner />
@@ -277,6 +293,12 @@ function ProductCard({ p }: { p: StoreProduct }) {
             {p.pack_size}
             {p.ingredient_label ? ` · ${p.ingredient_label}` : ""}
           </p>
+          {(p.rating_count ?? 0) > 0 && (
+            <p className="mt-0.5 flex items-center gap-1 text-[11px] text-muted-foreground">
+              <Stars value={Number(p.rating_avg ?? 0)} className="[&_svg]:h-3 [&_svg]:w-3" />(
+              {toBn(p.rating_count ?? 0)})
+            </p>
+          )}
         </div>
       </Link>
       <div className="mt-auto flex items-center justify-between gap-1 px-2.5 pb-2.5 pt-1.5">

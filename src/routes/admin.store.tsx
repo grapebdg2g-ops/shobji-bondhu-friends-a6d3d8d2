@@ -16,6 +16,7 @@ import {
 import { useUser } from "@/contexts/user-context";
 import { uploadOptimizedImage } from "@/lib/upload-image";
 import { ProductThumb } from "@/components/store/product-thumb";
+import { AdminKits, AdminOffer, AdminReports } from "@/components/store/admin-extras";
 import {
   ORDER_STATUS_LABEL,
   PAYMENT_LABEL,
@@ -23,6 +24,7 @@ import {
   PRODUCT_COLUMNS,
   storeDb,
   taka,
+  useStoreSettings,
   type DeliveryZone,
   type OrderStatus,
   type PaymentStatus,
@@ -44,7 +46,7 @@ import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/admin/store")({ component: AdminStorePage });
 
-type Tab = "orders" | "products" | "settings";
+type Tab = "orders" | "products" | "kits" | "offer" | "reports" | "settings";
 
 function AdminStorePage() {
   const [tab, setTab] = useState<Tab>("orders");
@@ -55,6 +57,9 @@ function AdminStorePage() {
           [
             ["orders", "অর্ডার"],
             ["products", "পণ্য"],
+            ["kits", "কিট"],
+            ["offer", "অফার পাঠান"],
+            ["reports", "রিপোর্ট"],
             ["settings", "সেটিংস ও ডেলিভারি"],
           ] as [Tab, string][]
         ).map(([k, l]) => (
@@ -73,6 +78,9 @@ function AdminStorePage() {
       </div>
       {tab === "orders" && <OrdersTab />}
       {tab === "products" && <ProductsTab />}
+      {tab === "kits" && <AdminKits />}
+      {tab === "offer" && <AdminOffer />}
+      {tab === "reports" && <AdminReports />}
       {tab === "settings" && <SettingsTab />}
     </div>
   );
@@ -176,6 +184,7 @@ function OrdersTab() {
 const SOURCE_LABEL: Record<string, string> = {
   store: "সরাসরি স্টোর",
   reorder: "আবার অর্ডার",
+  kit: "মৌসুমের কিট",
   ...STORE_SURFACES,
 };
 
@@ -255,6 +264,12 @@ function OrderCard({ o }: { o: StoreOrder }) {
             <span>{taka(it.line_total)}</span>
           </li>
         ))}
+        {(o.discount ?? 0) > 0 && (
+          <li className="flex justify-between gap-2 text-emerald-700">
+            <span>ছাড় ({o.discount_note?.includes("kit") ? "কিট" : "Pro"})</span>
+            <span>-{taka(o.discount ?? 0)}</span>
+          </li>
+        )}
         <li className="flex justify-between gap-2 text-gray-500">
           <span>ডেলিভারি</span>
           <span>{taka(o.delivery_fee)}</span>
@@ -349,6 +364,8 @@ const EMPTY_DRAFT: Draft = {
   phi_days: null,
   is_active: true,
   pin: 0,
+  reorder_days: null,
+  low_stock_at: 5,
 };
 
 function ProductsTab() {
@@ -463,6 +480,8 @@ function ProductDialog({ draft, onClose }: { draft: Draft; onClose: () => void }
   const { user } = useUser();
   const qc = useQueryClient();
   const [d, setD] = useState<Draft>(draft);
+  const { data: storeSettings } = useStoreSettings();
+  const hasExtras = storeSettings?.pro_discount_pct !== undefined;
   const [tagQ, setTagQ] = useState("");
   const [uploading, setUploading] = useState(false);
   const set = <K extends keyof Draft>(k: K, v: Draft[K]) => setD((x) => ({ ...x, [k]: v }));
@@ -500,6 +519,13 @@ function ProductDialog({ draft, onClose }: { draft: Draft; onClose: () => void }
         phi_days: d.phi_days ?? null,
         is_active: d.is_active,
         pin: d.pin || 0,
+        // drizzle 0037 columns: only sent once it is applied, so saving keeps working before
+        ...(hasExtras
+          ? {
+              reorder_days: d.reorder_days || null,
+              low_stock_at: Math.max(0, d.low_stock_at ?? 5),
+            }
+          : {}),
       };
       const { error } = d.id
         ? await storeDb.from("store_products").update(row).eq("id", d.id)
@@ -709,6 +735,25 @@ function ProductDialog({ draft, onClose }: { draft: Draft; onClose: () => void }
               />
             </F>
           </div>
+          {hasExtras && (
+            <div className="grid grid-cols-2 gap-2">
+              <F label="কত দিন পর আবার লাগে (রিমাইন্ডার)">
+                <Input
+                  inputMode="numeric"
+                  placeholder="যেমন ৩০, খালি = বন্ধ"
+                  value={d.reorder_days ?? ""}
+                  onChange={(e) => set("reorder_days", num(e.target.value))}
+                />
+              </F>
+              <F label="স্টক কতয় নামলে সতর্কতা">
+                <Input
+                  inputMode="numeric"
+                  value={d.low_stock_at ?? 5}
+                  onChange={(e) => set("low_stock_at", num(e.target.value) ?? 0)}
+                />
+              </F>
+            </div>
+          )}
           <F label="বিবরণ">
             <textarea
               value={d.description}
@@ -785,6 +830,12 @@ function SettingsTab() {
           nagad_number: phone(s.nagad_number),
           support_phone: phone(s.support_phone),
           surfaces: s.surfaces ?? {},
+          ...(s.pro_discount_pct !== undefined
+            ? {
+                pro_discount_pct: Math.min(30, Math.max(0, Math.round(s.pro_discount_pct || 0))),
+                pro_free_delivery: !!s.pro_free_delivery,
+              }
+            : {}),
         })
         .eq("id", 1);
       if (error)
@@ -869,6 +920,27 @@ function SettingsTab() {
           </F>
         </div>
       </section>
+
+      {s.pro_discount_pct !== undefined && (
+        <section className="space-y-3 rounded-xl bg-white p-4 ring-1 ring-gray-200">
+          <h3 className="font-bold">Pro সদস্যদের সুবিধা</h3>
+          <p className="text-xs text-gray-500">
+            কিটের ছাড় আর Pro ছাড়ের মধ্যে যেটা বেশি, সেটাই পাবে (দুটো একসাথে নয়)।
+          </p>
+          <F label="Pro ছাড় (%) · ০ থেকে ৩০">
+            <Input
+              inputMode="numeric"
+              value={s.pro_discount_pct ?? 0}
+              onChange={(e) => up("pro_discount_pct", Number(e.target.value) || 0)}
+            />
+          </F>
+          <Toggle
+            label="Pro সদস্যদের ডেলিভারি ফ্রি"
+            checked={!!s.pro_free_delivery}
+            onChange={(v) => up("pro_free_delivery", v)}
+          />
+        </section>
+      )}
 
       <section className="space-y-3 rounded-xl bg-white p-4 ring-1 ring-gray-200">
         <h3 className="font-bold">কোথায় পণ্য দেখাবে</h3>

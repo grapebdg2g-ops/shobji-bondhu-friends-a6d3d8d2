@@ -28,6 +28,11 @@ export type StoreProduct = {
   phi_days: number | null;
   is_active: boolean;
   pin: number;
+  // drizzle 0037 (absent until Lovable applies it)
+  reorder_days?: number | null;
+  low_stock_at?: number;
+  rating_avg?: number | null;
+  rating_count?: number;
 };
 
 export type StoreSettings = {
@@ -39,6 +44,8 @@ export type StoreSettings = {
   nagad_number: string | null;
   support_phone: string | null;
   surfaces: Partial<Record<StoreSurface, boolean>>;
+  pro_discount_pct?: number;
+  pro_free_delivery?: boolean;
 };
 
 export type DeliveryZone = {
@@ -75,12 +82,16 @@ export type StoreOrder = {
   tracking: string | null;
   admin_note: string | null;
   created_at: string;
+  discount?: number;
+  discount_note?: string | null;
+  delivered_at?: string | null;
   store_order_items?: {
     name: string;
     pack_size: string;
     unit_price: number;
     qty: number;
     line_total: number;
+    product_id?: string | null;
   }[];
 };
 
@@ -103,8 +114,9 @@ export const PAYMENT_STATUS_LABEL: Record<PaymentStatus, string> = {
   rejected: "TrxID মেলেনি",
 };
 
-export const PRODUCT_COLUMNS =
-  "id,name,brand,category,pack_size,pack_grams,price,mrp,stock,image_url,description,ingredient_ids,ingredient_label,crops,dae_reg_no,phi_days,is_active,pin";
+// "*" so the newer optional columns (0037) appear when present without
+// breaking the query before the migration is applied.
+export const PRODUCT_COLUMNS = "*";
 
 /** Every active product. The catalogue is small, so one cached list serves all cards. */
 export function useStoreProducts() {
@@ -123,6 +135,98 @@ export function useStoreProducts() {
       return (data ?? []) as StoreProduct[];
     },
   });
+}
+
+export type StoreBundle = {
+  id: string;
+  name: string;
+  description: string;
+  crop: string | null;
+  image_url: string | null;
+  discount_pct: number;
+  is_active: boolean;
+  pin: number;
+  store_bundle_items: { product_id: string; qty: number }[];
+};
+
+/** Active season kits. Empty (not an error) until drizzle 0037 is applied. */
+export function useStoreBundles(includeInactive = false) {
+  return useQuery({
+    queryKey: ["store", "bundles", includeInactive],
+    staleTime: 5 * 60_000,
+    queryFn: async (): Promise<StoreBundle[]> => {
+      let q = storeDb
+        .from("store_bundles")
+        .select("*, store_bundle_items(product_id, qty)")
+        .order("pin", { ascending: false })
+        .order("created_at", { ascending: false });
+      if (!includeInactive) q = q.eq("is_active", true);
+      const { data, error } = await q;
+      if (error) return [];
+      return (data ?? []) as StoreBundle[];
+    },
+  });
+}
+
+/** Price of a kit if every product is sold, else null. */
+export function bundlePrice(b: StoreBundle, products: StoreProduct[]) {
+  let full = 0;
+  for (const it of b.store_bundle_items) {
+    const p = products.find((x) => x.id === it.product_id);
+    if (!p || p.stock < it.qty) return null;
+    full += p.price * it.qty;
+  }
+  if (!b.store_bundle_items.length) return null;
+  const off = Math.floor((full * b.discount_pct) / 100);
+  return { full, off, total: full - off };
+}
+
+/** Is the signed-in farmer Pro right now? (own row is readable under RLS) */
+export function useIsPro(userId: string | null | undefined) {
+  return useQuery({
+    queryKey: ["store", "is-pro", userId],
+    enabled: !!userId,
+    staleTime: 10 * 60_000,
+    queryFn: async () => {
+      const { data } = await storeDb
+        .from("pro_subscriptions")
+        .select("status, expires_at")
+        .eq("user_id", userId!)
+        .eq("status", "active")
+        .maybeSingle();
+      const row = data as { expires_at: string | null } | null;
+      return !!row && (!row.expires_at || new Date(row.expires_at) > new Date());
+    },
+  });
+}
+
+/**
+ * Discount the server will give (mirrors place_store_order in drizzle 0037):
+ * per line, the larger of a complete kit's percent and the Pro percent.
+ */
+export function estimateDiscount(
+  lines: { productId: string; qty: number; bundleId?: string; price: number }[],
+  bundles: StoreBundle[],
+  proPct: number,
+) {
+  let off = 0;
+  let kit = false;
+  for (const l of lines) {
+    let kitPct = 0;
+    const b = l.bundleId ? bundles.find((x) => x.id === l.bundleId) : undefined;
+    if (
+      b &&
+      b.store_bundle_items.some((i) => i.product_id === l.productId) &&
+      b.store_bundle_items.every((i) =>
+        lines.some((o) => o.productId === i.product_id && o.qty >= i.qty),
+      )
+    )
+      kitPct = b.discount_pct;
+    const pct = Math.max(kitPct, proPct);
+    if (kitPct > 0 && kitPct >= proPct) kit = true;
+    off += Math.floor((l.price * l.qty * pct) / 100);
+  }
+  return { off, kit };
 }
 
 export function useStoreSettings() {
@@ -151,7 +255,7 @@ export function taka(n: number) {
 }
 
 // ── Cart (this device only) ──────────────────────────────────────────────────
-export type CartItem = { productId: string; qty: number; source?: string };
+export type CartItem = { productId: string; qty: number; source?: string; bundleId?: string };
 const CART_KEY = "kb-store-cart-v1";
 const listeners = new Set<() => void>();
 let cache: CartItem[] | null = null;
@@ -203,6 +307,19 @@ export const cart = {
           )
         : [...items, { productId, qty: Math.min(50, qty), source }],
     );
+  },
+  /** Put a whole kit in the cart (raises quantities to at least the kit's). */
+  addBundle(bundleId: string, items: { product_id: string; qty: number }[]) {
+    let next = read();
+    for (const it of items) {
+      const found = next.find((i) => i.productId === it.product_id);
+      next = found
+        ? next.map((i) =>
+            i.productId === it.product_id ? { ...i, qty: Math.max(i.qty, it.qty), bundleId } : i,
+          )
+        : [...next, { productId: it.product_id, qty: it.qty, source: "kit", bundleId }];
+    }
+    write(next);
   },
   setQty(productId: string, qty: number) {
     const items = read();
