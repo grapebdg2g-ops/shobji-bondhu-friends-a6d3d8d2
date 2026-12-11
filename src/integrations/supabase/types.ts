@@ -846,6 +846,7 @@ export type Database = {
           news_date: string
           post_id: string | null
           published_at: string | null
+          slot: number
           source_name: string | null
           source_url: string
           status: string
@@ -861,6 +862,7 @@ export type Database = {
           news_date: string
           post_id?: string | null
           published_at?: string | null
+          slot?: number
           source_name?: string | null
           source_url: string
           status?: string
@@ -875,6 +877,7 @@ export type Database = {
           news_date?: string
           post_id?: string | null
           published_at?: string | null
+          slot?: number
           source_name?: string | null
           source_url?: string
           status?: string

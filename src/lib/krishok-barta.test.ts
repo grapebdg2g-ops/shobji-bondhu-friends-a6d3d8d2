@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { isRecentNews, parseNewsSelection, parseNewsRanking, choosePickWithImage, KRISHOK_BARTA_FALLBACK_IMAGE, NEWS_PREPARATION_CRON, NEWS_PUBLICATION_CRON, dhakaDate, preparationReceipt, staleJobBlock } from "./krishok-barta";
+import { isRecentNews, parseNewsSelection, parseNewsRanking, choosePickWithImage, KRISHOK_BARTA_FALLBACK_IMAGE, NEWS_PREPARATION_CRON, NEWS_PUBLICATION_CRON, dhakaDate, preparationReceipt, staleJobBlock, orderDraftPicks } from "./krishok-barta";
 
 test("daily news accepts the last 24 hours, not only since Dhaka midnight", () => {
   const now = new Date("2026-12-10T01:00:00Z"); // 07:00 Dhaka
@@ -35,7 +35,7 @@ test("no post goes out without an image: fallback banner when no source has a ph
 
 test("preparation starts at 7 and publication at 8 Bangladesh time, one hour apart", () => {
   expect(NEWS_PREPARATION_CRON).toBe("0 1 * * *");
-  expect(NEWS_PUBLICATION_CRON).toBe("0 2 * * *");
+  expect(NEWS_PUBLICATION_CRON).toBe("0 2,4,6 * * *");
   expect(dhakaDate(new Date("2026-12-04T18:00:00Z"))).toBe("2026-12-05");
 });
 
@@ -61,4 +61,12 @@ test("a pause or stuck lease from an earlier day is cleared; today's stays", () 
   expect(staleJobBlock({ ...base, paused: true, attempt_date: "2026-12-09" }, "2026-12-09", now)).toBe(null);
   expect(staleJobBlock(base, "2026-12-09", now)).toBe(null);
   expect(staleJobBlock(null, "2026-12-09", now)).toBe(null);
+});
+
+test("up to 3 drafts keep AI order, a photo pick leads, others get the fallback banner", () => {
+  expect(orderDraftPicks([{ pick: 1, image: null }, { pick: 2, image: "p2" }, { pick: 3, image: null }]))
+    .toEqual([{ pick: 2, image: "p2" }, { pick: 1, image: KRISHOK_BARTA_FALLBACK_IMAGE }, { pick: 3, image: KRISHOK_BARTA_FALLBACK_IMAGE }]);
+  expect(orderDraftPicks([{ pick: 1, image: "p1" }, { pick: 2, image: null }]))
+    .toEqual([{ pick: 1, image: "p1" }, { pick: 2, image: KRISHOK_BARTA_FALLBACK_IMAGE }]);
+  expect(orderDraftPicks([])).toEqual([]);
 });

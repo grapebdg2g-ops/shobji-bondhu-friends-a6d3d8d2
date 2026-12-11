@@ -1,6 +1,6 @@
 import { collectNewsPreview } from "@/lib/news-preview.server";
 import { newsPostPreview } from "@/lib/news-preview";
-import { isRecentNews, parseNewsRanking, choosePickWithImage, dhakaDate, preparationReceipt, staleJobBlock, type NewsPick } from "@/lib/krishok-barta";
+import { isRecentNews, parseNewsRanking, orderDraftPicks, dhakaDate, preparationReceipt, staleJobBlock, type NewsPick } from "@/lib/krishok-barta";
 import type { supabaseAdmin } from "@/integrations/supabase/client.server";
 
 // "কৃষক বার্তা": daily at 08:00 Dhaka, analyses today's agri news across Bangladesh
@@ -127,10 +127,13 @@ export async function prepareKrishokBarta(): Promise<Response> {
       .gte("created_at", new Date(Date.now() - 14 * 864e5).toISOString()).limit(500);
     if (seen.error) throw new Error("আগের সংবাদ যাচাই করা যায়নি");
     const seenSet = new Set((seen.data ?? []).flatMap((r) => [r.source_url, r.title]));
-    const fresh = all.filter((n) => {
+    const pickFresh = (items: NewsItem[]) => items.filter((n) => {
       if (!isRecentNews(n.pubDate) || seenSet.has(n.link) || seenSet.has(n.title)) return false;
       seenSet.add(n.link); seenSet.add(n.title); return true;
-    }).slice(0, 30);
+    });
+    let fresh = pickFresh(all).slice(0, 30);
+    // Quiet day on the listed papers: widen to all Bangladesh agriculture news on Google News.
+    if (!fresh.length) fresh = pickFresh(await fetchNews(TOPICS).catch(() => [])).slice(0, 30);
     if (!fresh.length) {
       failure = "আজকের নতুন কৃষি সংবাদ পাওয়া যায়নি";
       skipped = true;
@@ -157,22 +160,30 @@ export async function prepareKrishokBarta(): Promise<Response> {
       const preview = await collectNewsPreview(item.link);
       ranked.push({ pick: { selection, item, url: preview.url }, image: preview.image });
     }
-    const chosen = choosePickWithImage(ranked);
-    if (!chosen) throw new Error("প্রস্তুত করার মতো সংবাদ নেই");
-    const { selection, item, url } = chosen.pick;
-    const footer = `\n\nসূত্র: ${item.source || "সংবাদ"}\n${url}`;
-    const heading = `📰 ${selection.tag || "কৃষি সংবাদ"} | ${item.title}\n\n`;
-    const available = 500 - heading.length - footer.length;
-    if (available < 20) throw new Error("সংবাদের শিরোনাম বা সূত্রের লিংক অতিরিক্ত বড়");
-    const summary = selection.summary.trim();
-    const content = heading + (summary.length > available ? summary.slice(0, available - 1) + "…" : summary) + footer;
+    // Up to 3 drafts, published 08:00 / 10:00 / 12:00 Dhaka (slot 1..3).
+    const drafts = orderDraftPicks(ranked).flatMap(({ pick, image }) => {
+      const { selection, item, url } = pick;
+      const footer = `\n\nসূত্র: ${item.source || "সংবাদ"}\n${url}`;
+      const heading = `📰 ${selection.tag || "কৃষি সংবাদ"} | ${item.title}\n\n`;
+      const available = 500 - heading.length - footer.length;
+      if (available < 20) return [];
+      const summary = selection.summary.trim();
+      const content = heading + (summary.length > available ? summary.slice(0, available - 1) + "…" : summary) + footer;
+      return [{ title: item.title, source_url: url, source_name: item.source, tag: selection.tag, content, image_url: image }];
+    }).slice(0, 3);
+    if (!drafts.length) throw new Error("প্রস্তুত করার মতো সংবাদ নেই");
     await ensureBotUser(admin);
-    const stored = await admin.from("krishok_barta_drafts").insert({
-      news_date: date, title: item.title, source_url: url, source_name: item.source,
-      tag: selection.tag, content, image_url: chosen.image,
-    });
+    // Slot 1 is inserted without the slot column so it also works before migration 0041.
+    const [first, ...rest] = drafts;
+    const stored = await admin.from("krishok_barta_drafts").insert({ news_date: date, ...first! });
     if (stored.error) throw new Error("প্রস্তুত সংবাদ সংরক্ষণ করা যায়নি");
-    return Response.json({ ok: true, prepared: 1, date, image: chosen.image });
+    let prepared = 1;
+    for (const [i, draft] of rest.entries()) {
+      const extra = await admin.from("krishok_barta_drafts").insert({ news_date: date, slot: i + 2, ...draft });
+      if (extra.error) { console.error("Extra news draft not stored:", extra.error.message); break; }
+      prepared++;
+    }
+    return Response.json({ ok: true, prepared, date });
   } catch (error) {
     failure = error instanceof Error ? error.message : "সংবাদ প্রস্তুতির অজানা সমস্যা";
     console.error("Krishok Barta preparation failed:", failure);
@@ -218,10 +229,10 @@ export async function publishKrishokBarta(request: Request): Promise<Response> {
   // from every publish trigger (#13, #14): the database lease and per-day attempt guard allow
   // at most one preparation per Dhaka day, and an existing draft makes this a no-op.
   const date = dhakaDate();
-  const existing = await admin.from("krishok_barta_drafts").select("id").eq("news_date", date).maybeSingle();
+  const existing = await admin.from("krishok_barta_drafts").select("id").eq("news_date", date).limit(1);
   if (existing.error) return Response.json({ ok: false, error: "news publication unavailable" }, { status: 503 });
   let preparation: unknown = "draft already prepared";
-  if (!existing.data) preparation = await prepareKrishokBarta().then((r) => r.json()).catch(() => "preparation failed");
+  if (!existing.data?.length) preparation = await prepareKrishokBarta().then((r) => r.json()).catch(() => "preparation failed");
   const result = await admin.rpc("publish_krishok_barta_draft", { p_date: date });
   if (result.error) return Response.json({ ok: false, error: "news publication unavailable" }, { status: 503 });
   return Response.json({ ok: true, posted: result.data ? 1 : 0, post_id: result.data, preparation });
