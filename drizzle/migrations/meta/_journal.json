@@ -288,6 +288,13 @@
       "when": 1796976680610,
       "tag": "0040_apply_all_pending_database",
       "breakpoints": true
+    },
+    {
+      "idx": 41,
+      "version": "7",
+      "when": 1796980280610,
+      "tag": "0041_krishok_barta_multi_post",
+      "breakpoints": true
     }
   ]
 }

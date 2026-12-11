@@ -44,7 +44,7 @@ export function parseNewsRanking(raw: string, count: number): NewsPick[] | null 
 
 export const KRISHOK_BARTA_FALLBACK_IMAGE = newsField.url;
 export const NEWS_PREPARATION_CRON = "0 1 * * *"; // 07:00 Dhaka
-export const NEWS_PUBLICATION_CRON = "0 2 * * *"; // 08:00 Dhaka
+export const NEWS_PUBLICATION_CRON = "0 2,4,6 * * *"; // 08:00, 10:00, 12:00 Dhaka
 
 /** First ranked pick that has a publisher photo wins; otherwise the top pick with the fallback banner. */
 export function choosePickWithImage<T>(ranked: { pick: T; image: string | null }[]) {
@@ -74,6 +74,14 @@ export function staleJobBlock(state: JobState | null, today: string, now = new D
   if (state.paused) return "pause";
   if (state.lease_token && state.lease_until && new Date(state.lease_until) < now) return "lease";
   return null;
+}
+
+/** Draft order for the day: AI ranking, but a pick with a publisher photo leads at 08:00.
+ * Picks without a photo get the fallback banner. */
+export function orderDraftPicks<T>(ranked: { pick: T; image: string | null }[]) {
+  const firstPhoto = ranked.findIndex((r) => r.image);
+  const ordered = firstPhoto > 0 ? [ranked[firstPhoto]!, ...ranked.filter((_, i) => i !== firstPhoto)] : ranked;
+  return ordered.map((r) => ({ pick: r.pick, image: r.image ?? KRISHOK_BARTA_FALLBACK_IMAGE }));
 }
 
 /** Dhaka calendar date (YYYY-MM-DD). */
