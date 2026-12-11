@@ -1,6 +1,8 @@
 import { CropIcon } from "@/components/krishi/crop-icon";
+import { StoreSuggestions } from "@/components/store/store-suggestions";
+import { tagsInText } from "@/lib/store-tags";
 import { createFileRoute, Link, useNavigate, notFound } from "@tanstack/react-router";
-import { lazy, Suspense, useState } from "react";
+import { lazy, Suspense, useMemo, useState } from "react";
 import { taskDetails } from "@/data/task-details";
 import {
   ArrowLeft,
@@ -786,8 +788,22 @@ function FertilizerSummary({ crop }: { crop: CropData }) {
       >
         <span className="inline-flex items-center justify-center gap-1.5"><FlaskConical className="h-4 w-4" /> সার ক্যালকুলেটর খুলুন</span>
       </Link>
+      <VegGuideStoreCard entries={entries} />
     </SectionCard>
   );
+}
+
+/** Products for this crop's fertilizers, with pack counts for one বিঘা. */
+function VegGuideStoreCard({ entries }: { entries: [string, unknown][] }) {
+  const { recs, needs } = useMemo(() => {
+    const needs: Record<string, number> = {};
+    for (const [name, kg] of entries) {
+      const tag = tagsInText(name)[0];
+      if (tag && Number(kg) > 0) needs[tag] = (needs[tag] ?? 0) + Number(kg);
+    }
+    return { recs: Object.keys(needs).map((t) => [t]), needs };
+  }, [entries]);
+  return <StoreSuggestions recs={recs} needs={needs} surface="vegguide" className="mt-3" />;
 }
 
 // ════════ SECTION 7: Tips ════════

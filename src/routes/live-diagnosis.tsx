@@ -1,6 +1,8 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { StoreSuggestions } from "@/components/store/store-suggestions";
+import { recommendationsFromText } from "@/lib/store-tags";
 import { useServerFn } from "@tanstack/react-start";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, Camera, Loader2, Mic, MicOff, PhoneOff, Send, Video } from "lucide-react";
 import { toast } from "sonner";
 import { BengaliButton } from "@/components/krishi/bengali-button";
@@ -38,6 +40,8 @@ function LiveDiagnosisPage() {
   const [phase, setPhase] = useState<Phase>("idle");
   const [error, setError] = useState<string | null>(null);
   const [aiText, setAiText] = useState("");
+  // Every AI turn of this session, so the store card can match what was advised.
+  const aiTurns = useRef<string[]>([]);
   const [userText, setUserText] = useState("");
   const [speaking, setSpeaking] = useState(false);
   const [muted, setMuted] = useState(false);
@@ -77,6 +81,7 @@ function LiveDiagnosisPage() {
     stopSpeech();
     setError(null);
     setAiText("");
+    aiTurns.current = [];
     setUserText("");
     setMuted(false);
     setPhase("starting");
@@ -105,7 +110,14 @@ function LiveDiagnosisPage() {
         }
         if (status === "ended") releaseCamera();
       },
-      onAiText: setAiText,
+      onAiText: (t) => {
+        setAiText(t);
+        if (!t) return;
+        const turns = aiTurns.current;
+        const last = turns[turns.length - 1];
+        if (last && t.startsWith(last)) turns[turns.length - 1] = t;
+        else turns.push(t);
+      },
       onUserText: setUserText,
       onSpeaking: setSpeaking,
       onWarning: (m) => {
@@ -142,6 +154,11 @@ function LiveDiagnosisPage() {
     setTyped("");
   };
 
+  // Spoken advice can't show products mid-call; once it ends, match what the AI said.
+  const liveRecs = useMemo(
+    () => (phase === "ended" ? recommendationsFromText(aiTurns.current) : []),
+    [phase],
+  );
   const inCall = phase === "starting" || phase === "connecting" || phase === "live";
 
   return (
@@ -269,6 +286,9 @@ function LiveDiagnosisPage() {
               লাইভ সেশন শেষ হয়েছে। দরকার হলে আবার শুরু করুন, অথবা ছবি তুলে বিস্তারিত বিশ্লেষণ ও ইতিহাসে
               সংরক্ষণ করুন।
             </div>
+          )}
+          {phase === "ended" && liveRecs.length > 0 && (
+            <StoreSuggestions recs={liveRecs} surface="live" />
           )}
           {phase === "error" && error && (
             <div className="rounded-2xl border border-destructive/30 bg-destructive/5 p-4 text-sm text-destructive">

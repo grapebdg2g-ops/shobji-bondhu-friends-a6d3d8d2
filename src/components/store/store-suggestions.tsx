@@ -15,6 +15,7 @@ import {
   packsFor,
   recommendationsFromText,
   tagLabel,
+  tagsInText,
   type StoreSurface,
 } from "@/lib/store-tags";
 import { toBn } from "@/lib/bn";
@@ -220,4 +221,42 @@ export function StoreIngredientLink({ text, surface }: { text: string; surface: 
 function recsFor(text: string) {
   // A single guide line names one product (or one mix); alternatives with "বা" stay separate.
   return recommendationsFromText(text);
+}
+
+/** Under the latest AI chat answer: products for ingredients the answer names. */
+export function ChatStoreCard({ text }: { text: string }) {
+  const recs = useMemo(() => recommendationsFromText(text), [text]);
+  if (!recs.length) return null;
+  return (
+    <StoreSuggestions
+      recs={recs}
+      surface="chat"
+      className="mt-2 w-full max-w-[85%] sm:max-w-[80%]"
+    />
+  );
+}
+
+/** Below the home search bar: "স্টোরে ম্যানকোজেব · ৩টি পণ্য" when the typed text names an ingredient. */
+export function StoreSearchHint({ text }: { text: string }) {
+  const { data: settings } = useStoreSettings();
+  const recs = useMemo(() => {
+    const ids = tagsInText(text);
+    return ids.length ? [[ids[0]]] : [];
+  }, [text]);
+  const groups = useSuggestionGroups(recs);
+  if (!surfaceEnabled(settings, "search") || !groups.length) return null;
+  const g = groups[0];
+  return (
+    <Link
+      to="/store"
+      search={{ tags: g.tags.join(",") }}
+      className="mt-2 flex min-h-11 items-center gap-2 rounded-xl bg-white/95 px-3 text-sm font-bold text-orange-800 shadow-sm"
+    >
+      <ShoppingBag className="h-4 w-4 shrink-0" />
+      <span className="min-w-0 flex-1 truncate">
+        স্টোরে {g.label}: {toBn(g.items.length)}টি পণ্য
+      </span>
+      <ChevronRight className="h-4 w-4 shrink-0" />
+    </Link>
+  );
 }

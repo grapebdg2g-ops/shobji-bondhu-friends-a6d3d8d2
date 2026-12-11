@@ -1,4 +1,5 @@
 import { confirmAsk } from "@/components/krishi/confirm-dialog";
+import { ChatStoreCard } from "@/components/store/store-suggestions";
 import { useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useState, useRef, useEffect, useMemo, useCallback } from "react";
@@ -120,6 +121,12 @@ export function AiChatView({
   const [messages, setMessages] = useState<Msg[]>([WELCOME]);
   const [input, setInput] = useState(initialInput ?? "");
   const [loading, setLoading] = useState(false);
+  let lastAssistant = -1;
+  for (let k = messages.length - 1; k > 0; k--)
+    if (messages[k].role === "assistant") {
+      lastAssistant = k;
+      break;
+    }
   const [suggestions, setSuggestions] = useState<string[]>([]);
 
 
@@ -654,6 +661,9 @@ export function AiChatView({
               >
                 {m.content}
               </div>
+              {m.role === "assistant" && i === lastAssistant && !loading && (
+                <ChatStoreCard text={m.content} />
+              )}
               {m.role === "assistant" && (
                 <div className="mt-1 ml-1 flex items-center gap-2 text-xs text-gray-500">
                   <SpeakButton id={`ai-chat-${i}-${m.content.length}`} text={m.content} compact />
