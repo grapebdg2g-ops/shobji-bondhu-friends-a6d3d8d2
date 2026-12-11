@@ -1824,6 +1824,159 @@ export type Database = {
           },
         ]
       }
+      store_agent_payouts: {
+        Row: {
+          agent_id: string
+          amount: number
+          created_at: string
+          created_by: string | null
+          id: string
+          method: string
+          note: string | null
+          reference: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          agent_id: string
+          amount: number
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          method?: string
+          note?: string | null
+          reference?: string | null
+        }
+        Update: {
+          agent_id?: string
+          amount?: number
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          method?: string
+          note?: string | null
+          reference?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "store_agent_payouts_agent_id_fkey"
+            columns: ["agent_id"]
+            isOneToOne: false
+            referencedRelation: "store_agents"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      store_agents: {
+        Row: {
+          code: string
+          commission_pct: number
+          created_at: string
+          district: string | null
+          id: string
+          is_active: boolean
+          name: string
+          note: string | null
+          phone: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          code: string
+          commission_pct?: number
+          created_at?: string
+          district?: string | null
+          id?: string
+          is_active?: boolean
+          name: string
+          note?: string | null
+          phone?: string | null
+          user_id: string
+        }
+        Update: {
+          code?: string
+          commission_pct?: number
+          created_at?: string
+          district?: string | null
+          id?: string
+          is_active?: boolean
+          name?: string
+          note?: string | null
+          phone?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      store_bundle_items: {
+        Row: {
+          bundle_id: string
+          product_id: string
+          qty: number
+        }
+        ComputedFields: never
+        Insert: {
+          bundle_id: string
+          product_id: string
+          qty?: number
+        }
+        Update: {
+          bundle_id?: string
+          product_id?: string
+          qty?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "store_bundle_items_bundle_id_fkey"
+            columns: ["bundle_id"]
+            isOneToOne: false
+            referencedRelation: "store_bundles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "store_bundle_items_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "store_products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      store_bundles: {
+        Row: {
+          created_at: string
+          crop: string | null
+          description: string
+          discount_pct: number
+          id: string
+          image_url: string | null
+          is_active: boolean
+          name: string
+          pin: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          crop?: string | null
+          description?: string
+          discount_pct?: number
+          id?: string
+          image_url?: string | null
+          is_active?: boolean
+          name: string
+          pin?: number
+        }
+        Update: {
+          created_at?: string
+          crop?: string | null
+          description?: string
+          discount_pct?: number
+          id?: string
+          image_url?: string | null
+          is_active?: boolean
+          name?: string
+          pin?: number
+        }
+        Relationships: []
+      }
       store_delivery_zones: {
         Row: {
           cod_enabled: boolean
@@ -1890,6 +2043,7 @@ export type Database = {
       }
       store_order_items: {
         Row: {
+          bundle_id: string | null
           id: string
           line_total: number
           name: string
@@ -1897,10 +2051,12 @@ export type Database = {
           pack_size: string
           product_id: string | null
           qty: number
+          reminded_at: string | null
           unit_price: number
         }
         ComputedFields: never
         Insert: {
+          bundle_id?: string | null
           id?: string
           line_total: number
           name: string
@@ -1908,9 +2064,11 @@ export type Database = {
           pack_size: string
           product_id?: string | null
           qty: number
+          reminded_at?: string | null
           unit_price: number
         }
         Update: {
+          bundle_id?: string | null
           id?: string
           line_total?: number
           name?: string
@@ -1918,6 +2076,7 @@ export type Database = {
           pack_size?: string
           product_id?: string | null
           qty?: number
+          reminded_at?: string | null
           unit_price?: number
         }
         Relationships: [
@@ -1941,13 +2100,24 @@ export type Database = {
         Row: {
           address: string
           admin_note: string | null
+          agent_id: string | null
+          commission: number
+          commission_status: string | null
           created_at: string
           customer_name: string
+          delivered_at: string | null
           delivery_fee: number
+          discount: number
+          discount_note: string | null
           district: string
+          gateway: string | null
+          gateway_card: string | null
+          gateway_tran_id: string | null
+          gateway_val_id: string | null
           id: string
           note: string | null
           order_no: number
+          paid_at: string | null
           payer_phone: string | null
           payment_method: string
           payment_status: string
@@ -1967,13 +2137,24 @@ export type Database = {
         Insert: {
           address: string
           admin_note?: string | null
+          agent_id?: string | null
+          commission?: number
+          commission_status?: string | null
           created_at?: string
           customer_name: string
+          delivered_at?: string | null
           delivery_fee: number
+          discount?: number
+          discount_note?: string | null
           district: string
+          gateway?: string | null
+          gateway_card?: string | null
+          gateway_tran_id?: string | null
+          gateway_val_id?: string | null
           id?: string
           note?: string | null
           order_no?: number
+          paid_at?: string | null
           payer_phone?: string | null
           payment_method: string
           payment_status?: string
@@ -1992,13 +2173,24 @@ export type Database = {
         Update: {
           address?: string
           admin_note?: string | null
+          agent_id?: string | null
+          commission?: number
+          commission_status?: string | null
           created_at?: string
           customer_name?: string
+          delivered_at?: string | null
           delivery_fee?: number
+          discount?: number
+          discount_note?: string | null
           district?: string
+          gateway?: string | null
+          gateway_card?: string | null
+          gateway_tran_id?: string | null
+          gateway_val_id?: string | null
           id?: string
           note?: string | null
           order_no?: number
+          paid_at?: string | null
           payer_phone?: string | null
           payment_method?: string
           payment_status?: string
@@ -2014,7 +2206,15 @@ export type Database = {
           updated_at?: string
           user_id?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "store_orders_agent_id_fkey"
+            columns: ["agent_id"]
+            isOneToOne: false
+            referencedRelation: "store_agents"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       store_products: {
         Row: {
@@ -2029,6 +2229,7 @@ export type Database = {
           ingredient_ids: string[]
           ingredient_label: string | null
           is_active: boolean
+          low_stock_at: number
           mrp: number | null
           name: string
           pack_grams: number | null
@@ -2036,6 +2237,9 @@ export type Database = {
           phi_days: number | null
           pin: number
           price: number
+          rating_avg: number | null
+          rating_count: number
+          reorder_days: number | null
           stock: number
           updated_at: string
         }
@@ -2052,6 +2256,7 @@ export type Database = {
           ingredient_ids?: string[]
           ingredient_label?: string | null
           is_active?: boolean
+          low_stock_at?: number
           mrp?: number | null
           name: string
           pack_grams?: number | null
@@ -2059,6 +2264,9 @@ export type Database = {
           phi_days?: number | null
           pin?: number
           price: number
+          rating_avg?: number | null
+          rating_count?: number
+          reorder_days?: number | null
           stock?: number
           updated_at?: string
         }
@@ -2074,6 +2282,7 @@ export type Database = {
           ingredient_ids?: string[]
           ingredient_label?: string | null
           is_active?: boolean
+          low_stock_at?: number
           mrp?: number | null
           name?: string
           pack_grams?: number | null
@@ -2081,10 +2290,55 @@ export type Database = {
           phi_days?: number | null
           pin?: number
           price?: number
+          rating_avg?: number | null
+          rating_count?: number
+          reorder_days?: number | null
           stock?: number
           updated_at?: string
         }
         Relationships: []
+      }
+      store_reviews: {
+        Row: {
+          author_name: string
+          body: string
+          created_at: string
+          district: string | null
+          id: string
+          product_id: string
+          rating: number
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          author_name?: string
+          body?: string
+          created_at?: string
+          district?: string | null
+          id?: string
+          product_id: string
+          rating: number
+          user_id?: string
+        }
+        Update: {
+          author_name?: string
+          body?: string
+          created_at?: string
+          district?: string | null
+          id?: string
+          product_id?: string
+          rating?: number
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "store_reviews_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "store_products"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       store_settings: {
         Row: {
@@ -2095,6 +2349,9 @@ export type Database = {
           id: number
           is_open: boolean
           nagad_number: string | null
+          online_pay_enabled: boolean
+          pro_discount_pct: number
+          pro_free_delivery: boolean
           support_phone: string | null
           surfaces: NonNullable<Json>
           updated_at: string
@@ -2108,6 +2365,9 @@ export type Database = {
           id?: number
           is_open?: boolean
           nagad_number?: string | null
+          online_pay_enabled?: boolean
+          pro_discount_pct?: number
+          pro_free_delivery?: boolean
           support_phone?: string | null
           surfaces?: NonNullable<Json>
           updated_at?: string
@@ -2120,6 +2380,9 @@ export type Database = {
           id?: number
           is_open?: boolean
           nagad_number?: string | null
+          online_pay_enabled?: boolean
+          pro_discount_pct?: number
+          pro_free_delivery?: boolean
           support_phone?: string | null
           surfaces?: NonNullable<Json>
           updated_at?: string
@@ -2281,6 +2544,26 @@ export type Database = {
         Returns: {
           id: string
           phone: string
+        }[]
+      }
+      admin_send_store_offer: {
+        Args: {
+          p_body: string
+          p_crop: string
+          p_district: string
+          p_title: string
+        }
+        Returns: number
+      }
+      admin_store_agent_balances: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          agent_id: string
+          earned: number
+          orders: number
+          paid: number
+          pending: number
+          sales: number
         }[]
       }
       admin_update_store_order: {
@@ -2448,22 +2731,44 @@ export type Database = {
         Returns: number
       }
       mark_group_read: { Args: { _group_id: string }; Returns: undefined }
-      place_store_order: {
-        Args: {
-          p_address: string
-          p_district: string
-          p_items: Json
-          p_name: string
-          p_note: string
-          p_payer_phone: string
-          p_payment_method: string
-          p_phone: string
-          p_source: string
-          p_trx_id: string
-          p_upazila: string
-        }
+      my_store_agent_dashboard: {
+        Args: Record<PropertyKey, never>
         Returns: Json
       }
+      place_store_order:
+        | {
+            Args: {
+              p_address: string
+              p_district: string
+              p_items: Json
+              p_name: string
+              p_note: string
+              p_payer_phone: string
+              p_payment_method: string
+              p_phone: string
+              p_source: string
+              p_trx_id: string
+              p_upazila: string
+            }
+            Returns: Json
+          }
+        | {
+            Args: {
+              p_address: string
+              p_agent_code: string
+              p_district: string
+              p_items: Json
+              p_name: string
+              p_note: string
+              p_payer_phone: string
+              p_payment_method: string
+              p_phone: string
+              p_source: string
+              p_trx_id: string
+              p_upazila: string
+            }
+            Returns: Json
+          }
       publish_krishok_barta_draft: { Args: { p_date: string }; Returns: string }
       record_cache_feedback: {
         Args: { _helpful: boolean; _id: string }
@@ -2546,6 +2851,25 @@ export type Database = {
         }
       }
       set_cron_secret: { Args: { _value: string }; Returns: undefined }
+      store_gateway_begin: {
+        Args: { p_order: string; p_user: string }
+        Returns: Json
+      }
+      store_gateway_paid: {
+        Args: {
+          p_amount: number
+          p_card: string
+          p_tran_id: string
+          p_val_id: string
+        }
+        Returns: Json
+      }
+      store_has_received: { Args: { p_product: string }; Returns: boolean }
+      store_is_pro: { Args: { p_user: string }; Returns: boolean }
+      store_reorder_reminders: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       suggest_farmers_by_crops: {
         Args: { _limit?: number }
         Returns: {

@@ -281,6 +281,13 @@
       "when": 1796932000000,
       "tag": "0039_store_gateway",
       "breakpoints": true
+    },
+    {
+      "idx": 40,
+      "version": "7",
+      "when": 1796976680610,
+      "tag": "0040_apply_all_pending_database",
+      "breakpoints": true
     }
   ]
 }
