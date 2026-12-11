@@ -295,6 +295,13 @@
       "when": 1796980280610,
       "tag": "0041_krishok_barta_multi_post",
       "breakpoints": true
+    },
+    {
+      "idx": 42,
+      "version": "7",
+      "when": 1796983880610,
+      "tag": "0042_cron_hook_base_url",
+      "breakpoints": true
     }
   ]
 }
