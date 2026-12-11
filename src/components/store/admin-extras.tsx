@@ -759,3 +759,289 @@ function Table({
     </section>
   );
 }
+
+// ── Agents / dealers (drizzle 0038) ─────────────────────────────────────────
+type Agent = {
+  id: string;
+  user_id: string;
+  code: string;
+  name: string;
+  phone: string | null;
+  district: string | null;
+  commission_pct: number;
+  is_active: boolean;
+  note: string | null;
+};
+type Balance = {
+  agent_id: string;
+  orders: number;
+  sales: number;
+  pending: number;
+  earned: number;
+  paid: number;
+};
+
+export function AdminAgents() {
+  const qc = useQueryClient();
+  const { data, isLoading } = useQuery({
+    queryKey: ["admin", "store", "agents"],
+    queryFn: async () => {
+      const [a, b] = await Promise.all([
+        storeDb.from("store_agents").select("*").order("created_at", { ascending: false }),
+        storeDb.rpc("admin_store_agent_balances"),
+      ]);
+      if (a.error) return null;
+      return { agents: (a.data ?? []) as Agent[], balances: (b.data ?? []) as Balance[] };
+    },
+  });
+  const [phone, setPhone] = useState("");
+  const [name, setName] = useState("");
+  const [code, setCode] = useState("");
+  const [pct, setPct] = useState("5");
+  const [district, setDistrict] = useState("");
+  const [paying, setPaying] = useState<Agent | null>(null);
+
+  const add = useMutation({
+    mutationFn: async () => {
+      const c = code.trim().toUpperCase();
+      if (!/^[A-Z0-9]{4,12}$/.test(c)) throw new Error("কোড ৪–১২ অক্ষর, শুধু ইংরেজি অক্ষর ও সংখ্যা");
+      if (name.trim().length < 2) throw new Error("নাম লিখুন");
+      const { data: uid, error: fe } = await storeDb.rpc("admin_find_user_by_phone", {
+        _phone: phone.trim(),
+      });
+      if (fe) throw fe;
+      if (!uid) throw new Error("এই নম্বরে অ্যাপে কোনো ব্যবহারকারী নেই। আগে অ্যাপে নিবন্ধন করতে বলুন।");
+      const { error } = await storeDb.from("store_agents").insert({
+        user_id: uid as string,
+        code: c,
+        name: name.trim(),
+        phone: phone.trim(),
+        district: district || null,
+        commission_pct: Math.min(20, Math.max(0, Number(pct) || 0)),
+      });
+      if (error) {
+        if (/store_agents_code_key/.test(error.message)) throw new Error("এই কোড আগেই নেওয়া");
+        if (/store_agents_user_id_key/.test(error.message))
+          throw new Error("এই ব্যবহারকারী আগেই এজেন্ট");
+        throw error;
+      }
+    },
+    onSuccess: () => {
+      toast.success("এজেন্ট যোগ হয়েছে");
+      setPhone("");
+      setName("");
+      setCode("");
+      qc.invalidateQueries({ queryKey: ["admin", "store", "agents"] });
+    },
+    onError: (e: Error) => toast.error(e.message),
+  });
+
+  const update = useMutation({
+    mutationFn: async ({ id, patch }: { id: string; patch: Partial<Agent> }) => {
+      const { error } = await storeDb.from("store_agents").update(patch).eq("id", id);
+      if (error) throw error;
+    },
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["admin", "store", "agents"] }),
+    onError: (e: Error) => toast.error(e.message),
+  });
+
+  if (isLoading) return <p className="text-sm text-gray-500">লোড হচ্ছে...</p>;
+  if (data === null)
+    return (
+      <p className="rounded-xl bg-amber-50 p-4 text-sm text-amber-900 ring-1 ring-amber-200">
+        এই অংশ চালু করতে Lovable-এ ডাটাবেস মাইগ্রেশন 0038_store_agents প্রয়োগ করতে হবে।
+      </p>
+    );
+  const bal = new Map((data?.balances ?? []).map((b) => [b.agent_id, b]));
+
+  return (
+    <div className="space-y-4">
+      <section className="space-y-3 rounded-xl bg-white p-4 ring-1 ring-gray-200">
+        <h3 className="font-bold">নতুন এজেন্ট/ডিলার</h3>
+        <p className="text-xs text-gray-500">
+          এজেন্টকে আগে অ্যাপে নিবন্ধন করতে হবে। কৃষক চেকআউটে কোড দিলে বা এজেন্ট নিজে কৃষকের হয়ে অর্ডার করলে
+          কমিশন হিসাব হয় (ছাড়ের পরে পণ্যের দামের উপর, ডেলিভারি বাদে)। পণ্য পৌঁছালে কমিশন পাওনা হয়,
+          বাতিল হলে বাদ।
+        </p>
+        <div className="grid gap-2 sm:grid-cols-5">
+          <Input
+            value={phone}
+            onChange={(e) => setPhone(e.target.value)}
+            placeholder="মোবাইল নম্বর"
+            inputMode="tel"
+          />
+          <Input
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            placeholder="নাম / দোকানের নাম"
+          />
+          <Input
+            value={code}
+            onChange={(e) => setCode(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ""))}
+            placeholder="কোড (যেমন JSR01)"
+            maxLength={12}
+          />
+          <select className={SELECT} value={district} onChange={(e) => setDistrict(e.target.value)}>
+            <option value="">জেলা</option>
+            {DISTRICTS.map((d) => (
+              <option key={d} value={d}>
+                {d}
+              </option>
+            ))}
+          </select>
+          <div className="flex gap-2">
+            <Input
+              value={pct}
+              onChange={(e) => setPct(e.target.value)}
+              inputMode="decimal"
+              aria-label="কমিশন %"
+              className="w-20"
+            />
+            <Button disabled={add.isPending} onClick={() => add.mutate()}>
+              <Plus className="h-4 w-4" /> যোগ
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {(data?.agents ?? []).length === 0 ? (
+        <p className="rounded-xl bg-white p-6 text-center text-sm text-gray-500 ring-1 ring-gray-200">
+          এখনো কোনো এজেন্ট নেই।
+        </p>
+      ) : (
+        <ul className="grid gap-3 md:grid-cols-2">
+          {data!.agents.map((a) => {
+            const b = bal.get(a.id);
+            const due = (b?.earned ?? 0) - (b?.paid ?? 0);
+            return (
+              <li key={a.id} className="rounded-xl bg-white p-4 ring-1 ring-gray-200">
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <p className="font-bold">
+                      {a.name} <span className="font-mono text-purple-700">{a.code}</span>
+                    </p>
+                    <p className="text-xs text-gray-500">
+                      {a.phone}
+                      {a.district ? ` · ${a.district}` : ""} · {toBn(Number(a.commission_pct))}%
+                    </p>
+                  </div>
+                  <Switch
+                    checked={a.is_active}
+                    aria-label="চালু"
+                    onCheckedChange={(v) => update.mutate({ id: a.id, patch: { is_active: v } })}
+                  />
+                </div>
+                <div className="mt-3 grid grid-cols-4 gap-1 text-center text-xs">
+                  <Mini label="অর্ডার" value={toBn(b?.orders ?? 0)} />
+                  <Mini label="বিক্রি" value={taka(b?.sales ?? 0)} />
+                  <Mini label="অপেক্ষায়" value={taka(b?.pending ?? 0)} />
+                  <Mini label="পাওনা" value={taka(due)} />
+                </div>
+                <div className="mt-3 flex gap-2">
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    disabled={due <= 0}
+                    onClick={() => setPaying(a)}
+                  >
+                    টাকা পাঠানো লিখুন
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    onClick={() => {
+                      const v = window.prompt("নতুন কমিশন % (০–২০)", String(a.commission_pct));
+                      if (v !== null && Number(v) >= 0 && Number(v) <= 20)
+                        update.mutate({ id: a.id, patch: { commission_pct: Number(v) } });
+                    }}
+                  >
+                    <Pencil className="h-4 w-4" /> %
+                  </Button>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+      {paying && (
+        <PayoutDialog
+          agent={paying}
+          due={(bal.get(paying.id)?.earned ?? 0) - (bal.get(paying.id)?.paid ?? 0)}
+          onClose={() => setPaying(null)}
+        />
+      )}
+    </div>
+  );
+}
+
+function Mini({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="rounded-lg bg-gray-50 p-1.5">
+      <p className="text-gray-500">{label}</p>
+      <p className="font-bold">{value}</p>
+    </div>
+  );
+}
+
+function PayoutDialog({ agent, due, onClose }: { agent: Agent; due: number; onClose: () => void }) {
+  const qc = useQueryClient();
+  const [amount, setAmount] = useState(String(due));
+  const [method, setMethod] = useState("bkash");
+  const [ref, setRef] = useState("");
+  const pay = useMutation({
+    mutationFn: async () => {
+      const n = Math.round(Number(amount));
+      if (!(n > 0) || n > due) throw new Error(`১ থেকে ${due} টাকার মধ্যে লিখুন`);
+      const { error } = await storeDb.from("store_agent_payouts").insert({
+        agent_id: agent.id,
+        amount: n,
+        method,
+        reference: ref.trim() || null,
+      });
+      if (error)
+        throw new Error(/over balance/.test(error.message) ? "পাওনার চেয়ে বেশি" : error.message);
+    },
+    onSuccess: () => {
+      toast.success("লেখা হয়েছে, এজেন্টকে নোটিফিকেশন গেছে");
+      qc.invalidateQueries({ queryKey: ["admin", "store", "agents"] });
+      onClose();
+    },
+    onError: (e: Error) => toast.error(e.message),
+  });
+  return (
+    <Dialog open onOpenChange={(o) => !o && onClose()}>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>{agent.name}: কমিশন পাঠানো</DialogTitle>
+        </DialogHeader>
+        <p className="text-sm text-gray-600">
+          পাওনা {taka(due)}। টাকা আগে বিকাশ/নগদে পাঠান, তারপর এখানে লিখে রাখুন।
+        </p>
+        <div className="grid grid-cols-2 gap-2">
+          <L label="টাকা">
+            <Input value={amount} onChange={(e) => setAmount(e.target.value)} inputMode="numeric" />
+          </L>
+          <L label="কীভাবে">
+            <select className={SELECT} value={method} onChange={(e) => setMethod(e.target.value)}>
+              <option value="bkash">বিকাশ</option>
+              <option value="nagad">নগদ</option>
+              <option value="cash">হাতে হাতে</option>
+              <option value="bank">ব্যাংক</option>
+            </select>
+          </L>
+        </div>
+        <L label="TrxID / নোট (ঐচ্ছিক)">
+          <Input value={ref} onChange={(e) => setRef(e.target.value)} maxLength={60} />
+        </L>
+        <DialogFooter>
+          <Button variant="outline" onClick={onClose}>
+            বাতিল
+          </Button>
+          <Button disabled={pay.isPending} onClick={() => pay.mutate()}>
+            লিখে রাখুন
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}

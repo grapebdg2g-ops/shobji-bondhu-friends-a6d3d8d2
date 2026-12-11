@@ -18,7 +18,9 @@ import {
   storeDb,
   taka,
   useCart,
+  savedAgentCode,
   useIsPro,
+  useMyAgent,
   useStoreBundles,
   useStoreProducts,
   useStoreSettings,
@@ -40,6 +42,7 @@ const ERRORS: [RegExp, string][] = [
   [/store_orders_trx_unique|duplicate key/, "এই TrxID আগেই ব্যবহার হয়েছে"],
   [/store_orders_trx_id_check/, "TrxID ঠিকমতো লিখুন (শুধু ইংরেজি অক্ষর ও সংখ্যা)"],
   [/not allowed/, "অর্ডার করতে আবার লগইন করুন"],
+  [/bad agent code/, "এজেন্ট কোডটি ঠিক নয়, আবার দেখুন বা খালি রাখুন"],
 ];
 function friendly(msg: string) {
   const stock = /out of stock: (.+)/.exec(msg);
@@ -61,6 +64,8 @@ function CartPage() {
   const { data: settings } = useStoreSettings();
   const { data: bundles = [] } = useStoreBundles();
   const { data: isPro = false } = useIsPro(user?.id);
+  const { data: agentInfo } = useMyAgent(user?.id);
+  const myAgent = agentInfo?.dash?.agent.is_active ? agentInfo.dash.agent : null;
   const { data: zones = [] } = useQuery({
     queryKey: ["store", "zones"],
     queryFn: async () => {
@@ -79,6 +84,10 @@ function CartPage() {
   const [trx, setTrx] = useState("");
   const [payer, setPayer] = useState("");
   const [busy, setBusy] = useState(false);
+  const [agentCode, setAgentCode] = useState("");
+  useEffect(() => {
+    setAgentCode((v) => v || myAgent?.code || savedAgentCode());
+  }, [myAgent?.code]);
 
   useEffect(() => {
     if (!user) return;
@@ -148,8 +157,11 @@ function CartPage() {
     if (method !== "cod" && !/^[A-Za-z0-9]{6,20}$/.test(trx.trim()))
       return toast.error("TrxID ঠিকমতো লিখুন");
     if (overStock) return toast.error(`${overStock.p.name}: স্টকে ${toBn(overStock.p.stock)}টি আছে`);
+    const code = agentInfo?.enabled ? agentCode.trim().toUpperCase() : "";
+    if (code && !/^[A-Z0-9]{4,12}$/.test(code)) return toast.error("এজেন্ট কোডটি ঠিক নয়");
     setBusy(true);
     const { data, error } = await storeDb.rpc("place_store_order", {
+      ...(code ? { p_agent_code: code } : {}),
       p_items: lines.map((l) => ({
         product_id: l.p.id,
         qty: l.qty,
@@ -298,6 +310,24 @@ function CartPage() {
                     value={note}
                     onChange={setNote}
                   />
+                  {agentInfo?.enabled && (
+                    <>
+                      <Field
+                        id="o-agent"
+                        label="এজেন্ট/ডিলার কোড (থাকলে)"
+                        value={agentCode}
+                        onChange={(v) => setAgentCode(v.toUpperCase().replace(/[^A-Z0-9]/g, ""))}
+                        maxLength={12}
+                        autoCapitalize="characters"
+                      />
+                      {myAgent && agentCode === myAgent.code && (
+                        <p className="rounded-xl bg-orange-50 p-2.5 text-xs text-orange-900">
+                          আপনি এজেন্ট হিসেবে অর্ডার করছেন। কৃষকের নাম, নম্বর আর ঠিকানা দিন। পণ্য পৌঁছালে
+                          আপনার {toBn(myAgent.commission_pct)}% কমিশন যোগ হবে।
+                        </p>
+                      )}
+                    </>
+                  )}
                 </section>
 
                 <section className="space-y-2 rounded-2xl bg-card p-4 ring-1 ring-border">

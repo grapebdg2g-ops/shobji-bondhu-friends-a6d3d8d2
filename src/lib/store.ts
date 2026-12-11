@@ -349,3 +349,61 @@ export function useCartCount() {
   const items = useCart();
   return items.reduce((s, i) => s + i.qty, 0);
 }
+
+// ── Agents / dealers (drizzle 0038) ─────────────────────────────────────────
+export type AgentDashboard = {
+  agent: { code: string; name: string; commission_pct: number; is_active: boolean };
+  pending: number;
+  earned: number;
+  paid: number;
+  orders: {
+    order_no: number;
+    created_at: string;
+    district: string;
+    customer_name: string;
+    total: number;
+    status: OrderStatus;
+    commission: number;
+    commission_status: "pending" | "earned" | "void" | null;
+    by_me: boolean;
+  }[];
+  payouts: { amount: number; method: string; reference: string | null; created_at: string }[];
+};
+
+/**
+ * The signed-in user's agent dashboard. `enabled` is false until drizzle 0038
+ * exists (the RPC is missing), so the agent code field stays hidden till then.
+ */
+export function useMyAgent(userId: string | null | undefined) {
+  return useQuery({
+    queryKey: ["store", "my-agent", userId],
+    enabled: !!userId,
+    staleTime: 60_000,
+    queryFn: async (): Promise<{ enabled: boolean; dash: AgentDashboard | null }> => {
+      const { data, error } = await storeDb.rpc("my_store_agent_dashboard");
+      if (error) return { enabled: false, dash: null };
+      return { enabled: true, dash: (data as AgentDashboard | null) ?? null };
+    },
+  });
+}
+
+const AGENT_KEY = "kb-store-agent";
+/** Remember an agent code from a shared link (?ref=CODE) for 30 days. */
+export function rememberAgentCode(code: string) {
+  try {
+    localStorage.setItem(AGENT_KEY, JSON.stringify({ code, at: Date.now() }));
+  } catch {
+    /* ignore */
+  }
+}
+export function savedAgentCode(): string {
+  try {
+    const v = JSON.parse(localStorage.getItem(AGENT_KEY) ?? "null") as {
+      code: string;
+      at: number;
+    } | null;
+    return v && Date.now() - v.at < 30 * 86_400_000 ? v.code : "";
+  } catch {
+    return "";
+  }
+}

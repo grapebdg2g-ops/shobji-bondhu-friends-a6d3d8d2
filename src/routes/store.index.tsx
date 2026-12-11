@@ -1,6 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
-import { Search, ShoppingCart, PackageCheck, X, ShoppingBag } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { Search, ShoppingCart, PackageCheck, X, ShoppingBag, BadgePercent } from "lucide-react";
+import { useUser } from "@/contexts/user-context";
 import { PageHeader } from "@/components/krishi/page-header";
 import { LoadingSpinner } from "@/components/krishi/loading-spinner";
 import { ErrorMessage } from "@/components/krishi/error-message";
@@ -9,8 +10,10 @@ import { AddToCartButton } from "@/components/store/add-to-cart";
 import { KitCard } from "@/components/store/kit-card";
 import { Stars } from "@/components/store/stars";
 import {
+  rememberAgentCode,
   taka,
   useCartCount,
+  useMyAgent,
   useStoreBundles,
   useStoreProducts,
   useStoreSettings,
@@ -27,7 +30,7 @@ import {
 import { toBn } from "@/lib/bn";
 import { cn } from "@/lib/utils";
 
-type StoreSearch = { tags?: string; cat?: StoreCategory };
+type StoreSearch = { tags?: string; cat?: StoreCategory; ref?: string };
 
 export const Route = createFileRoute("/store/")({
   validateSearch: (s: Record<string, unknown>): StoreSearch => {
@@ -40,6 +43,8 @@ export const Route = createFileRoute("/store/")({
       if (ids.length) out.tags = ids.join(",");
     }
     if (typeof s.cat === "string" && s.cat in STORE_CATEGORIES) out.cat = s.cat as StoreCategory;
+    if (typeof s.ref === "string" && /^[A-Za-z0-9]{4,12}$/.test(s.ref))
+      out.ref = s.ref.toUpperCase();
     return out;
   },
   head: () => ({ meta: [{ title: "স্টোর — কৃষক বন্ধু" }] }),
@@ -47,7 +52,12 @@ export const Route = createFileRoute("/store/")({
 });
 
 function StorePage() {
-  const { tags, cat } = Route.useSearch();
+  const { tags, cat, ref } = Route.useSearch();
+  const { user } = useUser();
+  const { data: agent } = useMyAgent(user?.id);
+  useEffect(() => {
+    if (ref) rememberAgentCode(ref);
+  }, [ref]);
   const navigate = useNavigate({ from: "/store/" });
   const { data: products = [], isLoading, isError, refetch } = useStoreProducts();
   const { data: settings } = useStoreSettings();
@@ -132,13 +142,21 @@ function StorePage() {
           </p>
         )}
 
-        <div className="mt-4 flex items-center justify-between">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
           <Link
             to="/store/orders"
             className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-card px-3.5 text-sm font-bold text-primary ring-1 ring-border"
           >
             <PackageCheck className="h-4 w-4" /> আমার অর্ডার
           </Link>
+          {agent?.dash && (
+            <Link
+              to="/store/agent"
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-card px-3.5 text-sm font-bold text-orange-700 ring-1 ring-orange-200"
+            >
+              <BadgePercent className="h-4 w-4" /> এজেন্ট প্যানেল
+            </Link>
+          )}
           <span className="text-xs text-muted-foreground">{toBn(list.length)}টি পণ্য</span>
         </div>
 
