@@ -96,6 +96,7 @@ import { Route as ApiPublicHooksSmsDispatchRouteImport } from './routes/api/publ
 import { Route as ApiPublicHooksWeatherAlertsRouteImport } from './routes/api/public/hooks/weather-alerts'
 import { Route as ApiPublicJobsKrishokBartaRouteImport } from './routes/api/public/jobs/krishok-barta'
 import { Route as ApiPublicJobsKrishokBartaPrepareRouteImport } from './routes/api/public/jobs/krishok-barta-prepare'
+import { Route as ApiPublicStorePayKindRouteImport } from './routes/api/public/store-pay.$kind'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -545,6 +546,11 @@ const ApiPublicJobsKrishokBartaPrepareRoute =
     path: '/api/public/jobs/krishok-barta-prepare',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicStorePayKindRoute = ApiPublicStorePayKindRouteImport.update({
+  id: '/api/public/store-pay/$kind',
+  path: '/api/public/store-pay/$kind',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -634,6 +640,7 @@ export interface FileRoutesByFullPath {
   '/api/public/hooks/weather-alerts': typeof ApiPublicHooksWeatherAlertsRoute
   '/api/public/jobs/krishok-barta': typeof ApiPublicJobsKrishokBartaRoute
   '/api/public/jobs/krishok-barta-prepare': typeof ApiPublicJobsKrishokBartaPrepareRoute
+  '/api/public/store-pay/$kind': typeof ApiPublicStorePayKindRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -721,6 +728,7 @@ export interface FileRoutesByTo {
   '/api/public/hooks/weather-alerts': typeof ApiPublicHooksWeatherAlertsRoute
   '/api/public/jobs/krishok-barta': typeof ApiPublicJobsKrishokBartaRoute
   '/api/public/jobs/krishok-barta-prepare': typeof ApiPublicJobsKrishokBartaPrepareRoute
+  '/api/public/store-pay/$kind': typeof ApiPublicStorePayKindRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -811,6 +819,7 @@ export interface FileRoutesById {
   '/api/public/hooks/weather-alerts': typeof ApiPublicHooksWeatherAlertsRoute
   '/api/public/jobs/krishok-barta': typeof ApiPublicJobsKrishokBartaRoute
   '/api/public/jobs/krishok-barta-prepare': typeof ApiPublicJobsKrishokBartaPrepareRoute
+  '/api/public/store-pay/$kind': typeof ApiPublicStorePayKindRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -902,6 +911,7 @@ export interface FileRouteTypes {
     | '/api/public/hooks/weather-alerts'
     | '/api/public/jobs/krishok-barta'
     | '/api/public/jobs/krishok-barta-prepare'
+    | '/api/public/store-pay/$kind'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -989,6 +999,7 @@ export interface FileRouteTypes {
     | '/api/public/hooks/weather-alerts'
     | '/api/public/jobs/krishok-barta'
     | '/api/public/jobs/krishok-barta-prepare'
+    | '/api/public/store-pay/$kind'
   id:
     | '__root__'
     | '/'
@@ -1078,6 +1089,7 @@ export interface FileRouteTypes {
     | '/api/public/hooks/weather-alerts'
     | '/api/public/jobs/krishok-barta'
     | '/api/public/jobs/krishok-barta-prepare'
+    | '/api/public/store-pay/$kind'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -1150,6 +1162,7 @@ export interface RootRouteChildren {
   ApiPublicHooksWeatherAlertsRoute: typeof ApiPublicHooksWeatherAlertsRoute
   ApiPublicJobsKrishokBartaRoute: typeof ApiPublicJobsKrishokBartaRoute
   ApiPublicJobsKrishokBartaPrepareRoute: typeof ApiPublicJobsKrishokBartaPrepareRoute
+  ApiPublicStorePayKindRoute: typeof ApiPublicStorePayKindRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -1763,6 +1776,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicJobsKrishokBartaPrepareRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/store-pay/$kind': {
+      id: '/api/public/store-pay/$kind'
+      path: '/api/public/store-pay/$kind'
+      fullPath: '/api/public/store-pay/$kind'
+      preLoaderRoute: typeof ApiPublicStorePayKindRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -1903,6 +1923,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicHooksWeatherAlertsRoute: ApiPublicHooksWeatherAlertsRoute,
   ApiPublicJobsKrishokBartaRoute: ApiPublicJobsKrishokBartaRoute,
   ApiPublicJobsKrishokBartaPrepareRoute: ApiPublicJobsKrishokBartaPrepareRoute,
+  ApiPublicStorePayKindRoute: ApiPublicStorePayKindRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

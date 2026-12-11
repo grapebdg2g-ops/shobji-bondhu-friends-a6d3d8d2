@@ -274,6 +274,13 @@
       "when": 1796931000000,
       "tag": "0038_store_agents",
       "breakpoints": true
+    },
+    {
+      "idx": 39,
+      "version": "7",
+      "when": 1796932000000,
+      "tag": "0039_store_gateway",
+      "breakpoints": true
     }
   ]
 }
