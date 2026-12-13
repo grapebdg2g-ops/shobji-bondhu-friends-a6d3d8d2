@@ -19,6 +19,11 @@ export const Route = createFileRoute("/login")({
   head: () => ({ meta: [{ title: "প্রবেশ করুন — কৃষক বন্ধু" }] }),
 });
 
+function isLovableHost() {
+  const host = window.location.hostname;
+  return host.endsWith(".lovable.app") || host.endsWith(".lovableproject.com");
+}
+
 function LoginPage() {
   const navigate = useNavigate();
   const { next: rawNext } = Route.useSearch();
@@ -65,7 +70,14 @@ function LoginPage() {
 
   const handleGoogle = async () => {
     setLoading(true);
-    const r = await lovable.auth.signInWithOAuth("google", { redirect_uri: returnUrl() });
+    // On Lovable hosting, Google sign-in goes through Lovable's broker. Anywhere
+    // else (Vercel, own server) Lovable's /~oauth routes don't exist, so use
+    // Supabase's own Google provider (must be enabled in the Supabase project).
+    const r = isLovableHost()
+      ? await lovable.auth.signInWithOAuth("google", { redirect_uri: returnUrl() })
+      : await supabase.auth
+          .signInWithOAuth({ provider: "google", options: { redirectTo: returnUrl() } })
+          .then(({ error }) => ({ error, redirected: !error }));
     if (r.error) {
       toast.error("Google সাইন-ইন ব্যর্থ");
       setLoading(false);

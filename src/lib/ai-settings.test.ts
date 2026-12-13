@@ -210,3 +210,23 @@ test("price extraction preserves Responses protocol with the saved OpenAI model 
   }) as unknown as typeof fetch;
   expect((await capture({ data: { kind: "post", id: "post-id" }, context })).added).toBe(1);
 });
+
+test("falls back to direct Gemini when Lovable's gateway key is missing (off-Lovable hosting)", async () => {
+  const prevLovable = process.env.LOVABLE_API_KEY;
+  const prevGemini = process.env.GEMINI_API_KEY;
+  delete process.env.LOVABLE_API_KEY;
+  process.env.GEMINI_API_KEY = "gemini-test";
+  saved = null;
+  try {
+    const s = await getAiSetting("price_prediction");
+    expect(s.provider).toBe("gemini");
+    expect(s.api_key_secret).toBe("GEMINI_API_KEY");
+    process.env.LOVABLE_API_KEY = "lovable-test";
+    expect((await getAiSetting("price_prediction")).provider).toBe("lovable_gateway");
+  } finally {
+    if (prevLovable === undefined) delete process.env.LOVABLE_API_KEY;
+    else process.env.LOVABLE_API_KEY = prevLovable;
+    if (prevGemini === undefined) delete process.env.GEMINI_API_KEY;
+    else process.env.GEMINI_API_KEY = prevGemini;
+  }
+});

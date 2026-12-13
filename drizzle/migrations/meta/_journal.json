@@ -302,6 +302,13 @@
       "when": 1797161709445,
       "tag": "0042_apply_remaining_news_migration",
       "breakpoints": true
+    },
+    {
+      "idx": 43,
+      "version": "7",
+      "when": 1797165309445,
+      "tag": "0043_cron_hook_base_url",
+      "breakpoints": true
     }
   ]
 }

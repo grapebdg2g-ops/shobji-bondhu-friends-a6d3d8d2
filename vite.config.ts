@@ -13,6 +13,10 @@ export default defineConfig({
     server: { entry: "server" },
   },
   vite: {
+    // @lovable.dev/mcp-js lazily imports "cloudflare:workers" (inside a
+    // try/catch). On Cloudflare it is a built-in; on Vercel / Node it must stay
+    // external so the bundler doesn't fail, and the runtime import just falls back.
+    build: { rollupOptions: { external: ["cloudflare:workers"] } },
     plugins: [
       mcpPlugin(),
       VitePWA({

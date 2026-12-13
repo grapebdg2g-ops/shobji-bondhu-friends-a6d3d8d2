@@ -64,11 +64,23 @@ export async function getAiSetting(featureKey: string): Promise<AiSetting> {
       .eq("feature_key", featureKey)
       .maybeSingle();
     const row = data as AiSetting | null;
-    if (row) return row;
+    if (row) return withoutUnreachableGateway(row);
   } catch (e) {
     console.error("ai setting read failed", featureKey, e);
   }
-  return { feature_key: featureKey, is_active: true, ...fallback };
+  return withoutUnreachableGateway({ feature_key: featureKey, is_active: true, ...fallback });
+}
+
+/**
+ * Lovable's AI gateway only works with the LOVABLE_API_KEY that Lovable hosting
+ * provides. When the app runs elsewhere (Vercel, own server) that key is
+ * missing, so fall back to direct Gemini if GEMINI_API_KEY is set.
+ */
+export function withoutUnreachableGateway(setting: AiSetting): AiSetting {
+  if (setting.provider !== "lovable_gateway") return setting;
+  if (resolveAiKey(setting.api_key_secret)) return setting;
+  if (!resolveAiKey("GEMINI_API_KEY")) return setting;
+  return { ...setting, provider: "gemini", model: "gemini-2.5-flash", api_key_secret: "GEMINI_API_KEY" };
 }
 
 export function resolveAiKey(secretName: string): string | null {
