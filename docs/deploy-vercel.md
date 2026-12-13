@@ -9,7 +9,7 @@ Lovable-এ যেমন চলছিল তেমনই চলবে; নিচ
   Vercel-এ বিল্ড হলে nitro নিজেই Vercel চিনে `.vercel/output` বানায়, আলাদা সেটিং লাগে না।
 - Google লগইন: `*.lovable.app`-এ আগের মতো Lovable-এর মাধ্যমে; অন্য যেকোনো ডোমেইনে Supabase-এর নিজের Google লগইন।
 - AI: `LOVABLE_API_KEY` না থাকলে Lovable gateway-র ফিচারগুলো সরাসরি Gemini (`GEMINI_API_KEY`) দিয়ে চলে।
-- নির্ধারিত কাজ (pg_cron): অ্যাপের ঠিকানা এখন ডাটাবেসে সেট করা যায় (`drizzle/migrations/0042_cron_hook_base_url.sql`)।
+- নির্ধারিত কাজ (pg_cron): অ্যাপের ঠিকানা এখন ডাটাবেসে সেট করা যায় (`drizzle/migrations/0043_cron_hook_base_url.sql`)।
 
 ## Vercel সেটআপ (একবার)
 

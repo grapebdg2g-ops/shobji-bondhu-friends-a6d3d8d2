@@ -1,7 +1,7 @@
 # Tasks
 
 ## Apply all pending database migrations
-- [x] Applied pending migrations 0037_store_extras, 0038_store_agents and 0039_store_gateway in journal order without failures; verified new tables, columns, functions and RLS.
+- [x] Applied pending migrations 0037_store_extras, 0038_store_agents, 0039_store_gateway and newly arrived 0041_krishok_barta_multi_post in journal order without failures; verified new tables, columns, functions and RLS.
 
 ## কৃষক বার্তা staged daily publication
 - [x] Store daily drafts with source links and validated images, with a known agricultural image fallback.
