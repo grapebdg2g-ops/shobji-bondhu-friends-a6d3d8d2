@@ -2609,6 +2609,7 @@ export type Database = {
         Args: { _member_ids: string[]; _name: string; _topic: string }
         Returns: string
       }
+      cron_hook_base_url: { Args: Record<PropertyKey, never>; Returns: string }
       evaluate_price_alerts: {
         Args: {
           p_district: string
@@ -2853,6 +2854,7 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      set_app_base_url: { Args: { _url: string }; Returns: undefined }
       set_cron_secret: { Args: { _value: string }; Returns: undefined }
       store_gateway_begin: {
         Args: { p_order: string; p_user: string }
