@@ -309,6 +309,13 @@
       "when": 1797165309445,
       "tag": "0043_cron_hook_base_url",
       "breakpoints": true
+    },
+    {
+      "idx": 44,
+      "version": "7",
+      "when": 1797263510440,
+      "tag": "0044_scope_expert_answers_reads",
+      "breakpoints": true
     }
   ]
 }
