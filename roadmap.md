@@ -1,5 +1,12 @@
 # Tasks
 
+## Dec 14 problem list (items 1-4)
+- [x] Dashboard greeting no longer differs between server and browser.
+- [x] Cross-site protection added for server functions.
+- [x] Duplicate 07:00 news preparation schedule removed; placeholder hook address and secret in the database repaired (all legacy scheduled hooks had been failing since Dec 13).
+- [x] Expert answers readable only by active members; public price/post/store findings recorded as intentional.
+- [ ] Confirm the next 07:00/08:00 Dhaka news run publishes with only the managed schedules.
+
 ## Apply all pending database migrations
 - [x] Applied pending migrations 0037_store_extras, 0038_store_agents, 0039_store_gateway and newly arrived 0041_krishok_barta_multi_post in journal order without failures; verified new tables, columns, functions and RLS.
 
@@ -11,7 +18,7 @@
 - [x] Add pg_cron job krishok-barta-prepare-daily (0 1 * * *, 07:00 Dhaka) calling hooks/krishok-barta?stage=prepare via invoke_cron_hook; publication stays at 08:00.
 - [x] Fix 07:00 preparation timeout (pg_net default timeout cut the ~8 s callback, stale lease paused the job from Dec 7): 2-minute timeout, an interrupted run skips only that day, and the resulting pause is cleared.
 - [ ] Test real preparation, image rendering and duplicate-free publication.
-- [ ] Publish new preparation callback and activate 07:00/08:00 Dhaka schedules; retire the legacy schedule after successful publication. User approved publishing and activation.
+- [x] Managed schedules #15 (07:00 Dhaka prepare) and #14 (08:00 publish) are active; duplicate legacy prepare job #17 removed on Dec 14.
 
 ## Desktop dashboard card sliding
 - [x] Add arrow navigation, clickable pagination and mouse dragging while preserving mobile swiping; verified at 1337px and 390px: arrows, dots, drag without accidental navigation, and card opening; build OK.
@@ -30,7 +37,7 @@
 - [x] Repair daily RSS and Gemini selection failures; 15 tests passed, real callback published a post in 7.2 seconds, and its headline was verified on the mobile home feed.
 - [x] Create managed schedule #14 (krishok-barta-daily-managed, 0 2 * * *, /api/public/jobs/krishok-barta, body {}); new callback rejects unauthenticated requests and published a real post in 8.3 seconds locally; 11 tests passed.
 - [x] Publish the new callback after explicit approval; published endpoint rejects unauthenticated requests (401) and accepts the managed credential (200, posted 0/no news in 8.6 seconds).
-- [ ] Resume managed job #14 and retire legacy job #13 after Cloud is resumed. Blocker: Cloud reports paused and schedule-list requests fail. Job #14 was paused successfully; legacy #13 retained. Re-list before changing jobs. Daily managed calls can start about 30 seconds after 08:00 Dhaka; publication then requires processing time. Pre-publication security scan could not complete; retry before broad sharing.
+- [x] Done (#14 active, #13 and #17 removed). Earlier note: Resume managed job #14 and retire legacy job #13 after Cloud is resumed. Blocker: Cloud reports paused and schedule-list requests fail. Job #14 was paused successfully; legacy #13 retained. Re-list before changing jobs. Daily managed calls can start about 30 seconds after 08:00 Dhaka; publication then requires processing time. Pre-publication security scan could not complete; retry before broad sharing.
 - [x] Diagnose missing posts: published run returns no news; local RSS/AI succeeds but bot creation fails because the Cloud backend hostname cannot resolve.
 - [x] Cloud is reachable and a real news post is visible; enriched its source and image and verified it in the home feed.
 
@@ -62,8 +69,7 @@
 - [x] Dec 6 pass: Bangla 404/error pages, hidden-sidebar shadow + focus fix, brand green instead of Facebook blue (messages, friends, profile), weather retry + overlap fix, guest/error states on ask-officer & agri-shops, 44px back buttons, bigger filter chips, missing Bangla labels
 
 ## Crop icon replacement (uploaded brief)
-- [ ] Generate 12 replacements and add mishtikumra.webp and dhan.webp in the existing realistic white-background style.
-- [ ] Convert every listed icon to exactly 128×128 WebP, inspect the results, and change no application code.
+- [x] Superseded: the owner supplied their own photos for all 14 icons (including mishtikumra.webp and dhan.webp); nothing left to generate.
 
 ## Current request
 - [x] Highlight market prices and farmer social connections; remove planning promotion from introduction

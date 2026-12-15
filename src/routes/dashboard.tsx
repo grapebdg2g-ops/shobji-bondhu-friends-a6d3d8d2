@@ -1,4 +1,4 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useHydrated, useNavigate } from "@tanstack/react-router";
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
@@ -162,7 +162,7 @@ function Dashboard() {
           </div>
           <div className="mt-6 max-w-xl">
             <p className="text-sm font-medium text-white/80">
-              {greeting()}, {user?.name || "কৃষক"}
+              <Greeting />, {user?.name || "কৃষক"}
             </p>
             <h1 className="home-rise-in mt-1 text-2xl font-extrabold leading-snug tracking-tight text-white sm:text-3xl">
               আজ কীভাবে সাহায্য করতে পারি?
@@ -251,14 +251,33 @@ function Dashboard() {
 
 /* ──────────────────────────── SECTION 3 ──────────────────────────── */
 
-/** Time-of-day greeting in the farmer's local time. */
-function greeting(date = new Date()): string {
-  const h = date.getHours();
+/** Time-of-day greeting for an hour of the day (0-23). */
+function greeting(h: number): string {
   if (h >= 5 && h < 12) return "শুভ সকাল";
   if (h >= 12 && h < 15) return "শুভ দুপুর";
   if (h >= 15 && h < 18) return "শুভ বিকাল";
   if (h >= 18 && h < 21) return "শুভ সন্ধ্যা";
   return "শুভ রাত্রি";
+}
+
+/** Hour in Bangladesh; the same on the server and in the browser. */
+function dhakaHour(date: Date): number {
+  const hour = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Dhaka",
+    hour: "numeric",
+    hourCycle: "h23",
+  }).format(date);
+  return Number(hour) % 24;
+}
+
+/**
+ * The first render uses Bangladesh time so the server and browser agree;
+ * once the page is live it follows the farmer's own clock.
+ */
+function Greeting() {
+  const hydrated = useHydrated();
+  const now = new Date();
+  return <>{greeting(hydrated ? now.getHours() : dhakaHour(now))}</>;
 }
 
 function SectionHeader({
